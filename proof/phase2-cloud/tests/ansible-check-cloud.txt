@@ -1,0 +1,9 @@
+PLAY RECAP *********************************************************************
+minio                      : ok=30   changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
+pg-primary                 : ok=22   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+pg-replica                 : ok=22   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+valkey                     : ok=22   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+Saturday 19 December 2026  15:52:13 +0000 (0:00:00.797)       0:00:29.106 ***** 
+=============================================================================== 
+minio : MinIO package --------------------------------------------------- 3.43s

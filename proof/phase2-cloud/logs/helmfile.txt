@@ -1,0 +1,25 @@
+diff-exit=1
+
+========================================== Updated Releases ===========================================
+NAME                 NAMESPACE   CHART                                               VERSION   DURATION
+exporter-nodeports   hcol        ./charts/exporter-nodeports                         1.0.0           1s
+rds-exporter         hcol        prometheus-community/prometheus-postgres-exporter   8.4.0           9s
+valkey-exporter      hcol        prometheus-community/prometheus-redis-exporter      6.40.0          9s
+postgres-exporter    hcol        prometheus-community/prometheus-postgres-exporter   8.4.0           9s
+sample-service       hcol        ./charts/sample-service                             1.0.0          15s
+
+NAME                                                                  READY   STATUS    RESTARTS   AGE
+pod/postgres-exporter-prometheus-postgres-exporter-6b8f5d6779-l8mjf   1/1     Running   0          13s
+pod/rds-exporter-prometheus-postgres-exporter-8549fbcdcc-gs25d        1/1     Running   0          13s
+pod/sample-service-68fb6d8866-9rwtz                                   1/1     Running   0          14s
+pod/sample-service-68fb6d8866-mm7xd                                   1/1     Running   0          14s
+pod/valkey-exporter-prometheus-redis-exporter-7ccf7f9545-9qrjt        1/1     Running   0          13s
+
+NAME                                      HOST                           ADMITTED   SERVICE          TLS
+route.route.openshift.io/sample-service   sample-service.apps.hcol.lab   True       sample-service   
+{"service": "sample-service", "pod": "sample-service-68fb6d8866-mm7xd", "hits": 1}
+{"service": "sample-service", "pod": "sample-service-68fb6d8866-9rwtz", "hits": 3}
+{"service": "sample-service", "pod": "sample-service-68fb6d8866-mm7xd", "hits": 4}
+{"service": "sample-service", "pod": "sample-service-68fb6d8866-mm7xd", "hits": 5}
+{"service": "sample-service", "pod": "sample-service-68fb6d8866-9rwtz", "hits": 6}
+[15:37:45] Kibana: data view fleet-logs and saved search 'Fleet errors'

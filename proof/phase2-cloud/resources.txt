@@ -1,0 +1,36 @@
+== EC2
+-----------------------------------------------------------------------------------------
+|                                   DescribeInstances                                   |
++----------------------+--------------+------------------+----------+-------------------+
+|  i-0186850e10833f0f4 |  m8i.4xlarge |  ap-southeast-2a |  enabled |  hcol-lab         |
+|  i-02e6b8a4ba2e4a084 |  t3.small    |  ap-southeast-2a |  None    |  hcol-dr-witness  |
++----------------------+--------------+------------------+----------+-------------------+
+== EBS
+---------------------------------------------------
+|                 DescribeVolumes                 |
++------------------------+------+------+----------+
+|  vol-0ea114d57110dfda3 |  10  |  gp3 |  in-use  |
+|  vol-073e12b3fe7f4da26 |  60  |  gp3 |  in-use  |
+|  vol-083ee7b1d00aeb9e7 |  200 |  gp3 |  in-use  |
++------------------------+------+------+----------+
+== ALB
+------------------------
+| DescribeLoadBalancers|
++-----------+----------+
+|  hcol-lab |  active  |
++-----------+----------+
+hcol-lab-app healthy
+hcol-lab-grafana healthy
+hcol-lab-kibana healthy
+== RDS
+-----------------------------------------------------------------------------
+|                            DescribeDBInstances                            |
++------------------+---------------+--------+--------+--------+-------------+
+|  hcol-managed-pg |  db.t4g.micro |  16.13 |  False |  False |  available  |
++------------------+---------------+--------+--------+--------+-------------+
+== S3
+hcol-backup-syd-5ebc47: Total Objects: 1661    Total Size: 13665291 
+hcol-backup-dr-84f2a0: Total Objects: 1532    Total Size: 11346548 
+== CloudWatch Logs: DR witness (latest event)
+
+aws: [ERROR]: An error occurred (InvalidParameterException) when calling the FilterLogEvents operation: 1 validation error detected: Value at 'logGroupName' failed to satisfy constraint: Member must satisfy regular expression pattern: [\.\-_/#A-Za-z0-9]+

@@ -1,0 +1,18 @@
+{
+ "service": "postgresql",
+ "environment": "aws",
+ "destroyed_at": 1797694713.66,
+ "last_ack_before": {
+  "id": 51,
+  "ts": 1797694712.943
+ },
+ "restored_max": {
+  "id": 42,
+  "ts": 1797694703.94197
+ },
+ "first_write_after": {
+  "t": 1797694810.957,
+  "id": 67
+ },
+ "failed_attempts": 96
+}

@@ -1,0 +1,59 @@
+$ kubectl get nodes -o wide
+NAME               STATUS   ROLES                         AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE          KERNEL-VERSION      CONTAINER-RUNTIME
+127.0.0.1.nip.io   Ready    control-plane,master,worker   13m   v1.32.8   172.17.0.2    <none>        CentOS Stream 9   6.8.0-155-generic   cri-o://1.32.8-2.rhaos4.19.git6140265.el9
+
+$ kubectl get clusterversion,infrastructure 2>/dev/null || oc version
+Server Version: v1.32.8
+Warning: version difference between client (1.35) and server (1.32) exceeds the supported minor version skew of +/-1
+MicroShift Version: 4.19.0_0.nightly_2025_08_28_080135_20250902035702_005e05c71_dirty
+Base OCP Version: 4.19.0-0.nightly-2025-08-28-080135
+
+$ kubectl -n hcol get pods,svc,routes -o wide
+NAME                                                                  READY   STATUS    RESTARTS   AGE   IP           NODE               NOMINATED NODE   READINESS GATES
+pod/postgres-exporter-prometheus-postgres-exporter-6b8f5d6779-l8mjf   1/1     Running   0          11m   10.42.0.11   127.0.0.1.nip.io   <none>           <none>
+pod/rds-exporter-prometheus-postgres-exporter-57bc97cdcb-k95js        1/1     Running   0          5m    10.42.0.13   127.0.0.1.nip.io   <none>           <none>
+pod/sample-service-68fb6d8866-9rwtz                                   1/1     Running   0          11m   10.42.0.10   127.0.0.1.nip.io   <none>           <none>
+pod/sample-service-68fb6d8866-mm7xd                                   1/1     Running   0          11m   10.42.0.9    127.0.0.1.nip.io   <none>           <none>
+pod/valkey-exporter-prometheus-redis-exporter-7ccf7f9545-9qrjt        1/1     Running   0          11m   10.42.0.12   127.0.0.1.nip.io   <none>           <none>
+
+NAME                                                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/postgres-exporter-prometheus-postgres-exporter   ClusterIP   10.43.170.51    <none>        80/TCP           11m   app.kubernetes.io/instance=postgres-exporter,app.kubernetes.io/name=prometheus-postgres-exporter
+service/postgres-exporter-scrape                         NodePort    10.43.96.17     <none>        9187:30187/TCP   11m   app.kubernetes.io/instance=postgres-exporter,app.kubernetes.io/name=prometheus-postgres-exporter
+service/rds-exporter-prometheus-postgres-exporter        ClusterIP   10.43.71.185    <none>        80/TCP           11m   app.kubernetes.io/instance=rds-exporter,app.kubernetes.io/name=prometheus-postgres-exporter
+service/rds-exporter-scrape                              NodePort    10.43.30.151    <none>        9187:30188/TCP   11m   app.kubernetes.io/instance=rds-exporter,app.kubernetes.io/name=prometheus-postgres-exporter
+service/sample-service                                   NodePort    10.43.235.52    <none>        80:30080/TCP     11m   app=sample-service
+service/valkey-exporter-prometheus-redis-exporter        ClusterIP   10.43.237.249   <none>        9121/TCP         11m   app.kubernetes.io/instance=valkey-exporter,app.kubernetes.io/name=prometheus-redis-exporter
+service/valkey-exporter-scrape                           NodePort    10.43.92.132    <none>        9121:30121/TCP   11m   app.kubernetes.io/instance=valkey-exporter,app.kubernetes.io/name=prometheus-redis-exporter
+
+NAME                                      HOST                           ADMITTED   SERVICE          TLS
+route.route.openshift.io/sample-service   sample-service.apps.hcol.lab   True       sample-service   
+
+$ kubectl get pods -A
+NAMESPACE                              NAME                                                              READY   STATUS    RESTARTS   AGE
+hcol                                   postgres-exporter-prometheus-postgres-exporter-6b8f5d6779-l8mjf   1/1     Running   0          11m
+hcol                                   rds-exporter-prometheus-postgres-exporter-57bc97cdcb-k95js        1/1     Running   0          5m
+hcol                                   sample-service-68fb6d8866-9rwtz                                   1/1     Running   0          11m
+hcol                                   sample-service-68fb6d8866-mm7xd                                   1/1     Running   0          11m
+hcol                                   valkey-exporter-prometheus-redis-exporter-7ccf7f9545-9qrjt        1/1     Running   0          11m
+kube-kindnet                           kube-kindnet-ds-wksrs                                             1/1     Running   0          13m
+kube-proxy                             kube-proxy-z82lz                                                  1/1     Running   0          13m
+kube-system                            csi-snapshot-controller-5ccb457c75-hn8rf                          1/1     Running   0          13m
+openshift-dns                          dns-default-n99sh                                                 2/2     Running   0          12m
+openshift-dns                          node-resolver-hjhfw                                               1/1     Running   0          13m
+openshift-ingress                      router-default-b6d64f795-7275c                                    1/1     Running   0          13m
+openshift-operator-lifecycle-manager   catalog-operator-79b5c486cd-9qnwq                                 1/1     Running   0          13m
+openshift-operator-lifecycle-manager   olm-operator-79c46b86cb-qppv8                                     1/1     Running   0          13m
+openshift-service-ca                   service-ca-7cd95d84b-p6vgg                                        1/1     Running   0          13m
+
+$ helm list -n hcol
+NAME              	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART                             	APP VERSION
+exporter-nodeports	hcol     	2       	2026-12-19 15:44:04.753971218 +0000 UTC	deployed	exporter-nodeports-1.0.0          	           
+postgres-exporter 	hcol     	2       	2026-12-19 15:44:04.803111223 +0000 UTC	deployed	prometheus-postgres-exporter-8.4.0	v0.21.1    
+rds-exporter      	hcol     	2       	2026-12-19 15:44:04.826475478 +0000 UTC	deployed	prometheus-postgres-exporter-8.4.0	v0.21.1    
+sample-service    	hcol     	2       	2026-12-19 15:44:04.817885898 +0000 UTC	deployed	sample-service-1.0.0              	1.0.0      
+valkey-exporter   	hcol     	2       	2026-12-19 15:44:05.262757592 +0000 UTC	deployed	prometheus-redis-exporter-6.40.0  	v1.100.0   
+
+$ curl -H Host:sample-service.apps.hcol.lab http://microshift.lxd:9080/ (OpenShift router)
+{"service": "sample-service", "pod": "sample-service-68fb6d8866-9rwtz", "hits": 708}
+{"service": "sample-service", "pod": "sample-service-68fb6d8866-9rwtz", "hits": 709}
+{"service": "sample-service", "pod": "sample-service-68fb6d8866-mm7xd", "hits": 710}

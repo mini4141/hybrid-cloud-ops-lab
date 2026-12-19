@@ -1,6 +1,6 @@
 # Progress
 
-Cloud window start: 2026-12-19T14:40:05Z (first resource created). Hard limit 2 h.
+Cloud window: 2026-12-19T14:40:05Z (first resource created) to 16:30:56Z (destroy complete), 1 h 51 min.
 
 Note: Phase 1 runs the Ansible roles against Docker containers (systemd as PID 1) as the hosts, with kind in place of
 MicroShift and MinIO in place of S3. OpenStack, LXD and MicroShift run only in Phase 2 on the EC2 host.
@@ -11,19 +11,19 @@ MicroShift and MinIO in place of S3. OpenStack, LXD and MicroShift run only in P
 ## Requirement coverage (SPECS §2)
 - [x] Linux on high-load production hosts: Ansible base role, `tools/hostdiag.py`
 - [x] Terraform modules, new and extended: `infra/modules/*`
-- [ ] OpenStack as a consumer: VMs, networking, storage: `infra/modules/openstack-app`
-- [ ] OKD or Kubernetes workloads: MicroShift, kind locally
+- [ ] OpenStack as a consumer: VMs, networking, storage: `infra/modules/openstack-app` (module validated; not applied: Sunbeam did not come up in the window)
+- [x] OKD or Kubernetes workloads: MicroShift, kind locally
 - [x] Helm and Helmfile: `deploy/helmfile.yaml.gotmpl`
 - [x] Ansible: `ansible/roles/*`
 - [x] GitLab CI/CD: `.gitlab-ci.yml`
-- [ ] AWS EC2, VPC, S3, RDS, ALB, IAM: `infra/modules/aws-*`
-- [ ] Virtual machines and bare metal: LXD system containers and VMs
+- [x] AWS EC2, VPC, S3, RDS, ALB, IAM: `infra/modules/aws-*`
+- [x] Virtual machines and bare metal: LXD system containers and VMs
 - [x] Prometheus, VictoriaMetrics, Grafana: `observability/`
 - [x] ELK: Elasticsearch, Logstash, Kibana, Filebeat
 - [x] Linux internals: cgroups, namespaces, storage, tuning: `tools/hostdiag.py`, sysctl in base role
 - [x] Multi-region infrastructure as code (Terragrunt): `infra/live/ap-southeast-2`, `ap-southeast-1`
 - [x] PostgreSQL and Redis-compatible caches (Valkey): Ansible roles
-- [ ] Container runtimes (containerd, LXD): `docs/runtimes.md`
+- [x] Container runtimes (containerd, LXD): `docs/runtimes.md`
 - [x] Data storage engines: SQL, NoSQL, object storage: PostgreSQL, Valkey, MinIO
 - [x] Backup, DR and business continuity: pgBackRest, MinIO mirror, drill
 - [x] SLOs and SLAs for data platforms: `slo/*.yaml`, report
@@ -37,11 +37,13 @@ Done 2026-12-19: 10/10 test layers, GitHub Actions green, DR drill RPO 4.0 s / R
 - [x] `scripts/test-all.sh` green, CI green on `main`
 
 ## Phase 2: cloud (AWS)
-- [ ] `screenshots/01-cloud-grafana-fleet.png`, `02-cloud-kibana.png`
-- [ ] `logs/openstack-resources.txt`, `logs/lxc-list.txt`, `logs/microshift-pods.txt`, `logs/cloud-dr-drill.txt`, `resources.txt`
+Partial. Missing: OpenStack (Sunbeam bootstrap failed twice: first on LXD bridge/storage conflicts, then on a non-pristine MicroCeph disk; the retry did not finish before the window closed), the ap-southeast-1 region (denied by the account SCP; DR bucket and witness ran in ap-southeast-2), the DR witness CloudWatch output and the MinIO-to-S3 mirror listing (not captured).
+- [x] `screenshots/01-cloud-grafana-fleet.png`, `02-cloud-kibana.png` (plus 03 DR drill, 04 sample service)
+- [x] `logs/lxc-list.txt`, `logs/microshift-pods.txt`, `logs/cloud-dr-drill.txt` (RPO 9.0 s, RTO 97.3 s), `resources.txt`, smoke 12/12
+- [ ] `logs/openstack-resources.txt`: no OpenStack resources (Sunbeam not ready); the file records why
 
 ## Phase 3: destroy
-- [ ] `destroy.sh` (OpenStack first, buckets emptied, `terragrunt run --all destroy`), `verify-destroyed.sh` exit 0
+- [x] `destroy.sh` (host first, buckets emptied, `terragrunt run --all destroy`), `verify-destroyed.sh` exit 0. A quoting bug made the final `run --all destroy` a no-op on the first run; it was run again by hand and the script fixed.
 
 ## Phase 4: write-up
 - [ ] `docs/PORTFOLIO.md`

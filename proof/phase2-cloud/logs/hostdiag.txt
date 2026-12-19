@@ -1,0 +1,18 @@
+$ hostdiag hcol-burn (LXD container valkey)
+pid 3902  comm python3
+cgroup v2 path: /system.slice/hcol-burn.service
+cpu.max: 20000 100000  (limit 0.2 CPUs)
+cpu.stat: usage 2.0 s, periods 101, throttled 100 times, throttled 7.89 s
+memory.max: 64.0 MiB
+memory.current: 4.2 MiB
+memory.high: max
+pids.current: 1 (max 70282)
+namespaces (inode; same inode as pid 1 means shared with the host/guest init):
+  cgroup  cgroup:[4026533218]    shared with init
+  ipc     ipc:[4026533216]       shared with init
+  mnt     mnt:[4026536595]       own namespace
+  net     net:[4026536531]       own namespace
+  pid     pid:[4026533217]       shared with init
+  time    time:[4026531834]      shared with init
+  user    user:[4026533213]      shared with init
+  uts     uts:[4026533215]       shared with init

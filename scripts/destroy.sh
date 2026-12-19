@@ -17,5 +17,6 @@ for b in "${BUCKET_SYD:-}" "${BUCKET_SIN:-}"; do
   [ -n "$b" ] && aws s3 rm "s3://$b" --recursive --only-show-errors 2>/dev/null && log "emptied $b" || true
 done
 log "terragrunt run --all destroy (both regions)"
-(cd infra/live && terragrunt run --all --queue-exclude-dir openstack/app $([ "$DR_REGION_ENABLED" = true ] || echo --queue-exclude-dir "ap-southeast-1/*") --non-interactive -- destroy -auto-approve -no-color) 2>&1 | grep -E "Destroy complete|Error" || true
+skip=(--queue-exclude-dir openstack/app); [ "$DR_REGION_ENABLED" = true ] || skip+=(--queue-exclude-dir "ap-southeast-1/*")
+(cd infra/live && terragrunt run --all "${skip[@]}" --non-interactive -- destroy -auto-approve -no-color) 2>&1 | grep -E "Destroy complete|Error" || true
 } 2>&1 | tee "$R/destroy.txt"

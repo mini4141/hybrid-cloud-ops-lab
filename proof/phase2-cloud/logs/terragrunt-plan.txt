@@ -1,0 +1,9 @@
+== terragrunt run --all plan (AWS, both regions, from this PC: no drift after apply)
+22:53:11.602 STDOUT [ap-southeast-1\network] terraform: Plan: 5 to add, 0 to change, 0 to destroy.
+22:53:12.404 STDOUT [ap-southeast-2\network] terraform: No changes. Your infrastructure matches the configuration.
+22:53:12.832 STDOUT [ap-southeast-2\backup-dr] terraform: No changes. Your infrastructure matches the configuration.
+22:53:13.305 STDOUT [ap-southeast-1\backup] terraform: Plan: 4 to add, 0 to change, 0 to destroy.
+22:53:15.324 STDOUT [ap-southeast-2\backup] terraform: No changes. Your infrastructure matches the configuration.
+22:53:41.145 STDOUT [ap-southeast-2\rds] terraform: No changes. Your infrastructure matches the configuration.
+22:53:46.405 STDOUT [ap-southeast-2\witness] terraform: No changes. Your infrastructure matches the configuration.
+22:53:51.739 STDOUT [ap-southeast-2\host] terraform: Plan: 0 to add, 2 to change, 0 to destroy.

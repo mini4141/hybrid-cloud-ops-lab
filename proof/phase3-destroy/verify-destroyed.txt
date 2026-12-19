@@ -1,0 +1,18 @@
+regions checked: ap-southeast-2 (ap-southeast-1 is denied by the account SCP unless DR_REGION_ENABLED=true)
+== ap-southeast-2: tagging API (Project=hybrid-cloud-ops-lab)
+  stale index: arn:aws:ec2:ap-southeast-2:<account-id>:volume/vol-083ee7b1d00aeb9e7
+  stale index: arn:aws:ec2:ap-southeast-2:<account-id>:instance/i-02e6b8a4ba2e4a084 (terminated)
+  stale index: arn:aws:ec2:ap-southeast-2:<account-id>:instance/i-0186850e10833f0f4 (terminated)
+  stale index: arn:aws:ec2:ap-southeast-2:<account-id>:volume/vol-0ea114d57110dfda3
+  other (not billable on its own, listed for review): arn:aws:ec2:ap-southeast-2:<account-id>:security-group-rule/sgr-0f91d7efaa4722172
+  other (not billable on its own, listed for review): arn:aws:ec2:ap-southeast-2:<account-id>:security-group-rule/sgr-0d111cb0fa774afa5
+  other (not billable on its own, listed for review): arn:aws:ec2:ap-southeast-2:<account-id>:security-group-rule/sgr-043fa6572c5636b16
+  stale index: arn:aws:ec2:ap-southeast-2:<account-id>:volume/vol-073e12b3fe7f4da26
+== ap-southeast-2: direct checks
+  EC2 instances (not terminated): 0
+  EBS volumes: 0
+  ALBs named hcol*: 0
+  RDS instances named hcol*: 0
+  NAT gateways in hcol VPCs: 0
+== S3 buckets named hcol-backup-*: 0
+RESULT: nothing billable remains

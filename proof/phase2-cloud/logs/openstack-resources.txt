@@ -1,0 +1,23 @@
+== Sunbeam retry (cluster bootstrap) - last lines
+
+== juju status -m openstack (not active)
+Model      Controller          Cloud/Region                Version  SLA          Timestamp
+openstack  sunbeam-controller  still-spider-k8s/localhost  3.6.31   unsupported  16:22:08Z
+
+SAAS           Status  Store  URL
+
+App                         Version  Status  Scale  Charm                     Channel        Rev  Address         Exposed  Message
+
+Unit                           Workload  Agent  Address     Ports  Message
+
+Offer                       Application                 Charm                     Rev  Connected  Endpoint              Interface             Role
+cert-distributor            keystone                    keystone-k8s              474  3/3        send-ca-cert          certificate_transfer  provider
+certificate-authority       certificate-authority       self-signed-certificates  727  1/1        certificates          tls-certificates      provider
+cinder-volume-mysql-router  cinder-volume-mysql-router  mysql-router-k8s          947  1/1        database              mysql_client          provider
+keystone-credentials        keystone                    keystone-k8s              474  2/2        identity-credentials  keystone-credentials  provider
+keystone-endpoints          keystone                    keystone-k8s              474  1/1        identity-service      keystone              provider
+keystone-ops                keystone                    keystone-k8s              474  0/0        identity-ops          keystone-resources    provider
+nova                        nova                        nova-k8s                  369  1/1        nova-service          nova                  provider
+ovn-relay                   ovn-relay                   ovn-relay-k8s             300  1/1        ovsdb-cms-relay       ovsdb-cms             provider
+rabbitmq                    rabbitmq                    rabbitmq-k8s              74   2/2        amqp                  rabbitmq              provider
+traefik-rgw                 traefik-rgw                 traefik-k8s               507  1/1        traefik-route         traefik_route         provider

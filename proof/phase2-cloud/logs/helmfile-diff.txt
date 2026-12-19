@@ -1,0 +1,6 @@
+Comparing release=sample-service, chart=charts/sample-service, namespace=hcol
+Comparing release=postgres-exporter, chart=/tmp/helmfile3149945485/hcol/postgres-exporter/prometheus-community/prometheus-postgres-exporter/8.4.0/prometheus-postgres-exporter, namespace=hcol
+Comparing release=valkey-exporter, chart=prometheus-community/prometheus-redis-exporter, namespace=hcol
+Comparing release=exporter-nodeports, chart=charts/exporter-nodeports, namespace=hcol
+Comparing release=rds-exporter, chart=/tmp/helmfile3149945485/hcol/postgres-exporter/prometheus-community/prometheus-postgres-exporter/8.4.0/prometheus-postgres-exporter, namespace=hcol
+helmfile diff exit: 1

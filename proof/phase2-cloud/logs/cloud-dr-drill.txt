@@ -1,0 +1,120 @@
+== backups before the drill
+stanza: main
+    status: ok
+    cipher: none
+
+    db (current)
+        wal archive min/max (16): 000000010000000000000001/00000001000000000000000F
+
+        full backup: 20261219-152347F
+            timestamp start/stop: 2026-12-19 15:23:47+00 / 2026-12-19 15:24:03+00
+            wal start/stop: 000000010000000000000002 / 000000010000000000000003
+            database size: 29.6MB, database backup size: 29.6MB
+            repo1: backup set size: 3.9MB, backup size: 3.9MB
+
+        full backup: 20261219-152404F
+            timestamp start/stop: 2026-12-19 15:24:04+00 / 2026-12-19 15:24:20+00
+            wal start/stop: 000000010000000000000004 / 000000010000000000000005
+            database size: 29.6MB, database backup size: 29.6MB
+            repo2: backup set size: 3.9MB, backup size: 3.9MB
+
+        incr backup: 20261219-152347F_20261219-153002I
+            timestamp start/stop: 2026-12-19 15:30:02+00 / 2026-12-19 15:30:04+00
+            wal start/stop: 000000010000000000000009 / 000000010000000000000009
+            database size: 29.7MB, database backup size: 1.2MB
+            repo1: backup set size: 3.9MB, backup size: 152.8KB
+            backup reference list: 20261219-152347F
+== rows before: 51|51
+== LXD fleet
+      NAME        STATE        TYPE                    IPV4              
+  juju-4faa2e-0  RUNNING  CONTAINER        10.80.0.74 (eth0)             
+  microshift     RUNNING  VIRTUAL-MACHINE  172.17.0.1 (docker0)          
+                                           10.80.0.143 (enp5s0)          
+  minio          RUNNING  CONTAINER        10.80.0.90 (eth0)             
+  obs            RUNNING  CONTAINER        172.18.0.1 (br-a1beb07d480f)  
+                                           172.17.0.1 (docker0)          
+                                           10.80.0.106 (eth0)            
+  pg-primary     RUNNING  CONTAINER        10.80.0.41 (eth0)             
+  pg-replica     RUNNING  CONTAINER        10.80.0.116 (eth0)            
+  valkey         RUNNING  CONTAINER        10.80.0.242 (eth0)            
+== 15:38:33 destroying LXD container pg-primary (lxc delete --force: instance and its disk)
+== 15:38:36 launching a new pg-primary
+== 15:38:47 Ansible: base, agents, PostgreSQL role (finds the backup in S3 and restores)
+TASK [postgresql : Restore the latest backup and replay WAL to the end of the archive] ***
+TASK [postgresql : Start and finish recovery] **********************************
+TASK [postgresql : Wait until the server accepts writes] ***********************
+TASK [postgresql : Start with archiving settings] ******************************
+PLAY RECAP *********************************************************************
+pg-primary                 : ok=44   changed=34   unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
+== 15:41:13 waiting for the heartbeat writer to succeed again
+== restored database: newest row before the loss = 42|1797694703.941970
+{
+ "service": "postgresql",
+ "environment": "aws",
+ "destroyed_at": 1797694713.66,
+ "last_ack_before": {
+  "id": 51,
+  "ts": 1797694712.943
+ },
+ "restored_max": {
+  "id": 42,
+  "ts": 1797694703.94197
+ },
+ "first_write_after": {
+  "t": 1797694810.957,
+  "id": 67
+ },
+ "failed_attempts": 96
+}
+== 15:41:13 reseeding the replica onto the new timeline
+PLAY RECAP *********************************************************************
+pg-replica                 : ok=36   changed=5    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+== replication: pg-replica|streaming
+== backups after the drill
+stanza: main
+    status: ok
+    cipher: none
+
+    db (current)
+        wal archive min/max (16): 000000010000000000000001/000000020000000000000010
+
+        full backup: 20261219-152347F
+            timestamp start/stop: 2026-12-19 15:23:47+00 / 2026-12-19 15:24:03+00
+            wal start/stop: 000000010000000000000002 / 000000010000000000000003
+            database size: 29.6MB, database backup size: 29.6MB
+            repo1: backup set size: 3.9MB, backup size: 3.9MB
+
+        full backup: 20261219-152404F
+            timestamp start/stop: 2026-12-19 15:24:04+00 / 2026-12-19 15:24:20+00
+            wal start/stop: 000000010000000000000004 / 000000010000000000000005
+            database size: 29.6MB, database backup size: 29.6MB
+            repo2: backup set size: 3.9MB, backup size: 3.9MB
+
+        incr backup: 20261219-152347F_20261219-153002I
+            timestamp start/stop: 2026-12-19 15:30:02+00 / 2026-12-19 15:30:04+00
+            wal start/stop: 000000010000000000000009 / 000000010000000000000009
+            database size: 29.7MB, database backup size: 1.2MB
+            repo1: backup set size: 3.9MB, backup size: 152.8KB
+            backup reference list: 20261219-152347F
+# SLO report: postgresql DR drill (aws)
+
+- Primary host destroyed: 2026-12-19 15:38:33 UTC
+- Last acknowledged heartbeat before: id 51 at 2026-12-19 15:38:32 UTC
+- Newest heartbeat in the restored database: id 42 at 2026-12-19 15:38:23 UTC
+- First successful write after restore: id 67 at 2026-12-19 15:40:10 UTC
+- Acknowledged rows lost: 9
+
+| Measure | Measured | Objective | Result |
+|---|---|---|---|
+| RPO | 9.0 s | 30 s | PASS |
+| RTO | 97.3 s | 600 s | PASS |
+
+## Objectives in slo/
+
+| Data store | Availability target | RPO target | RTO target |
+|---|---|---|---|
+| minio | 99.9 % | 300 s | 1800 s |
+| postgresql | 99.9 % | 30 s | 600 s |
+| valkey | 99.5 % | 300 s | 600 s |
+

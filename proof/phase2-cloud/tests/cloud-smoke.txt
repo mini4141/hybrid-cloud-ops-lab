@@ -1,0 +1,12 @@
+PASS sample service through the ALB (5 requests, counter in Valkey)
+PASS sample service /healthz
+PASS Grafana health through the ALB (operator IP only)
+PASS Kibana status through the ALB (operator IP only)
+PASS all VictoriaMetrics targets up
+PASS Elasticsearch has fleet logs
+PASS PostgreSQL replica streaming
+PASS pgBackRest has backups in repo1 (S3 bucket) and repo2 (second S3 bucket, DR copy)
+PASS Valkey answers PING
+PASS MicroShift node Ready
+PASS OpenShift Route serves the sample service
+PASS RDS PostgreSQL reachable from the VPC (TLS)

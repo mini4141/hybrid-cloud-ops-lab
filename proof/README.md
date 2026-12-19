@@ -33,3 +33,33 @@ Fleet hosts are Docker containers with systemd as PID 1; kind stands in for Micr
 - [02-kibana.png](phase1-local/screenshots/02-kibana.png): saved search "Fleet errors" over Filebeat -> Logstash -> Elasticsearch. The errors are real: MinIO drive timeouts while the laptop ran the CI pipeline.
 - [03-grafana-dr-drill.png](phase1-local/screenshots/03-grafana-dr-drill.png): DR dashboard during the drill: heartbeat failing, drill phases, `pg_up`, recovery.
 - [04-ci.png](phase1-local/screenshots/04-ci.png): GitHub Actions mirror of the pipeline.
+
+## Phase 2: AWS (ap-southeast-2)
+
+Cloud window 2026-12-19 14:40:05Z to 16:30:56Z (1 h 51 min). **Partial:** OpenStack (Sunbeam) did not finish bootstrapping in the window, so no OpenStack network, server or volume was created; the ap-southeast-1 units could not be applied (the account's service control policy denies that region), so the DR copy used a second bucket in ap-southeast-2.
+
+### Tests
+- [tests/cloud-smoke.txt](phase2-cloud/tests/cloud-smoke.txt): 12/12 checks pass: sample service through the ALB (counter in Valkey), Grafana and Kibana through the ALB (operator IP only), every VictoriaMetrics target up, fleet logs in Elasticsearch, streaming replica, pgBackRest backups in both repositories, Valkey, MicroShift node Ready, OpenShift Route, RDS over TLS.
+- [tests/ansible-check-cloud.txt](phase2-cloud/tests/ansible-check-cloud.txt): check mode against the LXD fleet: `changed=0` on every host; one MinIO task fails in check mode only (a command that is skipped in check mode feeds the next task).
+
+### Logs
+- [logs/apply-infra.txt](phase2-cloud/logs/apply-infra.txt), [logs/apply-host.txt](phase2-cloud/logs/apply-host.txt): Terragrunt applies (ap-southeast-1 refused by the SCP in the first run, kept as evidence).
+- [logs/terragrunt-plan.txt](phase2-cloud/logs/terragrunt-plan.txt): plan after apply: no changes for network, buckets, RDS and witness; the host shows 2 in-place changes; ap-southeast-1 units plan but are not applied.
+- [logs/lxc-list.txt](phase2-cloud/logs/lxc-list.txt): the LXD fleet (system containers pg-primary, pg-replica, valkey, minio, obs) and the `microshift` virtual machine on the EC2 host; Sunbeam's Juju controller also runs there.
+- [logs/ansible-run.txt](phase2-cloud/logs/ansible-run.txt): the same roles as Phase 1 over `community.general.lxd`; first full backups go to both S3 buckets with the instance role.
+- [logs/microshift-pods.txt](phase2-cloud/logs/microshift-pods.txt): MicroShift 4.19 (OKD, CentOS Stream 9, CRI-O) Ready; sample service, PostgreSQL/Valkey/RDS exporters running; the OpenShift Route answers through the router.
+- [logs/helmfile.txt](phase2-cloud/logs/helmfile.txt), [logs/helmfile-diff.txt](phase2-cloud/logs/helmfile-diff.txt): Helmfile sync on MicroShift. `helmfile diff` failed on the host: helm-diff 3.13.1 passes flags Helm 4.3 rejects (works locally with the helmfile image).
+- [logs/cloud-dr-drill.txt](phase2-cloud/logs/cloud-dr-drill.txt), [logs/cloud-dr-drill.json](phase2-cloud/logs/cloud-dr-drill.json), [logs/cloud-slo-report.md](phase2-cloud/logs/cloud-slo-report.md): the headline drill in AWS: LXD container `pg-primary` deleted, relaunched, rebuilt by Ansible, restored by pgBackRest from S3; **RPO 9.0 s (objective 30 s), RTO 97.3 s (objective 600 s): PASS**; replica reseeded and streaming.
+- [logs/hostdiag.txt](phase2-cloud/logs/hostdiag.txt): `hostdiag` inside the LXD container: 0.2-CPU unit throttled in 100 of 101 periods.
+- [logs/data-stores.txt](phase2-cloud/logs/data-stores.txt): PostgreSQL 16 heartbeat rows and timeline, pgBackRest repo1 and repo2, Valkey 8.1.4 (`sample:hits` 846), MinIO buckets and Valkey snapshots, RDS PostgreSQL 16.13 over TLS. The MinIO-to-S3 mirror listing came back empty and was not verified.
+- [logs/openstack-resources.txt](phase2-cloud/logs/openstack-resources.txt): why there is no OpenStack proof: Sunbeam's state at the end of the window.
+- [resources.txt](phase2-cloud/resources.txt): EC2 (m8i.4xlarge with nested virtualisation, t3.small witness), EBS, ALB with healthy targets, RDS db.t4g.micro single-AZ private, both buckets. The DR witness log query failed (Git Bash path conversion), so its CloudWatch output is not shown.
+
+### Screenshots
+- [01-cloud-grafana-fleet.png](phase2-cloud/screenshots/01-cloud-grafana-fleet.png): 10 targets up (including the RDS exporter), fleet metrics, MinIO objects growing with snapshots, steady sample-service traffic.
+- [02-cloud-kibana.png](phase2-cloud/screenshots/02-cloud-kibana.png): "Fleet errors" saved search over the LXD fleet's logs.
+- [03-cloud-grafana-dr-drill.png](phase2-cloud/screenshots/03-cloud-grafana-dr-drill.png): the AWS drill: heartbeat lost at 15:38:33Z, back at 15:40:10Z.
+- [04-cloud-sample-service.png](phase2-cloud/screenshots/04-cloud-sample-service.png): the sample service through the public ALB.
+
+## Phase 3: destroy
+- [phase3-destroy/verify-destroyed.txt](phase3-destroy/verify-destroyed.txt): `verify-destroyed.sh` exit 0: no instance, volume, ALB, RDS instance, NAT gateway or bucket left; remaining tagging-API hits are stale index entries confirmed gone by direct calls.

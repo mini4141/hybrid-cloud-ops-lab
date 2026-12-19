@@ -1,0 +1,531 @@
+21:49:53.078 INFO   The following units will be run, starting with dependencies and then their dependents:
+.
+├── ap-southeast-2\backup
+├── ap-southeast-2\backup-dr
+│   ╰── ap-southeast-2\witness
+╰── ap-southeast-2\network
+    ├── ap-southeast-2\rds
+    ╰── ap-southeast-2\witness
+21:49:53.229 INFO   [ap-southeast-2\backup-dr] Downloading OpenTofu/Terraform configurations from ..\modules\aws-backup into ..\..\.local\terragrunt-cache\zImxsgEQVNrjc26y5eUdpc2h-dI\Xu12RnRvj9JgXiq8ThsGBIWHVtI
+21:49:53.518 INFO   [ap-southeast-2\backup-dr] terraform: Initializing the backend...
+21:49:53.533 INFO   [ap-southeast-2\backup-dr] terraform: Successfully configured the backend "local"! Terraform will automatically
+21:49:53.533 INFO   [ap-southeast-2\backup-dr] terraform: use this backend unless the backend configuration changes.
+21:49:53.542 INFO   [ap-southeast-2\backup-dr] terraform: Initializing provider plugins...
+21:49:53.542 INFO   [ap-southeast-2\backup-dr] terraform: - Reusing version 6.75.0 of hashicorp/aws from the dependency lock file
+21:49:53.774 INFO   [ap-southeast-2\backup-dr] terraform: - Reusing version 3.9.1 of hashicorp/random from the dependency lock file
+21:49:58.364 INFO   [ap-southeast-2\backup-dr] terraform: - Using hashicorp/aws v6.75.0 from the shared cache directory
+21:50:00.480 STDOUT [ap-southeast-2\backup] terraform: random_id.suffix: Refreshing state... [id=XrxH]
+21:50:01.575 STDOUT [ap-southeast-2\network] terraform: aws_vpc.this: Refreshing state... [id=vpc-0cc93e796233cbbf2]
+21:50:01.799 STDOUT [ap-southeast-2\backup] terraform: aws_s3_bucket.this: Refreshing state... [id=hcol-backup-syd-5ebc47]
+21:50:04.529 STDOUT [ap-southeast-2\network] terraform: aws_internet_gateway.this: Refreshing state... [id=igw-02ead61fc066a91f9]
+21:50:04.530 STDOUT [ap-southeast-2\network] terraform: aws_subnet.public[0]: Refreshing state... [id=subnet-001459f6434da65ef]
+21:50:04.530 STDOUT [ap-southeast-2\network] terraform: aws_subnet.public[1]: Refreshing state... [id=subnet-0b224cd69fac72df0]
+21:50:04.811 INFO   [ap-southeast-2\backup-dr] terraform: - Using hashicorp/random v3.9.1 from the shared cache directory
+21:50:04.839 STDOUT [ap-southeast-2\network] terraform: aws_route_table.public: Refreshing state... [id=rtb-09f561ba5d0e67ad1]
+21:50:04.955 INFO   [ap-southeast-2\backup-dr] terraform: Terraform has been successfully initialized!
+21:50:04.955 INFO   [ap-southeast-2\backup-dr] terraform: You may now begin working with Terraform. Try running "terraform plan" to see
+21:50:04.955 INFO   [ap-southeast-2\backup-dr] terraform: any changes that are required for your infrastructure. All Terraform commands
+21:50:04.955 INFO   [ap-southeast-2\backup-dr] terraform: should now work.
+21:50:04.955 INFO   [ap-southeast-2\backup-dr] terraform: If you ever set or change modules or backend configuration for Terraform,
+21:50:04.955 INFO   [ap-southeast-2\backup-dr] terraform: rerun this command to reinitialize your working directory. If you forget, other
+21:50:04.955 INFO   [ap-southeast-2\backup-dr] terraform: commands will detect it and remind you to do so if necessary.
+21:50:05.546 STDOUT [ap-southeast-2\network] terraform: aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-07ff5ad25ddb85173]
+21:50:05.547 STDOUT [ap-southeast-2\network] terraform: aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-00bfdc3f4ee438897]
+21:50:06.141 STDOUT [ap-southeast-2\network] terraform: No changes. Your infrastructure matches the configuration.
+21:50:06.143 STDOUT [ap-southeast-2\network] terraform: Terraform has compared your real infrastructure against your configuration
+21:50:06.143 STDOUT [ap-southeast-2\network] terraform: and found no differences, so no changes are needed.
+21:50:06.726 STDOUT [ap-southeast-2\backup] terraform: aws_s3_bucket_public_access_block.this: Refreshing state... [id=hcol-backup-syd-5ebc47]
+21:50:06.726 STDOUT [ap-southeast-2\backup] terraform: aws_s3_bucket_server_side_encryption_configuration.this: Refreshing state... [id=hcol-backup-syd-5ebc47]
+21:50:06.727 STDOUT [ap-southeast-2\backup] terraform: aws_s3_bucket_lifecycle_configuration.this: Refreshing state... [id=hcol-backup-syd-5ebc47]
+21:50:07.812 STDOUT [ap-southeast-2\network] terraform: Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+21:50:07.812 STDOUT [ap-southeast-2\network] terraform: Outputs:
+21:50:07.812 STDOUT [ap-southeast-2\network] terraform: subnet_ids = [
+21:50:07.812 STDOUT [ap-southeast-2\network] terraform:   "subnet-001459f6434da65ef",
+21:50:07.812 STDOUT [ap-southeast-2\network] terraform:   "subnet-0b224cd69fac72df0",
+21:50:07.812 STDOUT [ap-southeast-2\network] terraform: ]
+21:50:07.812 STDOUT [ap-southeast-2\network] terraform: vpc_cidr = "10.70.0.0/16"
+21:50:07.812 STDOUT [ap-southeast-2\network] terraform: vpc_id = "vpc-0cc93e796233cbbf2"
+21:50:08.492 STDOUT [ap-southeast-2\backup] terraform: No changes. Your infrastructure matches the configuration.
+21:50:08.492 STDOUT [ap-southeast-2\backup] terraform: Terraform has compared your real infrastructure against your configuration
+21:50:08.492 STDOUT [ap-southeast-2\backup] terraform: and found no differences, so no changes are needed.
+21:50:10.428 STDOUT [ap-southeast-2\backup] terraform: Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+21:50:10.428 STDOUT [ap-southeast-2\backup] terraform: Outputs:
+21:50:10.428 STDOUT [ap-southeast-2\backup] terraform: bucket = "hcol-backup-syd-5ebc47"
+21:50:10.428 STDOUT [ap-southeast-2\backup] terraform: bucket_arn = "arn:aws:s3:::hcol-backup-syd-5ebc47"
+21:50:13.555 STDOUT [ap-southeast-2\backup-dr] terraform: Terraform used the selected providers to generate the following execution
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform: plan. Resource actions are indicated with the following symbols:
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:   + create
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform: Terraform will perform the following actions:
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:   # aws_s3_bucket.this will be created
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:   + resource "aws_s3_bucket" "this" {
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + acceleration_status         = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + acl                         = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + arn                         = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + bucket                      = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + bucket_domain_name          = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + bucket_namespace            = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + bucket_prefix               = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + bucket_region               = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + bucket_regional_domain_name = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + force_destroy               = true
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + hosted_zone_id              = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + id                          = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + object_lock_enabled         = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + policy                      = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + region                      = "ap-southeast-2"
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + request_payer               = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + tags_all                    = {
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:           + "Ephemeral" = "true"
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:           + "ManagedBy" = "terragrunt"
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:           + "Owner"     = "alvieirvansyah"
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:         }
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + website_domain              = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + website_endpoint            = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + cors_rule (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + grant (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + lifecycle_rule (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + logging (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + object_lock_configuration (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + replication_configuration (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + server_side_encryption_configuration (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + versioning (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + website (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:     }
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:   # aws_s3_bucket_lifecycle_configuration.this will be created
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:   + resource "aws_s3_bucket_lifecycle_configuration" "this" {
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + bucket                                 = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + expected_bucket_owner                  = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + id                                     = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + region                                 = "ap-southeast-2"
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + transition_default_minimum_object_size = "all_storage_classes_128K"
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + rule {
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:           + id     = "expire-lab-data"
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:           + status = "Enabled"
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:             # (1 unchanged attribute hidden)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:           + expiration {
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:               + days                         = 7
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:               + expired_object_delete_marker = false
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:             }
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:           + filter {
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:                 # (1 unchanged attribute hidden)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:             }
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:         }
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:     }
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:   # aws_s3_bucket_public_access_block.this will be created
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:   + resource "aws_s3_bucket_public_access_block" "this" {
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + block_public_acls       = true
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + block_public_policy     = true
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + bucket                  = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + id                      = (known after apply)
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + ignore_public_acls      = true
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + region                  = "ap-southeast-2"
+21:50:13.557 STDOUT [ap-southeast-2\backup-dr] terraform:       + restrict_public_buckets = true
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:     }
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:   # aws_s3_bucket_server_side_encryption_configuration.this will be created
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:   + resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:       + bucket = (known after apply)
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:       + id     = (known after apply)
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:       + region = "ap-southeast-2"
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:       + rule {
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:           + blocked_encryption_types = (known after apply)
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:           + bucket_key_enabled       = (known after apply)
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:           + apply_server_side_encryption_by_default {
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:               + kms_master_key_id = (known after apply)
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:               + sse_algorithm     = "AES256"
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:             }
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:         }
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:     }
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:   # random_id.suffix will be created
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:   + resource "random_id" "suffix" {
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:       + b64_std     = (known after apply)
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:       + b64_url     = (known after apply)
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:       + byte_length = 3
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:       + dec         = (known after apply)
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:       + hex         = (known after apply)
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:       + id          = (known after apply)
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:     }
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform: Plan: 5 to add, 0 to change, 0 to destroy.
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform: Changes to Outputs:
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:   + bucket     = (known after apply)
+21:50:13.558 STDOUT [ap-southeast-2\backup-dr] terraform:   + bucket_arn = (known after apply)
+21:50:14.007 STDOUT [ap-southeast-2\backup-dr] terraform: random_id.suffix: Creating...
+21:50:14.009 STDOUT [ap-southeast-2\backup-dr] terraform: random_id.suffix: Creation complete after 0s [id=hPKg]
+21:50:15.278 STDOUT [ap-southeast-2\backup-dr] terraform: aws_s3_bucket.this: Creating...
+21:50:17.262 STDOUT [ap-southeast-2\rds] terraform: random_password.master: Refreshing state... [id=none]
+21:50:18.423 STDOUT [ap-southeast-2\rds] terraform: aws_db_subnet_group.this: Refreshing state... [id=hcol-managed-pg]
+21:50:18.425 STDOUT [ap-southeast-2\rds] terraform: aws_security_group.db: Refreshing state... [id=sg-063609f7c961248aa]
+21:50:19.770 STDOUT [ap-southeast-2\rds] terraform: aws_db_instance.this: Refreshing state... [id=db-IFWMAZ25UPHEIMTS2N6SBVMQIQ]
+21:50:20.280 STDOUT [ap-southeast-2\rds] terraform: No changes. Your infrastructure matches the configuration.
+21:50:20.284 STDOUT [ap-southeast-2\rds] terraform: Terraform has compared your real infrastructure against your configuration
+21:50:20.284 STDOUT [ap-southeast-2\rds] terraform: and found no differences, so no changes are needed.
+21:50:21.681 STDOUT [ap-southeast-2\backup-dr] terraform: aws_s3_bucket.this: Creation complete after 7s [id=hcol-backup-dr-84f2a0]
+21:50:21.700 STDOUT [ap-southeast-2\backup-dr] terraform: aws_s3_bucket_public_access_block.this: Creating...
+21:50:21.700 STDOUT [ap-southeast-2\backup-dr] terraform: aws_s3_bucket_server_side_encryption_configuration.this: Creating...
+21:50:21.717 STDOUT [ap-southeast-2\backup-dr] terraform: aws_s3_bucket_lifecycle_configuration.this: Creating...
+21:50:21.825 STDOUT [ap-southeast-2\rds] terraform: Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+21:50:21.825 STDOUT [ap-southeast-2\rds] terraform: Outputs:
+21:50:21.826 STDOUT [ap-southeast-2\rds] terraform: endpoint = "hcol-managed-pg.c7uuag6y6eil.ap-southeast-2.rds.amazonaws.com"
+21:50:21.826 STDOUT [ap-southeast-2\rds] terraform: password = <sensitive>
+21:50:22.743 STDOUT [ap-southeast-2\backup-dr] terraform: aws_s3_bucket_public_access_block.this: Creation complete after 1s [id=hcol-backup-dr-84f2a0]
+21:50:23.187 STDOUT [ap-southeast-2\backup-dr] terraform: aws_s3_bucket_server_side_encryption_configuration.this: Creation complete after 1s [id=hcol-backup-dr-84f2a0]
+21:50:31.717 STDOUT [ap-southeast-2\backup-dr] terraform: aws_s3_bucket_lifecycle_configuration.this: Still creating... [00m10s elapsed]
+21:50:41.718 STDOUT [ap-southeast-2\backup-dr] terraform: aws_s3_bucket_lifecycle_configuration.this: Still creating... [00m20s elapsed]
+21:50:51.719 STDOUT [ap-southeast-2\backup-dr] terraform: aws_s3_bucket_lifecycle_configuration.this: Still creating... [00m30s elapsed]
+21:51:01.721 STDOUT [ap-southeast-2\backup-dr] terraform: aws_s3_bucket_lifecycle_configuration.this: Still creating... [00m40s elapsed]
+21:51:11.721 STDOUT [ap-southeast-2\backup-dr] terraform: aws_s3_bucket_lifecycle_configuration.this: Still creating... [00m50s elapsed]
+21:51:20.794 STDOUT [ap-southeast-2\backup-dr] terraform: aws_s3_bucket_lifecycle_configuration.this: Creation complete after 59s [id=hcol-backup-dr-84f2a0]
+21:51:20.883 STDOUT [ap-southeast-2\backup-dr] terraform: Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+21:51:20.883 STDOUT [ap-southeast-2\backup-dr] terraform: Outputs:
+21:51:20.883 STDOUT [ap-southeast-2\backup-dr] terraform: bucket = "hcol-backup-dr-84f2a0"
+21:51:20.883 STDOUT [ap-southeast-2\backup-dr] terraform: bucket_arn = "arn:aws:s3:::hcol-backup-dr-84f2a0"
+21:51:23.844 INFO   [ap-southeast-2\witness] Downloading OpenTofu/Terraform configurations from ..\modules\aws-host into ..\..\.local\terragrunt-cache\iD-Om9uRjaLE177agLL9Jw-kA0w\7DVo5zQvNFdT0Ad_ESiuQeXpZOY
+21:51:24.027 INFO   [ap-southeast-2\witness] terraform: Initializing the backend...
+21:51:24.047 INFO   [ap-southeast-2\witness] terraform: Successfully configured the backend "local"! Terraform will automatically
+21:51:24.047 INFO   [ap-southeast-2\witness] terraform: use this backend unless the backend configuration changes.
+21:51:24.054 INFO   [ap-southeast-2\witness] terraform: Initializing provider plugins...
+21:51:24.054 INFO   [ap-southeast-2\witness] terraform: - Reusing version 6.75.0 of hashicorp/aws from the dependency lock file
+21:51:26.654 INFO   [ap-southeast-2\witness] terraform: - Using hashicorp/aws v6.75.0 from the shared cache directory
+21:51:32.335 INFO   [ap-southeast-2\witness] terraform: Terraform has been successfully initialized!
+21:51:32.335 INFO   [ap-southeast-2\witness] terraform: You may now begin working with Terraform. Try running "terraform plan" to see
+21:51:32.335 INFO   [ap-southeast-2\witness] terraform: any changes that are required for your infrastructure. All Terraform commands
+21:51:32.335 INFO   [ap-southeast-2\witness] terraform: should now work.
+21:51:32.335 INFO   [ap-southeast-2\witness] terraform: If you ever set or change modules or backend configuration for Terraform,
+21:51:32.335 INFO   [ap-southeast-2\witness] terraform: rerun this command to reinitialize your working directory. If you forget, other
+21:51:32.335 INFO   [ap-southeast-2\witness] terraform: commands will detect it and remind you to do so if necessary.
+21:51:40.679 STDOUT [ap-southeast-2\witness] terraform: data.aws_ssm_parameter.ubuntu[0]: Reading...
+21:51:40.680 STDOUT [ap-southeast-2\witness] terraform: data.aws_iam_policy_document.assume: Reading...
+21:51:40.682 STDOUT [ap-southeast-2\witness] terraform: data.aws_iam_policy_document.assume: Read complete after 0s [id=2851119427]
+21:51:41.704 STDOUT [ap-southeast-2\witness] terraform: data.aws_ssm_parameter.ubuntu[0]: Read complete after 1s [id=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id]
+21:51:41.911 STDOUT [ap-southeast-2\witness] terraform: Terraform used the selected providers to generate the following execution
+21:51:41.911 STDOUT [ap-southeast-2\witness] terraform: plan. Resource actions are indicated with the following symbols:
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:   + create
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:  <= read (data resources)
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform: Terraform will perform the following actions:
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:   # data.aws_iam_policy_document.host will be read during apply
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:   # (config refers to values not yet known)
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:  <= data "aws_iam_policy_document" "host" {
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:       + id            = (known after apply)
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:       + json          = (known after apply)
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:       + minified_json = (known after apply)
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:       + statement {
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:           + actions   = [
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:               + "s3:DeleteObject",
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:               + "s3:GetBucketLocation",
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:               + "s3:GetObject",
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:               + "s3:ListBucket",
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:               + "s3:PutObject",
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:             ]
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:           + resources = [
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:               + "arn:aws:s3:::hcol-backup-dr-84f2a0",
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:               + "arn:aws:s3:::hcol-backup-dr-84f2a0/*",
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:             ]
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:           + sid       = "Backups"
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:         }
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:       + statement {
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:           + actions   = [
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:               + "logs:CreateLogStream",
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:               + "logs:DescribeLogStreams",
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:               + "logs:PutLogEvents",
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:             ]
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:           + resources = [
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:               + (known after apply),
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:             ]
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:           + sid       = "Logs"
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:         }
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:     }
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:   # aws_cloudwatch_log_group.host will be created
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:   + resource "aws_cloudwatch_log_group" "host" {
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:       + arn                         = (known after apply)
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:       + deletion_protection_enabled = (known after apply)
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:       + id                          = (known after apply)
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:       + log_group_class             = (known after apply)
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:       + name                        = "/hcol/hcol-dr-witness"
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:       + name_prefix                 = (known after apply)
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:       + region                      = "ap-southeast-2"
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:       + retention_in_days           = 1
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:       + skip_destroy                = false
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:       + tags_all                    = {
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:           + "Ephemeral" = "true"
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:           + "ManagedBy" = "terragrunt"
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:           + "Owner"     = "alvieirvansyah"
+21:51:41.915 STDOUT [ap-southeast-2\witness] terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:         }
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:     }
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:   # aws_iam_instance_profile.host will be created
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:   + resource "aws_iam_instance_profile" "host" {
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + arn         = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + create_date = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + id          = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + name        = "hcol-dr-witness-host"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + name_prefix = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + path        = "/"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + role        = "hcol-dr-witness-host"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + tags_all    = {
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:           + "Ephemeral" = "true"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:           + "ManagedBy" = "terragrunt"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:           + "Owner"     = "alvieirvansyah"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:         }
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + unique_id   = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:     }
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:   # aws_iam_role.host will be created
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:   + resource "aws_iam_role" "host" {
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + arn                   = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + assume_role_policy    = jsonencode(
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:             {
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:               + Statement = [
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:                   + {
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:                       + Action    = "sts:AssumeRole"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:                       + Effect    = "Allow"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:                       + Principal = {
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:                           + Service = "ec2.amazonaws.com"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:                         }
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:                     },
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:                 ]
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:               + Version   = "2012-10-17"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:             }
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:         )
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + create_date           = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + force_detach_policies = false
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + id                    = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + managed_policy_arns   = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + max_session_duration  = 3600
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + name                  = "hcol-dr-witness-host"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + name_prefix           = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + path                  = "/"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + tags_all              = {
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:           + "Ephemeral" = "true"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:           + "ManagedBy" = "terragrunt"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:           + "Owner"     = "alvieirvansyah"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:         }
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + unique_id             = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + inline_policy (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:     }
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:   # aws_iam_role_policy.host will be created
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:   + resource "aws_iam_role_policy" "host" {
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + id          = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + name        = "backups-and-logs"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + name_prefix = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + policy      = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + role        = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:     }
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:   # aws_iam_role_policy_attachment.ssm will be created
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:   + resource "aws_iam_role_policy_attachment" "ssm" {
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + id         = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + role       = "hcol-dr-witness-host"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:     }
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:   # aws_instance.host will be created
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:   + resource "aws_instance" "host" {
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + ami                                  = (sensitive value)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + arn                                  = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + associate_public_ip_address          = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + availability_zone                    = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + disable_api_stop                     = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + disable_api_termination              = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + ebs_optimized                        = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + enable_primary_ipv6                  = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + force_destroy                        = false
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + get_password_data                    = false
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + host_id                              = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + host_resource_group_arn              = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + iam_instance_profile                 = "hcol-dr-witness-host"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + id                                   = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + instance_initiated_shutdown_behavior = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + instance_lifecycle                   = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + instance_state                       = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + instance_type                        = "t3.small"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + ipv6_address_count                   = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + ipv6_addresses                       = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + key_name                             = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + monitoring                           = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + outpost_arn                          = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + password_data                        = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + placement_group                      = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + placement_group_id                   = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + placement_partition_number           = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + primary_network_interface_id         = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + private_dns                          = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + private_ip                           = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + public_dns                           = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + public_ip                            = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + region                               = "ap-southeast-2"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + secondary_private_ips                = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + security_groups                      = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + source_dest_check                    = true
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + spot_instance_request_id             = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + subnet_id                            = "subnet-001459f6434da65ef"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + tags                                 = {
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:           + "Name" = "hcol-dr-witness"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:         }
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + tags_all                             = {
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:           + "Ephemeral" = "true"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:           + "ManagedBy" = "terragrunt"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:           + "Name"      = "hcol-dr-witness"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:           + "Owner"     = "alvieirvansyah"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:         }
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + tenancy                              = (known after apply)
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:       + user_data                            = <<-EOT
+21:51:41.916 STDOUT [ap-southeast-2\witness] terraform:             #cloud-config
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:             # DR witness: every 5 minutes, read the cross-region pgBackRest repository and the MinIO mirror
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:             # and write what it sees to CloudWatch Logs. Proves the copy in the second region is usable.
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:             package_update: true
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:             packages: [pgbackrest, jq]
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:             snap:
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:               commands:
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:                 - snap install aws-cli --classic
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:             write_files:
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:               - path: /etc/pgbackrest.conf
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:                 permissions: "0644"
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:                 content: |
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:                   [global]
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:                   repo1-type=s3
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:                   repo1-path=/cloud
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:                   repo1-s3-bucket=hcol-backup-dr-84f2a0
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:                   repo1-s3-endpoint=s3.ap-southeast-2.amazonaws.com
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:                   repo1-s3-region=ap-southeast-2
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:                   repo1-s3-key-type=auto
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:                   log-level-console=warn
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:                   [main]
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:                   pg1-path=/var/lib/postgresql/16/main
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:               - path: /usr/local/bin/dr-witness
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:                 permissions: "0755"
+21:51:41.917 STDOUT [ap-southeast-2\witness] terraform:                 content: |
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   #!/bin/sh
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   # Report the cross-region backup state to CloudWatch Logs.
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   set -u
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   export AWS_DEFAULT_REGION=ap-southeast-2
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   out=$(mktemp)
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   { echo "== pgbackrest info (repo in hcol-backup-dr-84f2a0)"; pgbackrest --stanza=main info 2>&1
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                     echo "== MinIO mirror objects"; /snap/bin/aws s3 ls "s3://hcol-backup-dr-84f2a0/minio-mirror/" --recursive 2>&1 | tail -5; } > "$out"
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   stream=$(hostname)
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   /snap/bin/aws logs create-log-stream --log-group-name /hcol/hcol-dr-witness --log-stream-name "$stream" 2>/dev/null || true
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   now=$(date +%s%3N)
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   jq -Rs --argjson t "$now" '[{timestamp: $t, message: .}]' "$out" > "$out.json"
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   /snap/bin/aws logs put-log-events --log-group-name /hcol/hcol-dr-witness --log-stream-name "$stream" --log-events "file://$out.json" >/dev/null
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   cat "$out"; rm -f "$out" "$out.json"
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:               - path: /etc/systemd/system/dr-witness.service
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                 content: |
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   [Unit]
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   Description=Check the cross-region backup copy
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   [Service]
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   Type=oneshot
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   ExecStart=/usr/local/bin/dr-witness
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:               - path: /etc/systemd/system/dr-witness.timer
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                 content: |
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   [Unit]
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   Description=Check the cross-region backup copy every 5 minutes
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   [Timer]
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   OnBootSec=2min
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   OnUnitActiveSec=5min
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   [Install]
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:                   WantedBy=timers.target
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:             runcmd:
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:               - systemctl daemon-reload
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:               - systemctl enable --now dr-witness.timer
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:         EOT
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:       + user_data_base64                     = (known after apply)
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:       + user_data_replace_on_change          = false
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:       + vpc_security_group_ids               = (known after apply)
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:       + capacity_reservation_specification (known after apply)
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:       + cpu_options (known after apply)
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:       + ebs_block_device (known after apply)
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:       + enclave_options (known after apply)
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:       + ephemeral_block_device (known after apply)
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:       + instance_market_options (known after apply)
+21:51:41.918 STDOUT [ap-southeast-2\witness] terraform:       + maintenance_options (known after apply)
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:       + metadata_options {
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + http_endpoint               = "enabled"
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + http_protocol_ipv6          = "disabled"
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + http_put_response_hop_limit = 2
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + http_tokens                 = "required"
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + instance_metadata_tags      = (known after apply)
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:         }
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:       + network_interface (known after apply)
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:       + primary_network_interface (known after apply)
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:       + private_dns_name_options (known after apply)
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:       + root_block_device {
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + delete_on_termination = true
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + device_name           = (known after apply)
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + encrypted             = true
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + iops                  = (known after apply)
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + kms_key_id            = (known after apply)
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + tags_all              = (known after apply)
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + throughput            = (known after apply)
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + volume_id             = (known after apply)
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + volume_size           = 10
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + volume_type           = "gp3"
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:         }
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:       + secondary_network_interface (known after apply)
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:     }
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:   # aws_security_group.host will be created
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:   + resource "aws_security_group" "host" {
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:       + arn                    = (known after apply)
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:       + description            = "No inbound except from the ALB"
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:       + egress                 = [
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:           + {
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:               + cidr_blocks      = [
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:                   + "0.0.0.0/0",
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:                 ]
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:               + from_port        = 0
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:               + ipv6_cidr_blocks = []
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:               + prefix_list_ids  = []
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:               + protocol         = "-1"
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:               + security_groups  = []
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:               + self             = false
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:               + to_port          = 0
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:                 # (1 unchanged attribute hidden)
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:             },
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:         ]
+21:51:41.919 STDOUT [ap-southeast-2\witness] terraform:       + id                     = (known after apply)
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:       + ingress                = (known after apply)
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:       + name                   = "hcol-dr-witness-host"
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:       + name_prefix            = (known after apply)
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:       + owner_id               = (known after apply)
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:       + region                 = "ap-southeast-2"
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:       + revoke_rules_on_delete = false
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:       + tags_all               = {
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:           + "Ephemeral" = "true"
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:           + "ManagedBy" = "terragrunt"
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:           + "Owner"     = "alvieirvansyah"
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:         }
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:       + vpc_id                 = "vpc-0cc93e796233cbbf2"
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:     }
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform: Plan: 7 to add, 0 to change, 0 to destroy.
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform: Changes to Outputs:
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:   + alb_dns     = ""
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:   + instance_id = (known after apply)
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:   + log_group   = "/hcol/hcol-dr-witness"
+21:51:41.920 STDOUT [ap-southeast-2\witness] terraform:   + private_ip  = (known after apply)
+21:51:43.477 STDOUT [ap-southeast-2\witness] terraform: aws_cloudwatch_log_group.host: Creating...
+21:51:43.478 STDOUT [ap-southeast-2\witness] terraform: aws_iam_role.host: Creating...
+21:51:43.478 STDOUT [ap-southeast-2\witness] terraform: aws_security_group.host: Creating...
+21:51:45.250 STDOUT [ap-southeast-2\witness] terraform: aws_cloudwatch_log_group.host: Creation complete after 2s [id=/hcol/hcol-dr-witness]
+21:51:45.267 STDOUT [ap-southeast-2\witness] terraform: data.aws_iam_policy_document.host: Reading...
+21:51:45.269 STDOUT [ap-southeast-2\witness] terraform: data.aws_iam_policy_document.host: Read complete after 0s [id=181905789]
+21:51:45.479 STDOUT [ap-southeast-2\witness] terraform: aws_iam_role.host: Creation complete after 2s [id=hcol-dr-witness-host]
+21:51:45.488 STDOUT [ap-southeast-2\witness] terraform: aws_iam_role_policy_attachment.ssm: Creating...
+21:51:45.490 STDOUT [ap-southeast-2\witness] terraform: aws_iam_instance_profile.host: Creating...
+21:51:45.490 STDOUT [ap-southeast-2\witness] terraform: aws_iam_role_policy.host: Creating...
+21:51:46.582 STDOUT [ap-southeast-2\witness] terraform: aws_iam_role_policy_attachment.ssm: Creation complete after 2s [id=hcol-dr-witness-host/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+21:51:47.003 STDOUT [ap-southeast-2\witness] terraform: aws_iam_role_policy.host: Creation complete after 2s [id=hcol-dr-witness-host:backups-and-logs]
+21:51:48.755 STDOUT [ap-southeast-2\witness] terraform: aws_security_group.host: Creation complete after 6s [id=sg-08dcb906033d9739d]
+21:51:53.546 STDOUT [ap-southeast-2\witness] terraform: aws_iam_instance_profile.host: Creation complete after 9s [id=hcol-dr-witness-host]
+21:51:53.558 STDOUT [ap-southeast-2\witness] terraform: aws_instance.host: Creating...
+21:52:03.559 STDOUT [ap-southeast-2\witness] terraform: aws_instance.host: Still creating... [00m10s elapsed]
+21:52:12.598 STDOUT [ap-southeast-2\witness] terraform: aws_instance.host: Creation complete after 19s [id=i-02e6b8a4ba2e4a084]
+21:52:12.696 STDOUT [ap-southeast-2\witness] terraform: Apply complete! Resources: 7 added, 0 changed, 0 destroyed.
+21:52:12.696 STDOUT [ap-southeast-2\witness] terraform: Outputs:
+21:52:12.696 STDOUT [ap-southeast-2\witness] terraform: alb_dns = ""
+21:52:12.696 STDOUT [ap-southeast-2\witness] terraform: instance_id = "i-02e6b8a4ba2e4a084"
+21:52:12.696 STDOUT [ap-southeast-2\witness] terraform: log_group = "/hcol/hcol-dr-witness"
+21:52:12.696 STDOUT [ap-southeast-2\witness] terraform: private_ip = "10.70.0.130"
+
+❯❯ Run Summary  5 units  2m
+   ────────────────────────────
+   Succeeded    5
+

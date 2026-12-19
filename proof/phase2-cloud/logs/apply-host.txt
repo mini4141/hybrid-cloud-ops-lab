@@ -1,0 +1,910 @@
+21:52:35.203 STDOUT terraform: data.aws_ssm_parameter.ubuntu[0]: Reading...
+21:52:35.212 STDOUT terraform: data.aws_iam_policy_document.assume: Reading...
+21:52:35.212 STDOUT terraform: data.aws_iam_policy_document.assume: Read complete after 0s [id=2851119427]
+21:52:36.400 STDOUT terraform: data.aws_ssm_parameter.ubuntu[0]: Read complete after 1s [id=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id]
+21:52:36.681 STDOUT terraform: Terraform used the selected providers to generate the following execution
+21:52:36.682 STDOUT terraform: plan. Resource actions are indicated with the following symbols:
+21:52:36.682 STDOUT terraform:   + create
+21:52:36.682 STDOUT terraform:  <= read (data resources)
+21:52:36.682 STDOUT terraform: Terraform will perform the following actions:
+21:52:36.682 STDOUT terraform:   # data.aws_iam_policy_document.host will be read during apply
+21:52:36.682 STDOUT terraform:   # (config refers to values not yet known)
+21:52:36.682 STDOUT terraform:  <= data "aws_iam_policy_document" "host" {
+21:52:36.682 STDOUT terraform:       + id            = (known after apply)
+21:52:36.682 STDOUT terraform:       + json          = (known after apply)
+21:52:36.682 STDOUT terraform:       + minified_json = (known after apply)
+21:52:36.682 STDOUT terraform:       + statement {
+21:52:36.682 STDOUT terraform:           + actions   = [
+21:52:36.682 STDOUT terraform:               + "s3:DeleteObject",
+21:52:36.682 STDOUT terraform:               + "s3:GetBucketLocation",
+21:52:36.682 STDOUT terraform:               + "s3:GetObject",
+21:52:36.682 STDOUT terraform:               + "s3:ListBucket",
+21:52:36.682 STDOUT terraform:               + "s3:PutObject",
+21:52:36.682 STDOUT terraform:             ]
+21:52:36.683 STDOUT terraform:           + resources = [
+21:52:36.683 STDOUT terraform:               + "arn:aws:s3:::hcol-backup-dr-84f2a0",
+21:52:36.683 STDOUT terraform:               + "arn:aws:s3:::hcol-backup-dr-84f2a0/*",
+21:52:36.683 STDOUT terraform:               + "arn:aws:s3:::hcol-backup-syd-5ebc47",
+21:52:36.683 STDOUT terraform:               + "arn:aws:s3:::hcol-backup-syd-5ebc47/*",
+21:52:36.683 STDOUT terraform:             ]
+21:52:36.683 STDOUT terraform:           + sid       = "Backups"
+21:52:36.683 STDOUT terraform:         }
+21:52:36.683 STDOUT terraform:       + statement {
+21:52:36.683 STDOUT terraform:           + actions   = [
+21:52:36.683 STDOUT terraform:               + "logs:CreateLogStream",
+21:52:36.683 STDOUT terraform:               + "logs:DescribeLogStreams",
+21:52:36.683 STDOUT terraform:               + "logs:PutLogEvents",
+21:52:36.683 STDOUT terraform:             ]
+21:52:36.683 STDOUT terraform:           + resources = [
+21:52:36.683 STDOUT terraform:               + (known after apply),
+21:52:36.683 STDOUT terraform:             ]
+21:52:36.683 STDOUT terraform:           + sid       = "Logs"
+21:52:36.683 STDOUT terraform:         }
+21:52:36.683 STDOUT terraform:     }
+21:52:36.683 STDOUT terraform:   # aws_cloudwatch_log_group.host will be created
+21:52:36.683 STDOUT terraform:   + resource "aws_cloudwatch_log_group" "host" {
+21:52:36.683 STDOUT terraform:       + arn                         = (known after apply)
+21:52:36.684 STDOUT terraform:       + deletion_protection_enabled = (known after apply)
+21:52:36.684 STDOUT terraform:       + id                          = (known after apply)
+21:52:36.684 STDOUT terraform:       + log_group_class             = (known after apply)
+21:52:36.684 STDOUT terraform:       + name                        = "/hcol/hcol-lab"
+21:52:36.684 STDOUT terraform:       + name_prefix                 = (known after apply)
+21:52:36.684 STDOUT terraform:       + region                      = "ap-southeast-2"
+21:52:36.684 STDOUT terraform:       + retention_in_days           = 1
+21:52:36.684 STDOUT terraform:       + skip_destroy                = false
+21:52:36.684 STDOUT terraform:       + tags_all                    = {
+21:52:36.684 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.684 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.684 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.684 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.684 STDOUT terraform:         }
+21:52:36.684 STDOUT terraform:     }
+21:52:36.684 STDOUT terraform:   # aws_ebs_volume.data[0] will be created
+21:52:36.684 STDOUT terraform:   + resource "aws_ebs_volume" "data" {
+21:52:36.684 STDOUT terraform:       + arn               = (known after apply)
+21:52:36.684 STDOUT terraform:       + availability_zone = (known after apply)
+21:52:36.684 STDOUT terraform:       + create_time       = (known after apply)
+21:52:36.684 STDOUT terraform:       + encrypted         = true
+21:52:36.684 STDOUT terraform:       + final_snapshot    = false
+21:52:36.684 STDOUT terraform:       + id                = (known after apply)
+21:52:36.684 STDOUT terraform:       + iops              = (known after apply)
+21:52:36.684 STDOUT terraform:       + kms_key_id        = (known after apply)
+21:52:36.684 STDOUT terraform:       + region            = "ap-southeast-2"
+21:52:36.684 STDOUT terraform:       + size              = 60
+21:52:36.684 STDOUT terraform:       + snapshot_id       = (known after apply)
+21:52:36.684 STDOUT terraform:       + tags              = {
+21:52:36.684 STDOUT terraform:           + "Name" = "hcol-lab-data"
+21:52:36.684 STDOUT terraform:         }
+21:52:36.684 STDOUT terraform:       + tags_all          = {
+21:52:36.684 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.684 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.684 STDOUT terraform:           + "Name"      = "hcol-lab-data"
+21:52:36.684 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.684 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.684 STDOUT terraform:         }
+21:52:36.684 STDOUT terraform:       + throughput        = (known after apply)
+21:52:36.684 STDOUT terraform:       + type              = "gp3"
+21:52:36.684 STDOUT terraform:     }
+21:52:36.684 STDOUT terraform:   # aws_iam_instance_profile.host will be created
+21:52:36.684 STDOUT terraform:   + resource "aws_iam_instance_profile" "host" {
+21:52:36.684 STDOUT terraform:       + arn         = (known after apply)
+21:52:36.684 STDOUT terraform:       + create_date = (known after apply)
+21:52:36.684 STDOUT terraform:       + id          = (known after apply)
+21:52:36.684 STDOUT terraform:       + name        = "hcol-lab-host"
+21:52:36.684 STDOUT terraform:       + name_prefix = (known after apply)
+21:52:36.684 STDOUT terraform:       + path        = "/"
+21:52:36.684 STDOUT terraform:       + role        = "hcol-lab-host"
+21:52:36.685 STDOUT terraform:       + tags_all    = {
+21:52:36.685 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.685 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.685 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.685 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.685 STDOUT terraform:         }
+21:52:36.685 STDOUT terraform:       + unique_id   = (known after apply)
+21:52:36.685 STDOUT terraform:     }
+21:52:36.685 STDOUT terraform:   # aws_iam_role.host will be created
+21:52:36.685 STDOUT terraform:   + resource "aws_iam_role" "host" {
+21:52:36.685 STDOUT terraform:       + arn                   = (known after apply)
+21:52:36.685 STDOUT terraform:       + assume_role_policy    = jsonencode(
+21:52:36.685 STDOUT terraform:             {
+21:52:36.685 STDOUT terraform:               + Statement = [
+21:52:36.685 STDOUT terraform:                   + {
+21:52:36.685 STDOUT terraform:                       + Action    = "sts:AssumeRole"
+21:52:36.685 STDOUT terraform:                       + Effect    = "Allow"
+21:52:36.685 STDOUT terraform:                       + Principal = {
+21:52:36.685 STDOUT terraform:                           + Service = "ec2.amazonaws.com"
+21:52:36.685 STDOUT terraform:                         }
+21:52:36.685 STDOUT terraform:                     },
+21:52:36.685 STDOUT terraform:                 ]
+21:52:36.685 STDOUT terraform:               + Version   = "2012-10-17"
+21:52:36.685 STDOUT terraform:             }
+21:52:36.685 STDOUT terraform:         )
+21:52:36.685 STDOUT terraform:       + create_date           = (known after apply)
+21:52:36.685 STDOUT terraform:       + force_detach_policies = false
+21:52:36.685 STDOUT terraform:       + id                    = (known after apply)
+21:52:36.685 STDOUT terraform:       + managed_policy_arns   = (known after apply)
+21:52:36.685 STDOUT terraform:       + max_session_duration  = 3600
+21:52:36.685 STDOUT terraform:       + name                  = "hcol-lab-host"
+21:52:36.685 STDOUT terraform:       + name_prefix           = (known after apply)
+21:52:36.685 STDOUT terraform:       + path                  = "/"
+21:52:36.685 STDOUT terraform:       + tags_all              = {
+21:52:36.685 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.685 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.685 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.685 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.685 STDOUT terraform:         }
+21:52:36.685 STDOUT terraform:       + unique_id             = (known after apply)
+21:52:36.685 STDOUT terraform:       + inline_policy (known after apply)
+21:52:36.685 STDOUT terraform:     }
+21:52:36.685 STDOUT terraform:   # aws_iam_role_policy.host will be created
+21:52:36.685 STDOUT terraform:   + resource "aws_iam_role_policy" "host" {
+21:52:36.685 STDOUT terraform:       + id          = (known after apply)
+21:52:36.685 STDOUT terraform:       + name        = "backups-and-logs"
+21:52:36.685 STDOUT terraform:       + name_prefix = (known after apply)
+21:52:36.685 STDOUT terraform:       + policy      = (known after apply)
+21:52:36.685 STDOUT terraform:       + role        = (known after apply)
+21:52:36.685 STDOUT terraform:     }
+21:52:36.685 STDOUT terraform:   # aws_iam_role_policy_attachment.ssm will be created
+21:52:36.685 STDOUT terraform:   + resource "aws_iam_role_policy_attachment" "ssm" {
+21:52:36.685 STDOUT terraform:       + id         = (known after apply)
+21:52:36.685 STDOUT terraform:       + policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+21:52:36.685 STDOUT terraform:       + role       = "hcol-lab-host"
+21:52:36.685 STDOUT terraform:     }
+21:52:36.685 STDOUT terraform:   # aws_instance.host will be created
+21:52:36.685 STDOUT terraform:   + resource "aws_instance" "host" {
+21:52:36.686 STDOUT terraform:       + ami                                  = (sensitive value)
+21:52:36.686 STDOUT terraform:       + arn                                  = (known after apply)
+21:52:36.686 STDOUT terraform:       + associate_public_ip_address          = (known after apply)
+21:52:36.686 STDOUT terraform:       + availability_zone                    = (known after apply)
+21:52:36.686 STDOUT terraform:       + disable_api_stop                     = (known after apply)
+21:52:36.686 STDOUT terraform:       + disable_api_termination              = (known after apply)
+21:52:36.686 STDOUT terraform:       + ebs_optimized                        = (known after apply)
+21:52:36.686 STDOUT terraform:       + enable_primary_ipv6                  = (known after apply)
+21:52:36.686 STDOUT terraform:       + force_destroy                        = false
+21:52:36.686 STDOUT terraform:       + get_password_data                    = false
+21:52:36.686 STDOUT terraform:       + host_id                              = (known after apply)
+21:52:36.686 STDOUT terraform:       + host_resource_group_arn              = (known after apply)
+21:52:36.686 STDOUT terraform:       + iam_instance_profile                 = "hcol-lab-host"
+21:52:36.686 STDOUT terraform:       + id                                   = (known after apply)
+21:52:36.686 STDOUT terraform:       + instance_initiated_shutdown_behavior = (known after apply)
+21:52:36.686 STDOUT terraform:       + instance_lifecycle                   = (known after apply)
+21:52:36.686 STDOUT terraform:       + instance_state                       = (known after apply)
+21:52:36.686 STDOUT terraform:       + instance_type                        = "m8i.4xlarge"
+21:52:36.686 STDOUT terraform:       + ipv6_address_count                   = (known after apply)
+21:52:36.686 STDOUT terraform:       + ipv6_addresses                       = (known after apply)
+21:52:36.686 STDOUT terraform:       + key_name                             = (known after apply)
+21:52:36.686 STDOUT terraform:       + monitoring                           = (known after apply)
+21:52:36.686 STDOUT terraform:       + outpost_arn                          = (known after apply)
+21:52:36.686 STDOUT terraform:       + password_data                        = (known after apply)
+21:52:36.686 STDOUT terraform:       + placement_group                      = (known after apply)
+21:52:36.686 STDOUT terraform:       + placement_group_id                   = (known after apply)
+21:52:36.686 STDOUT terraform:       + placement_partition_number           = (known after apply)
+21:52:36.686 STDOUT terraform:       + primary_network_interface_id         = (known after apply)
+21:52:36.686 STDOUT terraform:       + private_dns                          = (known after apply)
+21:52:36.686 STDOUT terraform:       + private_ip                           = (known after apply)
+21:52:36.686 STDOUT terraform:       + public_dns                           = (known after apply)
+21:52:36.686 STDOUT terraform:       + public_ip                            = (known after apply)
+21:52:36.686 STDOUT terraform:       + region                               = "ap-southeast-2"
+21:52:36.686 STDOUT terraform:       + secondary_private_ips                = (known after apply)
+21:52:36.686 STDOUT terraform:       + security_groups                      = (known after apply)
+21:52:36.686 STDOUT terraform:       + source_dest_check                    = true
+21:52:36.686 STDOUT terraform:       + spot_instance_request_id             = (known after apply)
+21:52:36.686 STDOUT terraform:       + subnet_id                            = "subnet-001459f6434da65ef"
+21:52:36.686 STDOUT terraform:       + tags                                 = {
+21:52:36.686 STDOUT terraform:           + "Name" = "hcol-lab"
+21:52:36.686 STDOUT terraform:         }
+21:52:36.686 STDOUT terraform:       + tags_all                             = {
+21:52:36.686 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.686 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.686 STDOUT terraform:           + "Name"      = "hcol-lab"
+21:52:36.686 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.686 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.686 STDOUT terraform:         }
+21:52:36.686 STDOUT terraform:       + tenancy                              = (known after apply)
+21:52:36.686 STDOUT terraform:       + user_data                            = <<-EOT
+21:52:36.686 STDOUT terraform:             #cloud-config
+21:52:36.687 STDOUT terraform:             # Lab host bootstrap (Ubuntu 24.04, nested virtualisation on). Installs the tools, initialises LXD and starts
+21:52:36.687 STDOUT terraform:             # the long-running OpenStack (Sunbeam) bootstrap in the background. Everything else (fleet, MicroShift VM,
+21:52:36.687 STDOUT terraform:             # observability, Ansible, Helmfile) is driven by scripts/deploy.sh over SSM Run Command: no SSH, no key pair.
+21:52:36.687 STDOUT terraform:             package_update: true
+21:52:36.687 STDOUT terraform:             packages: [jq, unzip, socat, git, ansible, python3-psycopg, python3-yaml, postgresql-client-16, python3-openstackclient]
+21:52:36.687 STDOUT terraform:             write_files:
+21:52:36.687 STDOUT terraform:               - path: /etc/hcol/lxd-preseed.yaml
+21:52:36.687 STDOUT terraform:                 content: |
+21:52:36.687 STDOUT terraform:                   config: {}
+21:52:36.687 STDOUT terraform:                   networks:
+21:52:36.687 STDOUT terraform:                     - name: lxdbr0
+21:52:36.687 STDOUT terraform:                       type: bridge
+21:52:36.687 STDOUT terraform:                       config: { ipv4.address: 10.80.0.1/24, ipv4.nat: "true", ipv6.address: none }
+21:52:36.687 STDOUT terraform:                   storage_pools:
+21:52:36.687 STDOUT terraform:                     - name: default
+21:52:36.687 STDOUT terraform:                       driver: btrfs
+21:52:36.687 STDOUT terraform:                       config: { size: 80GiB }
+21:52:36.687 STDOUT terraform:                   profiles:
+21:52:36.687 STDOUT terraform:                     - name: default
+21:52:36.687 STDOUT terraform:                       devices:
+21:52:36.687 STDOUT terraform:                         root: { path: /, pool: default, type: disk }
+21:52:36.687 STDOUT terraform:                         eth0: { name: eth0, network: lxdbr0, type: nic }
+21:52:36.687 STDOUT terraform:               - path: /usr/local/sbin/hcol-sunbeam
+21:52:36.687 STDOUT terraform:                 permissions: "0755"
+21:52:36.687 STDOUT terraform:                 content: |
+21:52:36.687 STDOUT terraform:                   #!/bin/bash
+21:52:36.687 STDOUT terraform:                   # OpenStack single node (Sunbeam, snap "openstack" 2024.1/stable) with MicroCeph on the second EBS disk.
+21:52:36.687 STDOUT terraform:                   set -x
+21:52:36.687 STDOUT terraform:                   exec >>/var/log/hcol-sunbeam.log 2>&1
+21:52:36.687 STDOUT terraform:                   echo "start $(date -u +%FT%TZ)"
+21:52:36.687 STDOUT terraform:                   snap install openstack --channel 2024.1/stable
+21:52:36.688 STDOUT terraform:                   # The data volume is attached after the instance starts: wait for an unpartitioned, unmounted disk.
+21:52:36.688 STDOUT terraform:                   for i in $(seq 1 60); do
+21:52:36.688 STDOUT terraform:                     disk=$(lsblk -dnpo NAME,TYPE | awk '$2=="disk"{print $1}' | while read -r d; do
+21:52:36.688 STDOUT terraform:                       [ "$(lsblk -nro NAME "$d" | wc -l)" = 1 ] && [ -z "$(lsblk -nro MOUNTPOINT "$d" | tr -d '[:space:]')" ] && echo "$d"; done | head -1)
+21:52:36.688 STDOUT terraform:                     [ -n "$disk" ] && break; sleep 5
+21:52:36.688 STDOUT terraform:                   done
+21:52:36.688 STDOUT terraform:                   echo "MicroCeph disk: $disk"
+21:52:36.688 STDOUT terraform:                   fqdn=$(hostname -f)
+21:52:36.688 STDOUT terraform:                   cat > /home/ubuntu/sunbeam-manifest.yaml <<YAML
+21:52:36.688 STDOUT terraform:                   deployment:
+21:52:36.688 STDOUT terraform:                     microceph_config:
+21:52:36.688 STDOUT terraform:                       $fqdn:
+21:52:36.688 STDOUT terraform:                         osd_devices: $disk
+21:52:36.688 STDOUT terraform:                   YAML
+21:52:36.688 STDOUT terraform:                   chown ubuntu: /home/ubuntu/sunbeam-manifest.yaml
+21:52:36.688 STDOUT terraform:                   sudo -iu ubuntu bash -c 'sunbeam prepare-node-script --bootstrap | bash -x'
+21:52:36.688 STDOUT terraform:                   sudo -iu ubuntu sg snap_daemon -c 'sunbeam cluster bootstrap --manifest /home/ubuntu/sunbeam-manifest.yaml --role control,compute,storage --accept-defaults'
+21:52:36.688 STDOUT terraform:                   sudo -iu ubuntu sg snap_daemon -c 'sunbeam configure --accept-defaults --openrc /home/ubuntu/demo-openrc'
+21:52:36.688 STDOUT terraform:                   sudo -iu ubuntu sg snap_daemon -c 'sunbeam openrc > /home/ubuntu/admin-openrc'
+21:52:36.688 STDOUT terraform:                   echo "done $(date -u +%FT%TZ) rc=$?"
+21:52:36.688 STDOUT terraform:                   touch /var/lib/hcol-sunbeam.done
+21:52:36.688 STDOUT terraform:               - path: /etc/systemd/system/hcol-sunbeam.service
+21:52:36.688 STDOUT terraform:                 content: |
+21:52:36.688 STDOUT terraform:                   [Unit]
+21:52:36.688 STDOUT terraform:                   Description=OpenStack single-node bootstrap (Sunbeam)
+21:52:36.688 STDOUT terraform:                   After=network-online.target snapd.seeded.service
+21:52:36.688 STDOUT terraform:                   [Service]
+21:52:36.688 STDOUT terraform:                   Type=oneshot
+21:52:36.688 STDOUT terraform:                   TimeoutStartSec=0
+21:52:36.688 STDOUT terraform:                   ExecStart=/usr/local/sbin/hcol-sunbeam
+21:52:36.688 STDOUT terraform:               - path: /usr/local/sbin/hcol-tools
+21:52:36.688 STDOUT terraform:                 permissions: "0755"
+21:52:36.688 STDOUT terraform:                 content: |
+21:52:36.688 STDOUT terraform:                   #!/bin/bash
+21:52:36.688 STDOUT terraform:                   # Pinned CLI tools for the host: Terraform, Terragrunt, Helm, Helmfile, kubectl.
+21:52:36.688 STDOUT terraform:                   set -euo pipefail
+21:52:36.688 STDOUT terraform:                   cd /tmp
+21:52:36.688 STDOUT terraform:                   curl -fsSL -o tf.zip https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_linux_amd64.zip && unzip -o -q tf.zip -d /usr/local/bin
+21:52:36.688 STDOUT terraform:                   curl -fsSL -o /usr/local/bin/terragrunt https://github.com/gruntwork-io/terragrunt/releases/download/v1.2.4/terragrunt_linux_amd64
+21:52:36.688 STDOUT terraform:                   curl -fsSL https://get.helm.sh/helm-v4.3.2-linux-amd64.tar.gz | tar -xz --strip-components=1 -C /usr/local/bin linux-amd64/helm
+21:52:36.688 STDOUT terraform:                   curl -fsSL https://github.com/helmfile/helmfile/releases/download/v1.9.0/helmfile_1.9.0_linux_amd64.tar.gz | tar -xz -C /usr/local/bin helmfile
+21:52:36.689 STDOUT terraform:                   curl -fsSL -o /usr/local/bin/kubectl "https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl"
+21:52:36.689 STDOUT terraform:                   chmod +x /usr/local/bin/terragrunt /usr/local/bin/kubectl
+21:52:36.689 STDOUT terraform:                   helm plugin install https://github.com/databus23/helm-diff --version v3.13.1 --verify=false || true
+21:52:36.689 STDOUT terraform:             runcmd:
+21:52:36.689 STDOUT terraform:               - [systemctl, start, --no-block, hcol-sunbeam.service]
+21:52:36.689 STDOUT terraform:               - snap install aws-cli --classic
+21:52:36.689 STDOUT terraform:               - snap install lxd --channel=5.21/stable || snap refresh lxd --channel=5.21/stable
+21:52:36.689 STDOUT terraform:               - lxd waitready
+21:52:36.689 STDOUT terraform:               - sh -c 'lxd init --preseed < /etc/hcol/lxd-preseed.yaml'
+21:52:36.689 STDOUT terraform:               - /usr/local/sbin/hcol-tools
+21:52:36.689 STDOUT terraform:               - touch /var/lib/hcol-cloud-init.done
+21:52:36.689 STDOUT terraform:         EOT
+21:52:36.689 STDOUT terraform:       + user_data_base64                     = (known after apply)
+21:52:36.689 STDOUT terraform:       + user_data_replace_on_change          = false
+21:52:36.689 STDOUT terraform:       + vpc_security_group_ids               = (known after apply)
+21:52:36.689 STDOUT terraform:       + capacity_reservation_specification (known after apply)
+21:52:36.689 STDOUT terraform:       + cpu_options {
+21:52:36.689 STDOUT terraform:           + amd_sev_snp           = (known after apply)
+21:52:36.689 STDOUT terraform:           + core_count            = (known after apply)
+21:52:36.689 STDOUT terraform:           + nested_virtualization = "enabled"
+21:52:36.689 STDOUT terraform:           + threads_per_core      = (known after apply)
+21:52:36.689 STDOUT terraform:         }
+21:52:36.689 STDOUT terraform:       + ebs_block_device (known after apply)
+21:52:36.689 STDOUT terraform:       + enclave_options (known after apply)
+21:52:36.689 STDOUT terraform:       + ephemeral_block_device (known after apply)
+21:52:36.689 STDOUT terraform:       + instance_market_options (known after apply)
+21:52:36.689 STDOUT terraform:       + maintenance_options (known after apply)
+21:52:36.689 STDOUT terraform:       + metadata_options {
+21:52:36.689 STDOUT terraform:           + http_endpoint               = "enabled"
+21:52:36.689 STDOUT terraform:           + http_protocol_ipv6          = "disabled"
+21:52:36.689 STDOUT terraform:           + http_put_response_hop_limit = 2
+21:52:36.689 STDOUT terraform:           + http_tokens                 = "required"
+21:52:36.689 STDOUT terraform:           + instance_metadata_tags      = (known after apply)
+21:52:36.689 STDOUT terraform:         }
+21:52:36.689 STDOUT terraform:       + network_interface (known after apply)
+21:52:36.689 STDOUT terraform:       + primary_network_interface (known after apply)
+21:52:36.689 STDOUT terraform:       + private_dns_name_options (known after apply)
+21:52:36.689 STDOUT terraform:       + root_block_device {
+21:52:36.689 STDOUT terraform:           + delete_on_termination = true
+21:52:36.689 STDOUT terraform:           + device_name           = (known after apply)
+21:52:36.689 STDOUT terraform:           + encrypted             = true
+21:52:36.689 STDOUT terraform:           + iops                  = (known after apply)
+21:52:36.690 STDOUT terraform:           + kms_key_id            = (known after apply)
+21:52:36.690 STDOUT terraform:           + tags_all              = (known after apply)
+21:52:36.690 STDOUT terraform:           + throughput            = (known after apply)
+21:52:36.690 STDOUT terraform:           + volume_id             = (known after apply)
+21:52:36.690 STDOUT terraform:           + volume_size           = 200
+21:52:36.690 STDOUT terraform:           + volume_type           = "gp3"
+21:52:36.690 STDOUT terraform:         }
+21:52:36.690 STDOUT terraform:       + secondary_network_interface (known after apply)
+21:52:36.690 STDOUT terraform:     }
+21:52:36.690 STDOUT terraform:   # aws_lb.this[0] will be created
+21:52:36.690 STDOUT terraform:   + resource "aws_lb" "this" {
+21:52:36.690 STDOUT terraform:       + arn                                                          = (known after apply)
+21:52:36.690 STDOUT terraform:       + arn_suffix                                                   = (known after apply)
+21:52:36.690 STDOUT terraform:       + client_keep_alive                                            = 3600
+21:52:36.690 STDOUT terraform:       + desync_mitigation_mode                                       = "defensive"
+21:52:36.690 STDOUT terraform:       + dns_name                                                     = (known after apply)
+21:52:36.690 STDOUT terraform:       + drop_invalid_header_fields                                   = false
+21:52:36.690 STDOUT terraform:       + enable_deletion_protection                                   = false
+21:52:36.690 STDOUT terraform:       + enable_http2                                                 = true
+21:52:36.690 STDOUT terraform:       + enable_prefix_for_ipv6_source_nat                            = (known after apply)
+21:52:36.690 STDOUT terraform:       + enable_tls_version_and_cipher_suite_headers                  = false
+21:52:36.690 STDOUT terraform:       + enable_waf_fail_open                                         = false
+21:52:36.690 STDOUT terraform:       + enable_xff_client_port                                       = false
+21:52:36.690 STDOUT terraform:       + enable_zonal_shift                                           = false
+21:52:36.691 STDOUT terraform:       + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+21:52:36.691 STDOUT terraform:       + id                                                           = (known after apply)
+21:52:36.691 STDOUT terraform:       + idle_timeout                                                 = 60
+21:52:36.691 STDOUT terraform:       + internal                                                     = (known after apply)
+21:52:36.691 STDOUT terraform:       + ip_address_type                                              = (known after apply)
+21:52:36.691 STDOUT terraform:       + load_balancer_type                                           = "application"
+21:52:36.691 STDOUT terraform:       + name                                                         = "hcol-lab"
+21:52:36.691 STDOUT terraform:       + name_prefix                                                  = (known after apply)
+21:52:36.691 STDOUT terraform:       + preserve_host_header                                         = false
+21:52:36.691 STDOUT terraform:       + region                                                       = "ap-southeast-2"
+21:52:36.691 STDOUT terraform:       + secondary_ips_auto_assigned_per_subnet                       = (known after apply)
+21:52:36.691 STDOUT terraform:       + security_groups                                              = (known after apply)
+21:52:36.691 STDOUT terraform:       + subnets                                                      = [
+21:52:36.691 STDOUT terraform:           + "subnet-001459f6434da65ef",
+21:52:36.691 STDOUT terraform:           + "subnet-0b224cd69fac72df0",
+21:52:36.691 STDOUT terraform:         ]
+21:52:36.691 STDOUT terraform:       + tags_all                                                     = {
+21:52:36.691 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.691 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.691 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.691 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.691 STDOUT terraform:         }
+21:52:36.691 STDOUT terraform:       + vpc_id                                                       = (known after apply)
+21:52:36.691 STDOUT terraform:       + xff_header_processing_mode                                   = "append"
+21:52:36.691 STDOUT terraform:       + zone_id                                                      = (known after apply)
+21:52:36.691 STDOUT terraform:       + subnet_mapping (known after apply)
+21:52:36.691 STDOUT terraform:     }
+21:52:36.691 STDOUT terraform:   # aws_lb_listener.this["app"] will be created
+21:52:36.691 STDOUT terraform:   + resource "aws_lb_listener" "this" {
+21:52:36.691 STDOUT terraform:       + arn                                                                   = (known after apply)
+21:52:36.691 STDOUT terraform:       + id                                                                    = (known after apply)
+21:52:36.691 STDOUT terraform:       + load_balancer_arn                                                     = (known after apply)
+21:52:36.691 STDOUT terraform:       + port                                                                  = 30080
+21:52:36.691 STDOUT terraform:       + protocol                                                              = "HTTP"
+21:52:36.691 STDOUT terraform:       + region                                                                = "ap-southeast-2"
+21:52:36.691 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+21:52:36.691 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+21:52:36.691 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+21:52:36.691 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+21:52:36.691 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+21:52:36.691 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+21:52:36.691 STDOUT terraform:       + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+21:52:36.691 STDOUT terraform:       + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+21:52:36.691 STDOUT terraform:       + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+21:52:36.691 STDOUT terraform:       + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+21:52:36.691 STDOUT terraform:       + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+21:52:36.691 STDOUT terraform:       + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+21:52:36.691 STDOUT terraform:       + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+21:52:36.691 STDOUT terraform:       + routing_http_response_access_control_max_age_header_value             = (known after apply)
+21:52:36.691 STDOUT terraform:       + routing_http_response_content_security_policy_header_value            = (known after apply)
+21:52:36.691 STDOUT terraform:       + routing_http_response_server_enabled                                  = (known after apply)
+21:52:36.692 STDOUT terraform:       + routing_http_response_strict_transport_security_header_value          = (known after apply)
+21:52:36.692 STDOUT terraform:       + routing_http_response_x_content_type_options_header_value             = (known after apply)
+21:52:36.692 STDOUT terraform:       + routing_http_response_x_frame_options_header_value                    = (known after apply)
+21:52:36.692 STDOUT terraform:       + ssl_policy                                                            = (known after apply)
+21:52:36.692 STDOUT terraform:       + tags_all                                                              = {
+21:52:36.692 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.692 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.692 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.692 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.692 STDOUT terraform:         }
+21:52:36.692 STDOUT terraform:       + tcp_idle_timeout_seconds                                              = (known after apply)
+21:52:36.692 STDOUT terraform:       + default_action {
+21:52:36.692 STDOUT terraform:           + order            = (known after apply)
+21:52:36.692 STDOUT terraform:           + target_group_arn = (known after apply)
+21:52:36.692 STDOUT terraform:           + type             = "forward"
+21:52:36.692 STDOUT terraform:         }
+21:52:36.692 STDOUT terraform:       + mutual_authentication (known after apply)
+21:52:36.692 STDOUT terraform:     }
+21:52:36.692 STDOUT terraform:   # aws_lb_listener.this["grafana"] will be created
+21:52:36.692 STDOUT terraform:   + resource "aws_lb_listener" "this" {
+21:52:36.692 STDOUT terraform:       + arn                                                                   = (known after apply)
+21:52:36.692 STDOUT terraform:       + id                                                                    = (known after apply)
+21:52:36.692 STDOUT terraform:       + load_balancer_arn                                                     = (known after apply)
+21:52:36.692 STDOUT terraform:       + port                                                                  = 3000
+21:52:36.692 STDOUT terraform:       + protocol                                                              = "HTTP"
+21:52:36.692 STDOUT terraform:       + region                                                                = "ap-southeast-2"
+21:52:36.692 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+21:52:36.692 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+21:52:36.692 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+21:52:36.692 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+21:52:36.692 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+21:52:36.692 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+21:52:36.692 STDOUT terraform:       + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+21:52:36.692 STDOUT terraform:       + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+21:52:36.692 STDOUT terraform:       + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+21:52:36.692 STDOUT terraform:       + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+21:52:36.692 STDOUT terraform:       + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+21:52:36.692 STDOUT terraform:       + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_access_control_max_age_header_value             = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_content_security_policy_header_value            = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_server_enabled                                  = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_strict_transport_security_header_value          = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_x_content_type_options_header_value             = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_x_frame_options_header_value                    = (known after apply)
+21:52:36.693 STDOUT terraform:       + ssl_policy                                                            = (known after apply)
+21:52:36.693 STDOUT terraform:       + tags_all                                                              = {
+21:52:36.693 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.693 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.693 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.693 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.693 STDOUT terraform:         }
+21:52:36.693 STDOUT terraform:       + tcp_idle_timeout_seconds                                              = (known after apply)
+21:52:36.693 STDOUT terraform:       + default_action {
+21:52:36.693 STDOUT terraform:           + order            = (known after apply)
+21:52:36.693 STDOUT terraform:           + target_group_arn = (known after apply)
+21:52:36.693 STDOUT terraform:           + type             = "forward"
+21:52:36.693 STDOUT terraform:         }
+21:52:36.693 STDOUT terraform:       + mutual_authentication (known after apply)
+21:52:36.693 STDOUT terraform:     }
+21:52:36.693 STDOUT terraform:   # aws_lb_listener.this["kibana"] will be created
+21:52:36.693 STDOUT terraform:   + resource "aws_lb_listener" "this" {
+21:52:36.693 STDOUT terraform:       + arn                                                                   = (known after apply)
+21:52:36.693 STDOUT terraform:       + id                                                                    = (known after apply)
+21:52:36.693 STDOUT terraform:       + load_balancer_arn                                                     = (known after apply)
+21:52:36.693 STDOUT terraform:       + port                                                                  = 5601
+21:52:36.693 STDOUT terraform:       + protocol                                                              = "HTTP"
+21:52:36.693 STDOUT terraform:       + region                                                                = "ap-southeast-2"
+21:52:36.693 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_access_control_max_age_header_value             = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_content_security_policy_header_value            = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_server_enabled                                  = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_strict_transport_security_header_value          = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_x_content_type_options_header_value             = (known after apply)
+21:52:36.693 STDOUT terraform:       + routing_http_response_x_frame_options_header_value                    = (known after apply)
+21:52:36.693 STDOUT terraform:       + ssl_policy                                                            = (known after apply)
+21:52:36.693 STDOUT terraform:       + tags_all                                                              = {
+21:52:36.693 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.693 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.693 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.693 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.693 STDOUT terraform:         }
+21:52:36.694 STDOUT terraform:       + tcp_idle_timeout_seconds                                              = (known after apply)
+21:52:36.694 STDOUT terraform:       + default_action {
+21:52:36.694 STDOUT terraform:           + order            = (known after apply)
+21:52:36.694 STDOUT terraform:           + target_group_arn = (known after apply)
+21:52:36.694 STDOUT terraform:           + type             = "forward"
+21:52:36.694 STDOUT terraform:         }
+21:52:36.694 STDOUT terraform:       + mutual_authentication (known after apply)
+21:52:36.694 STDOUT terraform:     }
+21:52:36.694 STDOUT terraform:   # aws_lb_target_group.this["app"] will be created
+21:52:36.694 STDOUT terraform:   + resource "aws_lb_target_group" "this" {
+21:52:36.694 STDOUT terraform:       + arn                                = (known after apply)
+21:52:36.694 STDOUT terraform:       + arn_suffix                         = (known after apply)
+21:52:36.694 STDOUT terraform:       + connection_termination             = (known after apply)
+21:52:36.694 STDOUT terraform:       + deregistration_delay               = "300"
+21:52:36.694 STDOUT terraform:       + id                                 = (known after apply)
+21:52:36.694 STDOUT terraform:       + ip_address_type                    = (known after apply)
+21:52:36.694 STDOUT terraform:       + lambda_multi_value_headers_enabled = false
+21:52:36.694 STDOUT terraform:       + load_balancer_arns                 = (known after apply)
+21:52:36.694 STDOUT terraform:       + load_balancing_algorithm_type      = (known after apply)
+21:52:36.694 STDOUT terraform:       + load_balancing_anomaly_mitigation  = (known after apply)
+21:52:36.694 STDOUT terraform:       + load_balancing_cross_zone_enabled  = (known after apply)
+21:52:36.694 STDOUT terraform:       + name                               = "hcol-lab-app"
+21:52:36.694 STDOUT terraform:       + name_prefix                        = (known after apply)
+21:52:36.694 STDOUT terraform:       + port                               = 30080
+21:52:36.694 STDOUT terraform:       + preserve_client_ip                 = (known after apply)
+21:52:36.695 STDOUT terraform:       + protocol                           = "HTTP"
+21:52:36.695 STDOUT terraform:       + protocol_version                   = (known after apply)
+21:52:36.695 STDOUT terraform:       + proxy_protocol_v2                  = false
+21:52:36.695 STDOUT terraform:       + region                             = "ap-southeast-2"
+21:52:36.695 STDOUT terraform:       + slow_start                         = 0
+21:52:36.695 STDOUT terraform:       + tags_all                           = {
+21:52:36.695 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.695 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.695 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.695 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.695 STDOUT terraform:         }
+21:52:36.695 STDOUT terraform:       + target_type                        = "instance"
+21:52:36.695 STDOUT terraform:       + vpc_id                             = "vpc-0cc93e796233cbbf2"
+21:52:36.695 STDOUT terraform:       + health_check {
+21:52:36.695 STDOUT terraform:           + enabled             = true
+21:52:36.695 STDOUT terraform:           + healthy_threshold   = 3
+21:52:36.695 STDOUT terraform:           + interval            = 30
+21:52:36.695 STDOUT terraform:           + matcher             = "200-399"
+21:52:36.695 STDOUT terraform:           + path                = "/healthz"
+21:52:36.695 STDOUT terraform:           + port                = "traffic-port"
+21:52:36.695 STDOUT terraform:           + protocol            = "HTTP"
+21:52:36.695 STDOUT terraform:           + timeout             = (known after apply)
+21:52:36.695 STDOUT terraform:           + unhealthy_threshold = 3
+21:52:36.695 STDOUT terraform:         }
+21:52:36.695 STDOUT terraform:       + stickiness (known after apply)
+21:52:36.695 STDOUT terraform:       + target_failover (known after apply)
+21:52:36.695 STDOUT terraform:       + target_group_health (known after apply)
+21:52:36.695 STDOUT terraform:       + target_health_state (known after apply)
+21:52:36.695 STDOUT terraform:     }
+21:52:36.695 STDOUT terraform:   # aws_lb_target_group.this["grafana"] will be created
+21:52:36.695 STDOUT terraform:   + resource "aws_lb_target_group" "this" {
+21:52:36.695 STDOUT terraform:       + arn                                = (known after apply)
+21:52:36.695 STDOUT terraform:       + arn_suffix                         = (known after apply)
+21:52:36.695 STDOUT terraform:       + connection_termination             = (known after apply)
+21:52:36.695 STDOUT terraform:       + deregistration_delay               = "300"
+21:52:36.695 STDOUT terraform:       + id                                 = (known after apply)
+21:52:36.695 STDOUT terraform:       + ip_address_type                    = (known after apply)
+21:52:36.695 STDOUT terraform:       + lambda_multi_value_headers_enabled = false
+21:52:36.695 STDOUT terraform:       + load_balancer_arns                 = (known after apply)
+21:52:36.695 STDOUT terraform:       + load_balancing_algorithm_type      = (known after apply)
+21:52:36.695 STDOUT terraform:       + load_balancing_anomaly_mitigation  = (known after apply)
+21:52:36.695 STDOUT terraform:       + load_balancing_cross_zone_enabled  = (known after apply)
+21:52:36.695 STDOUT terraform:       + name                               = "hcol-lab-grafana"
+21:52:36.695 STDOUT terraform:       + name_prefix                        = (known after apply)
+21:52:36.695 STDOUT terraform:       + port                               = 3000
+21:52:36.695 STDOUT terraform:       + preserve_client_ip                 = (known after apply)
+21:52:36.695 STDOUT terraform:       + protocol                           = "HTTP"
+21:52:36.695 STDOUT terraform:       + protocol_version                   = (known after apply)
+21:52:36.695 STDOUT terraform:       + proxy_protocol_v2                  = false
+21:52:36.695 STDOUT terraform:       + region                             = "ap-southeast-2"
+21:52:36.695 STDOUT terraform:       + slow_start                         = 0
+21:52:36.695 STDOUT terraform:       + tags_all                           = {
+21:52:36.695 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.695 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.695 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.695 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.695 STDOUT terraform:         }
+21:52:36.695 STDOUT terraform:       + target_type                        = "instance"
+21:52:36.695 STDOUT terraform:       + vpc_id                             = "vpc-0cc93e796233cbbf2"
+21:52:36.695 STDOUT terraform:       + health_check {
+21:52:36.695 STDOUT terraform:           + enabled             = true
+21:52:36.695 STDOUT terraform:           + healthy_threshold   = 3
+21:52:36.695 STDOUT terraform:           + interval            = 30
+21:52:36.696 STDOUT terraform:           + matcher             = "200-399"
+21:52:36.696 STDOUT terraform:           + path                = "/api/health"
+21:52:36.696 STDOUT terraform:           + port                = "traffic-port"
+21:52:36.696 STDOUT terraform:           + protocol            = "HTTP"
+21:52:36.696 STDOUT terraform:           + timeout             = (known after apply)
+21:52:36.696 STDOUT terraform:           + unhealthy_threshold = 3
+21:52:36.696 STDOUT terraform:         }
+21:52:36.696 STDOUT terraform:       + stickiness (known after apply)
+21:52:36.696 STDOUT terraform:       + target_failover (known after apply)
+21:52:36.696 STDOUT terraform:       + target_group_health (known after apply)
+21:52:36.696 STDOUT terraform:       + target_health_state (known after apply)
+21:52:36.696 STDOUT terraform:     }
+21:52:36.696 STDOUT terraform:   # aws_lb_target_group.this["kibana"] will be created
+21:52:36.696 STDOUT terraform:   + resource "aws_lb_target_group" "this" {
+21:52:36.696 STDOUT terraform:       + arn                                = (known after apply)
+21:52:36.696 STDOUT terraform:       + arn_suffix                         = (known after apply)
+21:52:36.696 STDOUT terraform:       + connection_termination             = (known after apply)
+21:52:36.696 STDOUT terraform:       + deregistration_delay               = "300"
+21:52:36.696 STDOUT terraform:       + id                                 = (known after apply)
+21:52:36.696 STDOUT terraform:       + ip_address_type                    = (known after apply)
+21:52:36.696 STDOUT terraform:       + lambda_multi_value_headers_enabled = false
+21:52:36.696 STDOUT terraform:       + load_balancer_arns                 = (known after apply)
+21:52:36.696 STDOUT terraform:       + load_balancing_algorithm_type      = (known after apply)
+21:52:36.696 STDOUT terraform:       + load_balancing_anomaly_mitigation  = (known after apply)
+21:52:36.696 STDOUT terraform:       + load_balancing_cross_zone_enabled  = (known after apply)
+21:52:36.696 STDOUT terraform:       + name                               = "hcol-lab-kibana"
+21:52:36.696 STDOUT terraform:       + name_prefix                        = (known after apply)
+21:52:36.696 STDOUT terraform:       + port                               = 5601
+21:52:36.696 STDOUT terraform:       + preserve_client_ip                 = (known after apply)
+21:52:36.696 STDOUT terraform:       + protocol                           = "HTTP"
+21:52:36.696 STDOUT terraform:       + protocol_version                   = (known after apply)
+21:52:36.696 STDOUT terraform:       + proxy_protocol_v2                  = false
+21:52:36.696 STDOUT terraform:       + region                             = "ap-southeast-2"
+21:52:36.696 STDOUT terraform:       + slow_start                         = 0
+21:52:36.696 STDOUT terraform:       + tags_all                           = {
+21:52:36.696 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.696 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.696 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.696 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.696 STDOUT terraform:         }
+21:52:36.696 STDOUT terraform:       + target_type                        = "instance"
+21:52:36.696 STDOUT terraform:       + vpc_id                             = "vpc-0cc93e796233cbbf2"
+21:52:36.696 STDOUT terraform:       + health_check {
+21:52:36.696 STDOUT terraform:           + enabled             = true
+21:52:36.696 STDOUT terraform:           + healthy_threshold   = 3
+21:52:36.696 STDOUT terraform:           + interval            = 30
+21:52:36.696 STDOUT terraform:           + matcher             = "200-399"
+21:52:36.696 STDOUT terraform:           + path                = "/api/status"
+21:52:36.696 STDOUT terraform:           + port                = "traffic-port"
+21:52:36.696 STDOUT terraform:           + protocol            = "HTTP"
+21:52:36.696 STDOUT terraform:           + timeout             = (known after apply)
+21:52:36.696 STDOUT terraform:           + unhealthy_threshold = 3
+21:52:36.696 STDOUT terraform:         }
+21:52:36.696 STDOUT terraform:       + stickiness (known after apply)
+21:52:36.696 STDOUT terraform:       + target_failover (known after apply)
+21:52:36.696 STDOUT terraform:       + target_group_health (known after apply)
+21:52:36.696 STDOUT terraform:       + target_health_state (known after apply)
+21:52:36.696 STDOUT terraform:     }
+21:52:36.697 STDOUT terraform:   # aws_lb_target_group_attachment.this["app"] will be created
+21:52:36.697 STDOUT terraform:   + resource "aws_lb_target_group_attachment" "this" {
+21:52:36.697 STDOUT terraform:       + id               = (known after apply)
+21:52:36.697 STDOUT terraform:       + port             = 30080
+21:52:36.697 STDOUT terraform:       + region           = "ap-southeast-2"
+21:52:36.697 STDOUT terraform:       + target_group_arn = (known after apply)
+21:52:36.697 STDOUT terraform:       + target_id        = (known after apply)
+21:52:36.697 STDOUT terraform:     }
+21:52:36.697 STDOUT terraform:   # aws_lb_target_group_attachment.this["grafana"] will be created
+21:52:36.697 STDOUT terraform:   + resource "aws_lb_target_group_attachment" "this" {
+21:52:36.697 STDOUT terraform:       + id               = (known after apply)
+21:52:36.697 STDOUT terraform:       + port             = 3000
+21:52:36.697 STDOUT terraform:       + region           = "ap-southeast-2"
+21:52:36.697 STDOUT terraform:       + target_group_arn = (known after apply)
+21:52:36.697 STDOUT terraform:       + target_id        = (known after apply)
+21:52:36.697 STDOUT terraform:     }
+21:52:36.697 STDOUT terraform:   # aws_lb_target_group_attachment.this["kibana"] will be created
+21:52:36.697 STDOUT terraform:   + resource "aws_lb_target_group_attachment" "this" {
+21:52:36.697 STDOUT terraform:       + id               = (known after apply)
+21:52:36.697 STDOUT terraform:       + port             = 5601
+21:52:36.697 STDOUT terraform:       + region           = "ap-southeast-2"
+21:52:36.697 STDOUT terraform:       + target_group_arn = (known after apply)
+21:52:36.697 STDOUT terraform:       + target_id        = (known after apply)
+21:52:36.697 STDOUT terraform:     }
+21:52:36.697 STDOUT terraform:   # aws_security_group.alb[0] will be created
+21:52:36.697 STDOUT terraform:   + resource "aws_security_group" "alb" {
+21:52:36.697 STDOUT terraform:       + arn                    = (known after apply)
+21:52:36.697 STDOUT terraform:       + description            = "Public app port; dashboards from the operator only"
+21:52:36.697 STDOUT terraform:       + egress                 = [
+21:52:36.697 STDOUT terraform:           + {
+21:52:36.697 STDOUT terraform:               + cidr_blocks      = [
+21:52:36.697 STDOUT terraform:                   + "0.0.0.0/0",
+21:52:36.697 STDOUT terraform:                 ]
+21:52:36.697 STDOUT terraform:               + from_port        = 0
+21:52:36.697 STDOUT terraform:               + ipv6_cidr_blocks = []
+21:52:36.697 STDOUT terraform:               + prefix_list_ids  = []
+21:52:36.697 STDOUT terraform:               + protocol         = "-1"
+21:52:36.697 STDOUT terraform:               + security_groups  = []
+21:52:36.697 STDOUT terraform:               + self             = false
+21:52:36.697 STDOUT terraform:               + to_port          = 0
+21:52:36.697 STDOUT terraform:                 # (1 unchanged attribute hidden)
+21:52:36.697 STDOUT terraform:             },
+21:52:36.697 STDOUT terraform:         ]
+21:52:36.697 STDOUT terraform:       + id                     = (known after apply)
+21:52:36.697 STDOUT terraform:       + ingress                = [
+21:52:36.697 STDOUT terraform:           + {
+21:52:36.697 STDOUT terraform:               + cidr_blocks      = [
+21:52:36.697 STDOUT terraform:                   + "0.0.0.0/0",
+21:52:36.697 STDOUT terraform:                 ]
+21:52:36.697 STDOUT terraform:               + description      = "app"
+21:52:36.697 STDOUT terraform:               + from_port        = 30080
+21:52:36.697 STDOUT terraform:               + ipv6_cidr_blocks = []
+21:52:36.697 STDOUT terraform:               + prefix_list_ids  = []
+21:52:36.697 STDOUT terraform:               + protocol         = "tcp"
+21:52:36.697 STDOUT terraform:               + security_groups  = []
+21:52:36.697 STDOUT terraform:               + self             = false
+21:52:36.697 STDOUT terraform:               + to_port          = 30080
+21:52:36.698 STDOUT terraform:             },
+21:52:36.698 STDOUT terraform:           + {
+21:52:36.698 STDOUT terraform:               + cidr_blocks      = [
+21:52:36.698 STDOUT terraform:                   + "<operator-ip>/32",
+21:52:36.698 STDOUT terraform:                 ]
+21:52:36.698 STDOUT terraform:               + description      = "grafana"
+21:52:36.698 STDOUT terraform:               + from_port        = 3000
+21:52:36.698 STDOUT terraform:               + ipv6_cidr_blocks = []
+21:52:36.698 STDOUT terraform:               + prefix_list_ids  = []
+21:52:36.698 STDOUT terraform:               + protocol         = "tcp"
+21:52:36.698 STDOUT terraform:               + security_groups  = []
+21:52:36.698 STDOUT terraform:               + self             = false
+21:52:36.698 STDOUT terraform:               + to_port          = 3000
+21:52:36.698 STDOUT terraform:             },
+21:52:36.698 STDOUT terraform:           + {
+21:52:36.698 STDOUT terraform:               + cidr_blocks      = [
+21:52:36.698 STDOUT terraform:                   + "<operator-ip>/32",
+21:52:36.698 STDOUT terraform:                 ]
+21:52:36.698 STDOUT terraform:               + description      = "kibana"
+21:52:36.698 STDOUT terraform:               + from_port        = 5601
+21:52:36.698 STDOUT terraform:               + ipv6_cidr_blocks = []
+21:52:36.698 STDOUT terraform:               + prefix_list_ids  = []
+21:52:36.698 STDOUT terraform:               + protocol         = "tcp"
+21:52:36.698 STDOUT terraform:               + security_groups  = []
+21:52:36.698 STDOUT terraform:               + self             = false
+21:52:36.698 STDOUT terraform:               + to_port          = 5601
+21:52:36.698 STDOUT terraform:             },
+21:52:36.698 STDOUT terraform:         ]
+21:52:36.698 STDOUT terraform:       + name                   = "hcol-lab-alb"
+21:52:36.698 STDOUT terraform:       + name_prefix            = (known after apply)
+21:52:36.698 STDOUT terraform:       + owner_id               = (known after apply)
+21:52:36.698 STDOUT terraform:       + region                 = "ap-southeast-2"
+21:52:36.698 STDOUT terraform:       + revoke_rules_on_delete = false
+21:52:36.698 STDOUT terraform:       + tags_all               = {
+21:52:36.698 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.698 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.698 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.698 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.699 STDOUT terraform:         }
+21:52:36.699 STDOUT terraform:       + vpc_id                 = "vpc-0cc93e796233cbbf2"
+21:52:36.699 STDOUT terraform:     }
+21:52:36.699 STDOUT terraform:   # aws_security_group.host will be created
+21:52:36.699 STDOUT terraform:   + resource "aws_security_group" "host" {
+21:52:36.699 STDOUT terraform:       + arn                    = (known after apply)
+21:52:36.699 STDOUT terraform:       + description            = "No inbound except from the ALB"
+21:52:36.699 STDOUT terraform:       + egress                 = [
+21:52:36.699 STDOUT terraform:           + {
+21:52:36.699 STDOUT terraform:               + cidr_blocks      = [
+21:52:36.699 STDOUT terraform:                   + "0.0.0.0/0",
+21:52:36.699 STDOUT terraform:                 ]
+21:52:36.699 STDOUT terraform:               + from_port        = 0
+21:52:36.699 STDOUT terraform:               + ipv6_cidr_blocks = []
+21:52:36.699 STDOUT terraform:               + prefix_list_ids  = []
+21:52:36.699 STDOUT terraform:               + protocol         = "-1"
+21:52:36.699 STDOUT terraform:               + security_groups  = []
+21:52:36.700 STDOUT terraform:               + self             = false
+21:52:36.700 STDOUT terraform:               + to_port          = 0
+21:52:36.700 STDOUT terraform:                 # (1 unchanged attribute hidden)
+21:52:36.700 STDOUT terraform:             },
+21:52:36.700 STDOUT terraform:         ]
+21:52:36.700 STDOUT terraform:       + id                     = (known after apply)
+21:52:36.700 STDOUT terraform:       + ingress                = (known after apply)
+21:52:36.700 STDOUT terraform:       + name                   = "hcol-lab-host"
+21:52:36.700 STDOUT terraform:       + name_prefix            = (known after apply)
+21:52:36.700 STDOUT terraform:       + owner_id               = (known after apply)
+21:52:36.700 STDOUT terraform:       + region                 = "ap-southeast-2"
+21:52:36.700 STDOUT terraform:       + revoke_rules_on_delete = false
+21:52:36.700 STDOUT terraform:       + tags_all               = {
+21:52:36.700 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.700 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.700 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.700 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.700 STDOUT terraform:         }
+21:52:36.700 STDOUT terraform:       + vpc_id                 = "vpc-0cc93e796233cbbf2"
+21:52:36.700 STDOUT terraform:     }
+21:52:36.700 STDOUT terraform:   # aws_volume_attachment.data[0] will be created
+21:52:36.700 STDOUT terraform:   + resource "aws_volume_attachment" "data" {
+21:52:36.700 STDOUT terraform:       + device_name  = "/dev/sdf"
+21:52:36.700 STDOUT terraform:       + force_detach = true
+21:52:36.700 STDOUT terraform:       + id           = (known after apply)
+21:52:36.700 STDOUT terraform:       + instance_id  = (known after apply)
+21:52:36.700 STDOUT terraform:       + region       = "ap-southeast-2"
+21:52:36.700 STDOUT terraform:       + volume_id    = (known after apply)
+21:52:36.700 STDOUT terraform:     }
+21:52:36.700 STDOUT terraform:   # aws_vpc_security_group_ingress_rule.from_alb["app"] will be created
+21:52:36.700 STDOUT terraform:   + resource "aws_vpc_security_group_ingress_rule" "from_alb" {
+21:52:36.700 STDOUT terraform:       + arn                          = (known after apply)
+21:52:36.700 STDOUT terraform:       + description                  = "ALB to app"
+21:52:36.700 STDOUT terraform:       + from_port                    = 30080
+21:52:36.700 STDOUT terraform:       + id                           = (known after apply)
+21:52:36.700 STDOUT terraform:       + ip_protocol                  = "tcp"
+21:52:36.700 STDOUT terraform:       + referenced_security_group_id = (known after apply)
+21:52:36.700 STDOUT terraform:       + region                       = "ap-southeast-2"
+21:52:36.700 STDOUT terraform:       + security_group_id            = (known after apply)
+21:52:36.700 STDOUT terraform:       + security_group_rule_id       = (known after apply)
+21:52:36.700 STDOUT terraform:       + tags_all                     = {
+21:52:36.700 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.700 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.700 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.700 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.700 STDOUT terraform:         }
+21:52:36.700 STDOUT terraform:       + to_port                      = 30080
+21:52:36.700 STDOUT terraform:     }
+21:52:36.700 STDOUT terraform:   # aws_vpc_security_group_ingress_rule.from_alb["grafana"] will be created
+21:52:36.700 STDOUT terraform:   + resource "aws_vpc_security_group_ingress_rule" "from_alb" {
+21:52:36.700 STDOUT terraform:       + arn                          = (known after apply)
+21:52:36.700 STDOUT terraform:       + description                  = "ALB to grafana"
+21:52:36.700 STDOUT terraform:       + from_port                    = 3000
+21:52:36.700 STDOUT terraform:       + id                           = (known after apply)
+21:52:36.700 STDOUT terraform:       + ip_protocol                  = "tcp"
+21:52:36.700 STDOUT terraform:       + referenced_security_group_id = (known after apply)
+21:52:36.700 STDOUT terraform:       + region                       = "ap-southeast-2"
+21:52:36.700 STDOUT terraform:       + security_group_id            = (known after apply)
+21:52:36.700 STDOUT terraform:       + security_group_rule_id       = (known after apply)
+21:52:36.700 STDOUT terraform:       + tags_all                     = {
+21:52:36.700 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.700 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.700 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.700 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.700 STDOUT terraform:         }
+21:52:36.701 STDOUT terraform:       + to_port                      = 3000
+21:52:36.701 STDOUT terraform:     }
+21:52:36.701 STDOUT terraform:   # aws_vpc_security_group_ingress_rule.from_alb["kibana"] will be created
+21:52:36.701 STDOUT terraform:   + resource "aws_vpc_security_group_ingress_rule" "from_alb" {
+21:52:36.701 STDOUT terraform:       + arn                          = (known after apply)
+21:52:36.701 STDOUT terraform:       + description                  = "ALB to kibana"
+21:52:36.701 STDOUT terraform:       + from_port                    = 5601
+21:52:36.701 STDOUT terraform:       + id                           = (known after apply)
+21:52:36.701 STDOUT terraform:       + ip_protocol                  = "tcp"
+21:52:36.701 STDOUT terraform:       + referenced_security_group_id = (known after apply)
+21:52:36.701 STDOUT terraform:       + region                       = "ap-southeast-2"
+21:52:36.701 STDOUT terraform:       + security_group_id            = (known after apply)
+21:52:36.701 STDOUT terraform:       + security_group_rule_id       = (known after apply)
+21:52:36.701 STDOUT terraform:       + tags_all                     = {
+21:52:36.701 STDOUT terraform:           + "Ephemeral" = "true"
+21:52:36.701 STDOUT terraform:           + "ManagedBy" = "terragrunt"
+21:52:36.701 STDOUT terraform:           + "Owner"     = "alvieirvansyah"
+21:52:36.701 STDOUT terraform:           + "Project"   = "hybrid-cloud-ops-lab"
+21:52:36.701 STDOUT terraform:         }
+21:52:36.701 STDOUT terraform:       + to_port                      = 5601
+21:52:36.701 STDOUT terraform:     }
+21:52:36.701 STDOUT terraform: Plan: 23 to add, 0 to change, 0 to destroy.
+21:52:36.701 STDOUT terraform: Changes to Outputs:
+21:52:36.701 STDOUT terraform:   + alb_dns     = (known after apply)
+21:52:36.701 STDOUT terraform:   + instance_id = (known after apply)
+21:52:36.701 STDOUT terraform:   + log_group   = "/hcol/hcol-lab"
+21:52:36.701 STDOUT terraform:   + private_ip  = (known after apply)
+21:52:38.655 STDOUT terraform: aws_cloudwatch_log_group.host: Creating...
+21:52:38.655 STDOUT terraform: aws_iam_role.host: Creating...
+21:52:38.659 STDOUT terraform: aws_lb_target_group.this["app"]: Creating...
+21:52:38.659 STDOUT terraform: aws_security_group.host: Creating...
+21:52:38.661 STDOUT terraform: aws_lb_target_group.this["kibana"]: Creating...
+21:52:38.662 STDOUT terraform: aws_lb_target_group.this["grafana"]: Creating...
+21:52:38.662 STDOUT terraform: aws_security_group.alb[0]: Creating...
+21:52:40.738 STDOUT terraform: aws_cloudwatch_log_group.host: Creation complete after 2s [id=/hcol/hcol-lab]
+21:52:40.742 STDOUT terraform: data.aws_iam_policy_document.host: Reading...
+21:52:40.744 STDOUT terraform: data.aws_iam_policy_document.host: Read complete after 0s [id=589301779]
+21:52:40.876 STDOUT terraform: aws_iam_role.host: Creation complete after 2s [id=hcol-lab-host]
+21:52:40.880 STDOUT terraform: aws_iam_role_policy_attachment.ssm: Creating...
+21:52:40.880 STDOUT terraform: aws_iam_instance_profile.host: Creating...
+21:52:40.880 STDOUT terraform: aws_iam_role_policy.host: Creating...
+21:52:41.957 STDOUT terraform: aws_iam_role_policy_attachment.ssm: Creation complete after 1s [id=hcol-lab-host/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+21:52:42.275 STDOUT terraform: aws_lb_target_group.this["app"]: Creation complete after 3s [id=arn:aws:elasticloadbalancing:ap-southeast-2:<account-id>:targetgroup/hcol-lab-app/392bace54f9dcf60]
+21:52:42.380 STDOUT terraform: aws_lb_target_group.this["grafana"]: Creation complete after 3s [id=arn:aws:elasticloadbalancing:ap-southeast-2:<account-id>:targetgroup/hcol-lab-grafana/8d9b2119a860486c]
+21:52:42.538 STDOUT terraform: aws_lb_target_group.this["kibana"]: Creation complete after 4s [id=arn:aws:elasticloadbalancing:ap-southeast-2:<account-id>:targetgroup/hcol-lab-kibana/743586290734bf48]
+21:52:43.238 STDOUT terraform: aws_iam_role_policy.host: Creation complete after 2s [id=hcol-lab-host:backups-and-logs]
+21:52:44.191 STDOUT terraform: aws_security_group.host: Creation complete after 5s [id=sg-0105707a07ba52f56]
+21:52:44.663 STDOUT terraform: aws_security_group.alb[0]: Creation complete after 6s [id=sg-0fd1bc2da17dc91d0]
+21:52:44.674 STDOUT terraform: aws_lb.this[0]: Creating...
+21:52:44.690 STDOUT terraform: aws_vpc_security_group_ingress_rule.from_alb["kibana"]: Creating...
+21:52:44.691 STDOUT terraform: aws_vpc_security_group_ingress_rule.from_alb["grafana"]: Creating...
+21:52:44.691 STDOUT terraform: aws_vpc_security_group_ingress_rule.from_alb["app"]: Creating...
+21:52:45.192 STDOUT terraform: aws_vpc_security_group_ingress_rule.from_alb["grafana"]: Creation complete after 0s [id=sgr-0d111cb0fa774afa5]
+21:52:45.255 STDOUT terraform: aws_vpc_security_group_ingress_rule.from_alb["app"]: Creation complete after 0s [id=sgr-0f91d7efaa4722172]
+21:52:45.694 STDOUT terraform: aws_vpc_security_group_ingress_rule.from_alb["kibana"]: Creation complete after 1s [id=sgr-043fa6572c5636b16]
+21:52:49.032 STDOUT terraform: aws_iam_instance_profile.host: Creation complete after 8s [id=hcol-lab-host]
+21:52:49.045 STDOUT terraform: aws_instance.host: Creating...
+21:52:54.674 STDOUT terraform: aws_lb.this[0]: Still creating... [00m10s elapsed]
+21:52:59.046 STDOUT terraform: aws_instance.host: Still creating... [00m10s elapsed]
+21:53:04.675 STDOUT terraform: aws_lb.this[0]: Still creating... [00m20s elapsed]
+21:53:06.622 STDOUT terraform: aws_instance.host: Creation complete after 18s [id=i-0186850e10833f0f4]
+21:53:06.635 STDOUT terraform: aws_lb_target_group_attachment.this["grafana"]: Creating...
+21:53:06.635 STDOUT terraform: aws_ebs_volume.data[0]: Creating...
+21:53:06.635 STDOUT terraform: aws_lb_target_group_attachment.this["app"]: Creating...
+21:53:06.638 STDOUT terraform: aws_lb_target_group_attachment.this["kibana"]: Creating...
+21:53:07.038 STDOUT terraform: aws_lb_target_group_attachment.this["app"]: Creation complete after 0s [id=arn:aws:elasticloadbalancing:ap-southeast-2:<account-id>:targetgroup/hcol-lab-app/392bace54f9dcf60,i-0186850e10833f0f4,30080]
+21:53:07.384 STDOUT terraform: aws_lb_target_group_attachment.this["kibana"]: Creation complete after 0s [id=arn:aws:elasticloadbalancing:ap-southeast-2:<account-id>:targetgroup/hcol-lab-kibana/743586290734bf48,i-0186850e10833f0f4,5601]
+21:53:07.762 STDOUT terraform: aws_lb_target_group_attachment.this["grafana"]: Creation complete after 1s [id=arn:aws:elasticloadbalancing:ap-southeast-2:<account-id>:targetgroup/hcol-lab-grafana/8d9b2119a860486c,i-0186850e10833f0f4,3000]
+21:53:14.677 STDOUT terraform: aws_lb.this[0]: Still creating... [00m30s elapsed]
+21:53:16.636 STDOUT terraform: aws_ebs_volume.data[0]: Still creating... [00m10s elapsed]
+21:53:17.898 STDOUT terraform: aws_ebs_volume.data[0]: Creation complete after 11s [id=vol-073e12b3fe7f4da26]
+21:53:17.917 STDOUT terraform: aws_volume_attachment.data[0]: Creating...
+21:53:24.677 STDOUT terraform: aws_lb.this[0]: Still creating... [00m40s elapsed]
+21:53:27.917 STDOUT terraform: aws_volume_attachment.data[0]: Still creating... [00m10s elapsed]
+21:53:34.678 STDOUT terraform: aws_lb.this[0]: Still creating... [00m50s elapsed]
+21:53:37.918 STDOUT terraform: aws_volume_attachment.data[0]: Still creating... [00m20s elapsed]
+21:53:40.979 STDOUT terraform: aws_volume_attachment.data[0]: Creation complete after 23s [id=vai-37678864]
+21:53:44.678 STDOUT terraform: aws_lb.this[0]: Still creating... [01m00s elapsed]
+21:53:54.679 STDOUT terraform: aws_lb.this[0]: Still creating... [01m10s elapsed]
+21:54:04.680 STDOUT terraform: aws_lb.this[0]: Still creating... [01m20s elapsed]
+21:54:14.680 STDOUT terraform: aws_lb.this[0]: Still creating... [01m30s elapsed]
+21:54:24.681 STDOUT terraform: aws_lb.this[0]: Still creating... [01m40s elapsed]
+21:54:34.681 STDOUT terraform: aws_lb.this[0]: Still creating... [01m50s elapsed]
+21:54:44.682 STDOUT terraform: aws_lb.this[0]: Still creating... [02m00s elapsed]
+21:54:54.683 STDOUT terraform: aws_lb.this[0]: Still creating... [02m10s elapsed]
+21:55:04.684 STDOUT terraform: aws_lb.this[0]: Still creating... [02m20s elapsed]
+21:55:10.295 STDOUT terraform: aws_lb.this[0]: Creation complete after 2m25s [id=arn:aws:elasticloadbalancing:ap-southeast-2:<account-id>:loadbalancer/app/hcol-lab/e187071e77d9f4a9]
+21:55:10.305 STDOUT terraform: aws_lb_listener.this["app"]: Creating...
+21:55:10.305 STDOUT terraform: aws_lb_listener.this["grafana"]: Creating...
+21:55:10.305 STDOUT terraform: aws_lb_listener.this["kibana"]: Creating...
+21:55:12.097 STDOUT terraform: aws_lb_listener.this["kibana"]: Creation complete after 2s [id=arn:aws:elasticloadbalancing:ap-southeast-2:<account-id>:listener/app/hcol-lab/e187071e77d9f4a9/97c2ab9162638881]
+21:55:12.201 STDOUT terraform: aws_lb_listener.this["app"]: Creation complete after 2s [id=arn:aws:elasticloadbalancing:ap-southeast-2:<account-id>:listener/app/hcol-lab/e187071e77d9f4a9/a4170ec9cb32b58a]
+21:55:12.900 STDOUT terraform: aws_lb_listener.this["grafana"]: Creation complete after 3s [id=arn:aws:elasticloadbalancing:ap-southeast-2:<account-id>:listener/app/hcol-lab/e187071e77d9f4a9/0dfebf762cad4228]
+21:55:12.995 STDOUT terraform: Apply complete! Resources: 23 added, 0 changed, 0 destroyed.
+21:55:12.996 STDOUT terraform: Outputs:
+21:55:12.996 STDOUT terraform: alb_dns = "<alb-dns>"
+21:55:12.996 STDOUT terraform: instance_id = "i-0186850e10833f0f4"
+21:55:12.996 STDOUT terraform: log_group = "/hcol/hcol-lab"
+21:55:12.996 STDOUT terraform: private_ip = "10.70.0.186"

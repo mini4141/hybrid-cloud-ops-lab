@@ -1,0 +1,35 @@
+$ lxc list
+      NAME        STATE        TYPE                    IPV4              
+  juju-4faa2e-0  RUNNING  CONTAINER        10.80.0.74 (eth0)             
+  microshift     RUNNING  VIRTUAL-MACHINE  172.17.0.1 (docker0)          
+                                           10.80.0.143 (enp5s0)          
+  minio          RUNNING  CONTAINER        10.80.0.90 (eth0)             
+  obs            RUNNING  CONTAINER        172.18.0.1 (br-a1beb07d480f)  
+                                           172.17.0.1 (docker0)          
+                                           10.80.0.106 (eth0)            
+  pg-primary     RUNNING  CONTAINER        10.80.0.92 (eth0)             
+  pg-replica     RUNNING  CONTAINER        10.80.0.116 (eth0)            
+  valkey         RUNNING  CONTAINER        10.80.0.242 (eth0)            
+
+$ lxc info microshift | head
+Name: microshift
+Status: RUNNING
+Type: virtual-machine
+Architecture: x86_64
+PID: 14804
+Created: 2026/12/19 15:14 UTC
+Last Used: 2026/12/19 15:15 UTC
+
+Resources:
+  Processes: 26
+  Disk usage:
+    root: 0B
+
+$ lxc storage list; lxc network list
+     NAME     DRIVER                      SOURCE                      DESCRIPTION  USED BY   STATE   
+  default     dir     /var/snap/lxd/common/lxd/storage-pools/default               8        CREATED  
+  juju-btrfs  btrfs   /var/snap/lxd/common/lxd/disks/juju-btrfs.img                0        CREATED  
+  juju-zfs    zfs     /var/snap/lxd/common/lxd/disks/juju-zfs.img                  0        CREATED  
+    NAME      TYPE    MANAGED      IPV4      IPV6  DESCRIPTION  USED BY   STATE   
+  enp39s0   physical  NO                                        0                 
+  fleetbr0  bridge    YES      10.80.0.1/24  none               8        CREATED  
