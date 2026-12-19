@@ -8,7 +8,7 @@ ok "all VictoriaMetrics targets up" \
   '[ "$(curl -s http://obs.lxd:8428/api/v1/query --data-urlencode query=up | jq "[.data.result[] | select(.value[1]==\"0\")] | length")" = 0 ]'
 ok "Elasticsearch has fleet logs" '[ "$(curl -s "http://obs.lxd:9200/fleet-logs-*/_count" | jq .count)" -gt 0 ]'
 ok "PostgreSQL replica streaming" 'lxc exec pg-primary -- runuser -u postgres -- psql -XAtc "select state from pg_stat_replication" | grep -q streaming'
-ok "pgBackRest has backups in repo1 (S3 ap-southeast-2) and repo2 (S3 ap-southeast-1)" \
+ok "pgBackRest has backups in repo1 (S3 bucket) and repo2 (second S3 bucket, DR copy)" \
   'lxc exec pg-primary -- runuser -u postgres -- pgbackrest --stanza=main --output=json info | jq -e "[.[0].backup[].database[\"repo-key\"]] | unique | length == 2"'
 ok "Valkey answers PING" "lxc exec valkey -- env REDISCLI_AUTH=$VPW valkey-cli PING | grep -q PONG"
 ok "MicroShift node Ready" 'kubectl get nodes | grep -q " Ready"'
