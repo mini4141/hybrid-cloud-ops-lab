@@ -23,7 +23,7 @@ outputs() {
   if [ "$DR_REGION_ENABLED" = true ]; then y=$(cd infra/live/ap-southeast-1/backup && terragrunt output -json); w=$(cd infra/live/ap-southeast-1/witness && terragrunt output -json)
   else y=$(cd infra/live/ap-southeast-2/backup-dr && terragrunt output -json); w=$(cd infra/live/ap-southeast-2/witness && terragrunt output -json); fi
   r=$(cd infra/live/ap-southeast-2/rds && terragrunt output -json)
-  python - "$h" "$s" "$y" "$r" "$w" > "$LOCAL/cloud.env" <<'PY'
+  python - "$h" "$s" "$y" "$r" "$w" <<'PY' | tr -d '\r' > "$LOCAL/cloud.env"
 import json, sys
 h, s, y, r, w = [json.loads(x) if x.strip() else {} for x in sys.argv[1:]]
 v = lambda d, k: d.get(k, {}).get("value", "")
@@ -55,7 +55,7 @@ bootstrap() {
   . "$LOCAL/cloud.env"
   log "ship the repository and the generated values to the host (S3 + SSM)"
   git archive --format=tar.gz -o "$LOCAL/repo.tar.gz" HEAD
-  python - "$LOCAL/cloud.env" > "$LOCAL/cloud-vars.json" <<'PY'
+  python - "$LOCAL/cloud.env" <<'PY' | tr -d '\r' > "$LOCAL/cloud-vars.json"
 import json, sys
 env = dict(l.strip().split("=", 1) for l in open(sys.argv[1]) if "=" in l)
 print(json.dumps({"bucket_syd": env["BUCKET_SYD"], "bucket_sin": env["BUCKET_SIN"], "dr_region": env["DR_REGION"], "rds_endpoint": env["RDS_ENDPOINT"]}))
