@@ -39,7 +39,7 @@ microshift() {
   for _ in $(seq 1 90); do lxc exec microshift -- true 2>/dev/null && break; sleep 3; done
   in_vm 'cloud-init status --wait >/dev/null || true; command -v docker >/dev/null || (apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q docker.io socat >/dev/null)'
   in_vm 'test -x /usr/local/bin/minc || curl -fsSL -o /usr/local/bin/minc https://github.com/minc-org/minc/releases/download/v0.2.0/minc_linux_amd64 && chmod +x /usr/local/bin/minc'
-  in_vm 'minc status 2>/dev/null | grep -q "\"apiserver\": \"running\"" || (minc config set provider docker && minc create)'
+  in_vm 'minc status 2>/dev/null | grep -q "\"apiserver\": \"running\"" || (minc config set provider docker && minc config set disable-overlay-cache true && minc create)'
   in_vm 'minc status'
   in_vm 'mkdir -p /root/.kube && minc generate-kubeconfig >/dev/null 2>&1; ls /root/.kube; true'
   # NodePorts live inside the MicroShift container: forward them on the VM.
