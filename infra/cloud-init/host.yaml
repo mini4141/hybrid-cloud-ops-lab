@@ -14,8 +14,7 @@ write_files:
           config: { ipv4.address: 10.80.0.1/24, ipv4.nat: "true", ipv6.address: none }
       storage_pools:
         - name: default
-          driver: btrfs
-          config: { size: 80GiB }
+          driver: dir
       profiles:
         - name: default
           devices:
@@ -82,7 +81,7 @@ runcmd:
   - snap install aws-cli --classic
   - snap install lxd --channel=5.21/stable || snap refresh lxd --channel=5.21/stable
   - lxd waitready
-  - sh -c 'lxd init --preseed < /etc/hcol/lxd-preseed.yaml'
+  - sh -c 'cat /etc/hcol/lxd-preseed.yaml | lxd init --preseed'
   - touch /var/lib/hcol-lxd.done
   - /usr/local/sbin/hcol-tools
   - touch /var/lib/hcol-cloud-init.done
