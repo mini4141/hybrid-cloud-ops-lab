@@ -1,0 +1,19 @@
+# AWS override: observability runs in the LXD container "obs"; ports are published for Filebeat on the fleet,
+# the heartbeat writer on the host and the ALB forwarders. The cloud scrape config points at .lxd names.
+services:
+  victoriametrics:
+    ports: !override ["8428:8428"]
+    volumes: !override ["./observability/victoriametrics/scrape.cloud.yml:/etc/vm/scrape.yml:ro"]
+    restart: unless-stopped
+  grafana:
+    ports: !override ["3000:3000"]
+    restart: unless-stopped
+  elasticsearch:
+    ports: !override ["9200:9200"]
+    restart: unless-stopped
+  logstash:
+    ports: ["5044:5044"]
+    restart: unless-stopped
+  kibana:
+    ports: !override ["5601:5601"]
+    restart: unless-stopped

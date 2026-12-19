@@ -1,10 +1,10 @@
-- name: rclone config directory
+- name: Rclone config directory
   ansible.builtin.file: { path: /etc/rclone, state: directory, mode: "0750" }
 
-- name: rclone remotes
+- name: Rclone remotes
   ansible.builtin.template: { src: rclone.conf.j2, dest: /etc/rclone/rclone.conf, mode: "0600" }
 
-- name: rclone uses the shared config
+- name: Rclone uses the shared config
   ansible.builtin.copy:
     dest: /etc/profile.d/rclone.sh
     content: "export RCLONE_CONFIG=/etc/rclone/rclone.conf RCLONE_NO_CHECK_CERTIFICATE=true\n"

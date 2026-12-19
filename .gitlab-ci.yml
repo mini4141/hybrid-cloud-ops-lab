@@ -6,15 +6,13 @@ variables:
   TG_OFFLINE: "true"
   TERRAFORM_VERSION: "1.17.2"
   TERRAGRUNT_VERSION: "v1.2.4"
-  TF_PLUGIN_CACHE_DIR: "/tmp/tf-plugins"
-  TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE: "true"
 
 .tf-tools: &tf-tools
   - apk add --no-cache curl unzip git bash >/dev/null
   - curl -fsSL -o /tmp/tf.zip https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_amd64.zip
   - unzip -o -q /tmp/tf.zip -d /usr/local/bin
   - curl -fsSL -o /usr/local/bin/terragrunt https://github.com/gruntwork-io/terragrunt/releases/download/${TERRAGRUNT_VERSION}/terragrunt_linux_amd64
-  - chmod +x /usr/local/bin/terragrunt && mkdir -p /tmp/tf-plugins
+  - chmod +x /usr/local/bin/terragrunt
 
 python-lint-test:
   stage: lint
@@ -38,7 +36,7 @@ terragrunt-plan:
   before_script: *tf-tools
   script:
     - cd infra/live
-    - terragrunt run --all --queue-exclude-dir openstack/app --non-interactive -- plan -lock=false -no-color | tee /tmp/plan.txt
+    - terragrunt run --all --provider-cache --queue-exclude-dir openstack/app --non-interactive -- plan -lock=false -no-color | tee /tmp/plan.txt
     - grep -c "Plan:" /tmp/plan.txt
 
 ansible-check:

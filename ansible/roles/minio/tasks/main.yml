@@ -50,7 +50,7 @@
   retries: 30
   delay: 2
 
-- name: rclone remotes (fleet MinIO and the mirror target)
+- name: Rclone remotes (fleet MinIO and the mirror target)
   ansible.builtin.include_tasks: rclone.yml
 
 - name: List buckets

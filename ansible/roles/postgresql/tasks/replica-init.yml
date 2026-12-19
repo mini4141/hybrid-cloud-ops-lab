@@ -5,8 +5,10 @@
 - name: Restore as a standby that follows the newest timeline
   ansible.builtin.command: >-
     pgbackrest --stanza=main --delta --type=standby --target-timeline=latest
-    --recovery-option="primary_conninfo=host={{ pg_primary_host }} user=replicator password={{ pg_passwords.replicator }} application_name={{ inventory_hostname }}"
+    --recovery-option="primary_conninfo=host={{ pg_primary_host }} user=replicator
+    password={{ pg_passwords.replicator }} application_name={{ inventory_hostname }}"
     restore
+  become: true
   become_user: postgres
   no_log: true
   changed_when: true

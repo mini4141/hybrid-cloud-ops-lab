@@ -2,3 +2,4 @@
 minio_deb_url: https://github.com/pgsty/silo/releases/download/RELEASE.2026-08-04T00-00-00Z/minio_20260804000000.0.0_amd64.deb
 minio_buckets: [pgbackrest, pgbackrest-dr, valkey-backups, fleet-mirror]
 minio_data_dir: /srv/minio
+minio_endpoint: https://minio:9000

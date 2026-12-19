@@ -1,0 +1,22 @@
+fleet_env: cloud
+# LXD containers share the host kernel and clock: chrony and auditd stay with the host.
+base_chrony_enabled: false
+base_auditd_enabled: false
+logstash_hosts: ["obs.lxd:5044"]
+minio_endpoint: https://minio.lxd:9000
+pg_primary_host: pg-primary.lxd
+secrets: "{{ lookup('ansible.builtin.file', '/opt/hcol/secrets.json') | from_json }}"
+# Bucket names and regions come from Terraform outputs (scripts/deploy.sh writes /opt/hcol/cloud-vars.json).
+cloud: "{{ lookup('ansible.builtin.file', '/opt/hcol/cloud-vars.json') | from_json }}"
+minio_root_user: hcoladmin
+minio_root_password: "{{ secrets.minio_root_password }}"
+pgbackrest_repos:
+  - { type: s3, bucket: "{{ cloud.bucket_syd }}", endpoint: s3.ap-southeast-2.amazonaws.com, region: ap-southeast-2, uri_style: host }
+  - { type: s3, bucket: "{{ cloud.bucket_sin }}", endpoint: s3.ap-southeast-1.amazonaws.com, region: ap-southeast-1, uri_style: host }
+mirror_remote: { type: aws, bucket: "{{ cloud.bucket_sin }}", prefix: minio-mirror/, region: ap-southeast-1 }
+pg_passwords:
+  postgres: "{{ secrets.pg_postgres_password }}"
+  replicator: "{{ secrets.pg_replicator_password }}"
+  exporter: "{{ secrets.pg_exporter_password }}"
+  hcol: "{{ secrets.pg_app_password }}"
+valkey_password: "{{ secrets.valkey_password }}"

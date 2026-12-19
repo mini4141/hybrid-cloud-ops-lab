@@ -1,0 +1,33 @@
+# AWS variant (LXD names). VictoriaMetrics scrapes Prometheus exporters: node_exporter on every fleet host, MinIO's own endpoint,
+# and the exporters Helmfile deploys to Kubernetes (NodePorts on the kind node / MicroShift).
+global:
+  scrape_interval: 10s
+scrape_configs:
+  - job_name: node
+    static_configs:
+      - targets: [pg-primary.lxd:9100, pg-replica.lxd:9100, valkey.lxd:9100, minio.lxd:9100]
+    relabel_configs:
+      - source_labels: [__address__]
+        regex: "([^.:]+)[.:].*"
+        target_label: instance
+  - job_name: minio
+    metrics_path: /minio/v2/metrics/cluster
+    scheme: https
+    tls_config: { insecure_skip_verify: true }
+    static_configs:
+      - targets: [minio.lxd:9000]
+  - job_name: postgres-exporter
+    static_configs:
+      - targets: [microshift.lxd:30187]
+        labels: { instance: pg-primary }
+  - job_name: valkey-exporter
+    static_configs:
+      - targets: [microshift.lxd:30121]
+        labels: { instance: valkey }
+  - job_name: sample-service
+    static_configs:
+      - targets: [microshift.lxd:30080]
+  - job_name: rds-exporter
+    static_configs:
+      - targets: [microshift.lxd:30188]
+        labels: { instance: rds }

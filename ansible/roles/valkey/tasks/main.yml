@@ -1,7 +1,7 @@
 - name: Service user
   ansible.builtin.user: { name: valkey, system: true, shell: /usr/sbin/nologin, create_home: false }
 
-- name: Valkey {{ valkey_version }} binaries
+- name: Valkey binaries ({{ valkey_version }})
   ansible.builtin.unarchive:
     src: "{{ valkey_url }}"
     dest: /opt
@@ -59,7 +59,7 @@
 - name: Running
   ansible.builtin.systemd_service: { name: valkey, enabled: true, state: started, daemon_reload: true }
 
-- name: rclone remote for snapshots
+- name: Rclone remote for snapshots
   ansible.builtin.include_role: { name: minio, tasks_from: rclone }
 
 - name: Snapshot job (RDB to object storage)

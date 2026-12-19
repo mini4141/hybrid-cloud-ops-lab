@@ -1,4 +1,4 @@
-- name: PostgreSQL and pgBackRest packages
+- name: Install PostgreSQL and pgBackRest
   ansible.builtin.apt:
     name: ["postgresql-{{ pg_version }}", pgbackrest]
     state: present
@@ -16,10 +16,10 @@
       host    all             all             0.0.0.0/0       scram-sha-256
   notify: Restart postgresql
 
-- name: pgBackRest configuration
+- name: Configure pgBackRest
   ansible.builtin.template: { src: pgbackrest.conf.j2, dest: /etc/pgbackrest.conf, owner: postgres, mode: "0600" }
 
-- name: pgBackRest log and spool directories
+- name: Log directory for pgBackRest
   ansible.builtin.file: { path: "{{ item }}", state: directory, owner: postgres, group: postgres, mode: "0750" }
   loop: [/var/log/pgbackrest]
 

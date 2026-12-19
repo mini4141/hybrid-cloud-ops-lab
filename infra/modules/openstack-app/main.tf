@@ -14,13 +14,10 @@ variable "image" {
   type    = string
   default = "cirros-0.6.3"
 }
-variable "image_url" {
-  type    = string
-  default = "https://download.cirros-cloud.net/0.6.3/cirros-0.6.3-x86_64-disk.img"
-}
-variable "flavor" {
-  type    = string
-  default = "m1.tiny"
+variable "image_file" {
+  type        = string
+  default     = "/opt/hcol/cirros.img"
+  description = "CirrOS qcow2 downloaded on the host before apply."
 }
 variable "create_server" {
   type        = bool
@@ -34,10 +31,18 @@ data "openstack_networking_network_v2" "external" {
 
 resource "openstack_images_image_v2" "cirros" {
   name             = var.image
-  image_source_url = var.image_url
+  local_file_path  = var.image_file
   container_format = "bare"
   disk_format      = "qcow2"
   visibility       = "private"
+}
+
+resource "openstack_compute_flavor_v2" "tiny" {
+  name      = "${var.name}.tiny"
+  vcpus     = 1
+  ram       = 256
+  disk      = 1
+  is_public = true
 }
 
 resource "openstack_networking_network_v2" "app" {
@@ -82,7 +87,7 @@ resource "openstack_compute_instance_v2" "app" {
   count           = var.create_server ? 1 : 0
   name            = "${var.name}-server"
   image_id        = openstack_images_image_v2.cirros.id
-  flavor_name     = var.flavor
+  flavor_id       = openstack_compute_flavor_v2.tiny.id
   security_groups = [openstack_networking_secgroup_v2.app.name]
   network {
     uuid = openstack_networking_network_v2.app.id

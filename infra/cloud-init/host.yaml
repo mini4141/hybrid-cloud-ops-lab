@@ -3,7 +3,7 @@
 # the long-running OpenStack (Sunbeam) bootstrap in the background. Everything else (fleet, MicroShift VM,
 # observability, Ansible, Helmfile) is driven by scripts/deploy.sh over SSM Run Command: no SSH, no key pair.
 package_update: true
-packages: [jq, unzip, socat, git, ansible, python3-psycopg, python3-yaml, postgresql-client-16]
+packages: [jq, unzip, socat, git, ansible, python3-psycopg, python3-yaml, postgresql-client-16, python3-openstackclient]
 write_files:
   - path: /etc/hcol/lxd-preseed.yaml
     content: |
@@ -30,7 +30,13 @@ write_files:
       exec >>/var/log/hcol-sunbeam.log 2>&1
       echo "start $(date -u +%FT%TZ)"
       snap install openstack --channel 2024.1/stable
-      disk=$(lsblk -dnpo NAME,TYPE,MOUNTPOINT | awk '$2=="disk" && $3=="" {print $1}' | while read d; do [ -z "$(lsblk -no MOUNTPOINT "$d" | tr -d '[:space:]')" ] && [ "$(lsblk -no TYPE "$d" | grep -c part)" = 0 ] && echo "$d"; done | head -1)
+      # The data volume is attached after the instance starts: wait for an unpartitioned, unmounted disk.
+      for i in $(seq 1 60); do
+        disk=$(lsblk -dnpo NAME,TYPE | awk '$2=="disk"{print $1}' | while read -r d; do
+          [ "$(lsblk -nro NAME "$d" | wc -l)" = 1 ] && [ -z "$(lsblk -nro MOUNTPOINT "$d" | tr -d '[:space:]')" ] && echo "$d"; done | head -1)
+        [ -n "$disk" ] && break; sleep 5
+      done
+      echo "MicroCeph disk: $disk"
       fqdn=$(hostname -f)
       cat > /home/ubuntu/sunbeam-manifest.yaml <<YAML
       deployment:

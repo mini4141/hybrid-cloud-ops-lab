@@ -73,7 +73,7 @@
     name: openssh-server
     state: absent
 
-- name: hostdiag (cgroup v2 and namespace diagnostics)
+- name: Install hostdiag (cgroup v2 and namespace diagnostics)
   ansible.builtin.copy:
     src: "{{ playbook_dir }}/../tools/hostdiag.py"
     dest: /usr/local/bin/hostdiag

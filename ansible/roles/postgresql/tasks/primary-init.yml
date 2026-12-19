@@ -1,6 +1,7 @@
 # A fresh primary either restores from the backup repository (a rebuilt host) or starts a new stanza.
 - name: Backups already in the repository?
   ansible.builtin.command: pgbackrest --stanza=main --output=json info
+  become: true
   become_user: postgres
   register: pg_info
   changed_when: false
@@ -18,6 +19,7 @@
 
     - name: Restore the latest backup and replay WAL to the end of the archive
       ansible.builtin.command: pgbackrest --stanza=main --delta --type=default restore
+      become: true
       become_user: postgres
       changed_when: true
 
@@ -26,6 +28,7 @@
 
     - name: Wait until the server accepts writes
       ansible.builtin.command: psql -XAtc "select pg_is_in_recovery()"
+      become: true
       become_user: postgres
       register: pg_recovery
       until: pg_recovery.stdout == 'f'
@@ -41,6 +44,7 @@
 
     - name: Create the stanza in both repositories
       ansible.builtin.command: pgbackrest --stanza=main stanza-create
+      become: true
       become_user: postgres
       changed_when: true
 
@@ -48,17 +52,20 @@
       ansible.builtin.command:
         cmd: psql -v ON_ERROR_STOP=1 -X
         stdin: "{{ lookup('ansible.builtin.template', 'bootstrap.sql.j2') }}"
+      become: true
       become_user: postgres
       no_log: true
       changed_when: true
 
     - name: Check archiving works
       ansible.builtin.command: pgbackrest --stanza=main check
+      become: true
       become_user: postgres
       changed_when: false
 
     - name: First full backup to both repositories
       ansible.builtin.command: "pgbackrest --stanza=main --type=full --repo={{ item }} backup"
+      become: true
       become_user: postgres
       loop: [1, 2]
       changed_when: true

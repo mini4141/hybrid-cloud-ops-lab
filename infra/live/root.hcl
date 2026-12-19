@@ -9,8 +9,8 @@ locals {
     ManagedBy = "terragrunt"
     Owner     = "alvieirvansyah"
   }
-  region_vars = try(read_terragrunt_config(find_in_parent_folders("region.hcl")).locals, { region = "", kind = "openstack" })
-  offline_aws = <<-EOT
+  region_vars  = try(read_terragrunt_config(find_in_parent_folders("region.hcl")).locals, { region = "", kind = "openstack" })
+  offline_aws  = <<-EOT
     access_key                  = "offline"
     secret_key                  = "offline"
     skip_credentials_validation = true

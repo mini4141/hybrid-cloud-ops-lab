@@ -23,6 +23,11 @@ variable "nested_virtualization" {
   type    = bool
   default = false
 }
+variable "data_volume_gb" {
+  type        = number
+  default     = 0
+  description = "Extra unformatted EBS disk (MicroCeph OSD for OpenStack volumes); 0 = none."
+}
 variable "user_data" {
   type    = string
   default = ""
@@ -138,6 +143,23 @@ resource "aws_instance" "host" {
   }
 
   tags = { Name = var.name }
+}
+
+resource "aws_ebs_volume" "data" {
+  count             = var.data_volume_gb > 0 ? 1 : 0
+  availability_zone = aws_instance.host.availability_zone
+  size              = var.data_volume_gb
+  type              = "gp3"
+  encrypted         = true
+  tags              = { Name = "${var.name}-data" }
+}
+
+resource "aws_volume_attachment" "data" {
+  count        = var.data_volume_gb > 0 ? 1 : 0
+  device_name  = "/dev/sdf"
+  volume_id    = aws_ebs_volume.data[0].id
+  instance_id  = aws_instance.host.id
+  force_detach = true
 }
 
 # --- optional ALB -------------------------------------------------------------------------------

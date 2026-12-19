@@ -1,0 +1,3 @@
+# Fleet-wide variables (pg_*, logstash_hosts) are shared between roles and inventories on purpose.
+skip_list:
+  - var-naming[no-role-prefix]

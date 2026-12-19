@@ -9,7 +9,10 @@ environments:
         rdsHost: ""
   cloud:
     values:
-      - cloud.values.yaml
+      - pgHost: pg-primary.lxd
+        valkeyHost: valkey.lxd
+        routeHost: sample-service.apps.hcol.lab
+        rdsHost: {{ env "RDS_HOST" | default "" | quote }}
 ---
 repositories:
   - name: prometheus-community
