@@ -74,6 +74,8 @@ lab() {
   bash scripts/remote.sh "bash scripts/host/lab.sh ansible" 2400 | tee "$R/ansible-run.txt" | grep -A8 "PLAY RECAP"
   log "host: Helmfile diff + sync on MicroShift"
   bash scripts/remote.sh "set -a; . /opt/hcol/cloud.env; set +a; bash scripts/host/lab.sh helmfile diff --context 2; bash scripts/host/lab.sh helmfile sync" 2400 | tee "$R/helmfile.txt" | tail -15
+  log "host: demo data (heartbeat, traffic, snapshots, Kibana objects)"
+  bash scripts/remote.sh "bash scripts/host/lab.sh seed" 900 | tee "$R/seed.txt" | tail -5
 }
 
 openstack() {

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs ON the AWS lab host (as root, through SSM Run Command). The repository is synced to /opt/hcol/repo.
-# Usage: lab.sh <step>   steps: fleet | obs | microshift | forward | ansible | helmfile | openstack | heartbeat | status
+# Usage: lab.sh <step>   steps: fleet | obs | microshift | forward | ansible | helmfile | seed | openstack | status
 set -euo pipefail
 REPO=/opt/hcol/repo
 cd "$REPO"
@@ -112,6 +112,20 @@ openstack() {
   TG_DOWNLOAD_DIR=/opt/hcol/tg-cache terragrunt "$@"
 }
 
+seed() {
+  # Heartbeat writer and steady traffic run on the host as transient systemd units.
+  APP_PW=$(jq -r .pg_app_password /opt/hcol/secrets.json)
+  systemctl is-active -q hcol-heartbeat || { systemctl reset-failed hcol-heartbeat 2>/dev/null || true
+    systemd-run --unit hcol-heartbeat python3 -u "$REPO/tools/heartbeat.py" \
+      --dsn "host=pg-primary.lxd dbname=ops user=hcol password=$APP_PW" --log /var/log/hcol-heartbeat.jsonl --vm-url http://obs.lxd:8428; }
+  systemctl is-active -q hcol-traffic || { systemctl reset-failed hcol-traffic 2>/dev/null || true
+    systemd-run --unit hcol-traffic bash -c 'while true; do curl -s -o /dev/null http://microshift.lxd:30080/; sleep 1; done'; }
+  for _ in 1 2 3 4 5; do curl -s http://microshift.lxd:30080/; echo; done
+  lxc exec valkey -- systemctl start valkey-backup.service
+  lxc exec minio -- systemctl start fleet-mirror.service
+  bash "$REPO/scripts/kibana-setup.sh" http://obs.lxd:5601
+}
+
 status() {
   lxc list -c nst4 --format compact
   systemctl is-active hcol-sunbeam || true; tail -3 /var/log/hcol-sunbeam.log 2>/dev/null || true
@@ -121,6 +135,7 @@ status() {
 step="$1"; shift || true
 case "$step" in
   fleet) fleet ;; obs) obs ;; microshift) microshift ;; forward) forward ;;
+  seed) seed ;;
   ansible) ansible_run "$@" ;; helmfile) helmfile_run "$@" ;; openstack) openstack "$@" ;; status) status ;;
   *) echo "unknown step $step"; exit 2 ;;
 esac
