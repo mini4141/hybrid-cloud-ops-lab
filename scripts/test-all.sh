@@ -30,7 +30,7 @@ tf_validate() {
 tg_plan() {
   [ "$CI_ONLY" = 1 ] && [ ! -x "$(command -v terragrunt)" ] && {
     curl -fsSL -o "$LOCAL/bin/terragrunt" "https://github.com/gruntwork-io/terragrunt/releases/download/$TERRAGRUNT_VERSION/terragrunt_linux_amd64" && chmod +x "$LOCAL/bin/terragrunt"; }
-  (cd infra/live && TG_OFFLINE=true terragrunt run --all --provider-cache --queue-exclude-dir openstack/app --non-interactive -- plan -lock=false -no-color) | tee "$R/terragrunt-plan-full.txt" | grep -E "Plan:|\] terraform:   # " || return 1
+  (cd infra/live && env -u AWS_PROFILE TG_OFFLINE=true terragrunt run --all --provider-cache --queue-exclude-dir openstack/app --non-interactive -- plan -lock=false -no-color) | tee "$R/terragrunt-plan-full.txt" | grep -E "Plan:|\] terraform:   # " || return 1
   [ "$(grep -c 'Plan:' "$R/terragrunt-plan-full.txt")" -eq 7 ]
 }
 ansible_syntax() {
