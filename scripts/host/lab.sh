@@ -3,6 +3,8 @@
 # Usage: lab.sh <step>   steps: fleet | obs | microshift | forward | ansible | helmfile | seed | openstack | status
 set -euo pipefail
 REPO=/opt/hcol/repo
+# MicroShift has its own kubeconfig: /root/.kube/config belongs to Sunbeam's Kubernetes on the same host.
+export KUBECONFIG=/root/.kube/microshift
 cd "$REPO"
 . /opt/hcol/cloud.env   # bucket names, regions, RDS endpoint (written by scripts/deploy.sh)
 log() { printf '[%s] %s\n' "$(date -u +%T)" "$*"; }
@@ -63,9 +65,9 @@ for cl in c["clusters"]:
     cl["cluster"]["server"] = f"https://{sys.argv[1]}:6443"
     cl["cluster"].pop("certificate-authority-data", None)
     cl["cluster"]["insecure-skip-tls-verify"] = True
-yaml.safe_dump(c, open("/root/.kube/config", "w"))
+yaml.safe_dump(c, open("/root/.kube/microshift", "w"))
 PY
-  kubectl get nodes -o wide
+  KUBECONFIG=/root/.kube/microshift kubectl get nodes -o wide
 }
 
 forward() {

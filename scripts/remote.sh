@@ -4,7 +4,7 @@
 . "$(dirname "$0")/env.sh"
 . "$LOCAL/cloud.env"
 CMD="$1"; TIMEOUT="${2:-1800}"
-B64=$(printf '%s\n' "set -o pipefail; export HOME=/root KUBECONFIG=/root/.kube/config; cd /opt/hcol/repo 2>/dev/null || true; $CMD" | base64 -w0)
+B64=$(printf '%s\n' "set -o pipefail; export HOME=/root KUBECONFIG=/root/.kube/microshift; cd /opt/hcol/repo 2>/dev/null || true; $CMD" | base64 -w0)
 REQ="$LOCAL/ssm-request.json"
 python - "$HOST_ID" "$B64" "$TIMEOUT" "$BUCKET_SYD" > "$REQ" <<'PY'
 import json, sys
