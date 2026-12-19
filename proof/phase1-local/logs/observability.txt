@@ -1,0 +1,14 @@
+== VictoriaMetrics targets (up)
+minio minio:9000 1
+minio-bucket minio:9000 1
+node minio 1
+node pg-primary 1
+node pg-replica 1
+node valkey 1
+postgres-exporter pg-primary 1
+sample-service hcol-control-plane:30080 1
+valkey-exporter valkey 1
+
+== Elasticsearch fleet-logs by host and level
+host [('pg-primary', 4776), ('pg-replica', 4548), ('minio', 303), ('valkey', 275)]
+level [('info', 9659), ('error', 243)]

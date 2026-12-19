@@ -1,0 +1,18 @@
+{
+ "service": "postgresql",
+ "environment": "local",
+ "destroyed_at": 1797689879.873,
+ "last_ack_before": {
+  "id": 3957,
+  "ts": 1797689879.731
+ },
+ "restored_max": {
+  "id": 3953,
+  "ts": 1797689875.730594
+ },
+ "first_write_after": {
+  "t": 1797690078.761,
+  "id": 3966
+ },
+ "failed_attempts": 195
+}

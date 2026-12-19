@@ -1,0 +1,40 @@
+$ hostdiag hcol-burn   (CPUQuota=20%, MemoryMax=64M, PrivateNetwork, PrivateTmp)
+pid 8201  comm python3
+cgroup v2 path: /system.slice/hcol-burn.service
+cpu.max: 20000 100000  (limit 0.2 CPUs)
+cpu.stat: usage 2.0 s, periods 101, throttled 100 times, throttled 7.98 s
+memory.max: 64.0 MiB
+memory.current: 3.0 MiB
+memory.high: max
+pids.current: 1 (max 19179)
+namespaces (inode; same inode as pid 1 means shared with the host/guest init):
+  cgroup  cgroup:[4026533357]    shared with init
+  ipc     ipc:[4026533355]       shared with init
+  mnt     mnt:[4026534143]       own namespace
+  net     net:[4026534073]       own namespace
+  pid     pid:[4026533356]       shared with init
+  time    time:[4026533502]      shared with init
+  user    user:[4026531837]      shared with init
+  uts     uts:[4026533354]       shared with init
+
+$ hostdiag valkey   (no limits)
+pid 4338  comm valkey-server
+cgroup v2 path: /system.slice/valkey.service
+cpu.max: max 100000  (limit none CPUs)
+cpu.stat: usage 1.9 s, periods 0, throttled 0 times, throttled 0.00 s
+memory.max: max
+memory.current: 3.7 MiB
+memory.high: max
+pids.current: 6 (max 19179)
+namespaces (inode; same inode as pid 1 means shared with the host/guest init):
+  cgroup  cgroup:[4026533357]    shared with init
+  ipc     ipc:[4026533355]       shared with init
+  mnt     mnt:[4026533353]       shared with init
+  net     net:[4026533358]       shared with init
+  pid     pid:[4026533356]       shared with init
+  time    time:[4026533502]      shared with init
+  user    user:[4026531837]      shared with init
+  uts     uts:[4026533354]       shared with init
+
+$ uname -r; stat -fc %T /sys/fs/cgroup
+6.18.33.2-microsoft-standard-WSL2

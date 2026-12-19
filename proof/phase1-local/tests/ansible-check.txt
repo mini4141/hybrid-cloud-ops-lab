@@ -1,0 +1,451 @@
+
+PLAY [Base hardening and agents on every fleet host] ***************************
+
+TASK [Gathering Facts] *********************************************************
+Saturday 19 December 2026  14:04:47 +0000 (0:00:00.088)       0:00:00.088 ***** 
+ok: [pg-replica]
+ok: [minio]
+ok: [pg-primary]
+ok: [valkey]
+
+TASK [base : Packages] *********************************************************
+Saturday 19 December 2026  14:04:48 +0000 (0:00:01.551)       0:00:01.639 ***** 
+ok: [pg-primary]
+ok: [valkey]
+ok: [minio]
+ok: [pg-replica]
+
+TASK [base : Timezone is UTC] **************************************************
+Saturday 19 December 2026  14:04:54 +0000 (0:00:05.512)       0:00:07.152 ***** 
+ok: [pgminio                      : ok=39   changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+pg-primary                 : ok=30   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+pg-replica                 : ok=30   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+valkey                     : ok=38   changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+minio : MinIO package -------------------------------------------------- 11.98s
+valkey : Snapshot units ------------------------------------------------- 2.23s
+minio : Mirror units ---------------------------------------------------- 2.18s
+minio : Buckets --------------------------------------------------------- 1.65s
+valkey : Directories ---------------------------------------------------- 1.35s
+ok: [minio] => (item={'key': 'net.ipv4.tcp_keepalive_time', 'value': 300})
+ok: [pg-primary] => (item={'key': 'net.ipv4.tcp_keepalive_time', 'value': 300})
+ok: [valkey] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '10240 65000'})
+ok: [pg-primary] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '10240 65000'})
+ok: [pg-replica] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '10240 65000'})
+ok: [minio] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '10240 65000'})
+ok: [minio] => (item={'key': 'net.ipv4.tcp_fin_timeout', 'value': 15})
+ok: [valkey] => (item={'key': 'net.ipv4.tcp_fin_timeout', 'value': 15})
+ok: [pg-replica] => (item={'key': 'net.ipv4.tcp_fin_timeout', 'value': 15})
+ok: [pg-primary] => (item={'key': 'net.ipv4.tcp_fin_timeout', 'value': 15})
+
+TASK [base : Open-file limits for data services] *******************************
+Saturday 19 December 2026  14:04:58 +0000 (0:00:02.614)       0:00:11.593 ***** 
+ok: [minio]
+ok: [pg-replica]
+ok: [valkey]
+ok: [pg-primary]
+
+TASK [base : Drop-in directory for journald] ***********************************
+Saturday 19 December 2026  14:05:01 +0000 (0:00:02.234)       0:00:13.828 ***** 
+ok: [pg-primary]
+ok: [pg-replica]
+ok: [valkey]
+ok: [minio]
+
+TASK [base : Persistent journal, capped] ***************************************
+Saturday 19 December 2026  14:05:01 +0000 (0:00:00.868)       0:00:14.697 ***** 
+ok: [pg-replica]
+ok: [valkey]
+ok: [pg-primary]
+ok: [minio]
+
+TASK [base : Audit rules (identity and privilege changes)] *********************
+Saturday 19 December 2026  14:05:03 +0000 (0:00:01.827)       0:00:16.525 ***** 
+ok: [pg-primary]
+ok: [pg-replica]
+ok: [valkey]
+ok: [minio]
+
+TASK [base : Auditd running where the kernel allows it] ************************
+Saturday 19 December 2026  14:05:05 +0000 (0:00:01.897)       0:00:18.423 ***** 
+ok: [pg-replica]
+ok: [valkey]
+ok: [pg-primary]
+ok: [minio]
+
+TASK [base : Chrony running where the host owns the clock] *********************
+Saturday 19 December 2026  14:05:06 +0000 (0:00:01.259)       0:00:19.682 ***** 
+ok: [valkey]
+ok: [pg-primary]
+ok: [minio]
+ok: [pg-replica]
+
+TASK [base : No SSH server (access is through docker exec, lxc exec or SSM)] ***
+Saturday 19 December 2026  14:05:07 +0000 (0:00:01.000)       0:00:20.682 ***** 
+ok: [pg-primary]
+ok: [pg-replica]
+ok: [minio]
+ok: [valkey]
+
+TASK [base : Install hostdiag (cgroup v2 and namespace diagnostics)] ***********
+Saturday 19 December 2026  14:05:11 +0000 (0:00:03.367)       0:00:24.049 ***** 
+ok: [valkey]
+ok: [pg-primary]
+ok: [pg-replica]
+ok: [minio]
+
+TASK [node_exporter : Service user for node_exporter] **************************
+Saturday 19 December 2026  14:05:14 +0000 (0:00:02.851)       0:00:26.900 ***** 
+ok: [pg-primary]
+ok: [pg-replica]
+ok: [minio]
+ok: [valkey]
+
+TASK [node_exporter : Download node_exporter 1.13.1] ***************************
+Saturday 19 December 2026  14:05:15 +0000 (0:00:00.982)       0:00:27.883 ***** 
+skipping: [pg-replica]
+skipping: [pg-primary]
+skipping: [minio]
+skipping: [valkey]
+
+TASK [node_exporter : Binary on the path] **************************************
+Saturday 19 December 2026  14:05:16 +0000 (0:00:01.002)       0:00:28.885 ***** 
+ok: [pg-primary]
+ok: [pg-replica]
+ok: [valkey]
+ok: [minio]
+
+TASK [node_exporter : Unit] ****************************************************
+Saturday 19 December 2026  14:05:16 +0000 (0:00:00.877)       0:00:29.763 ***** 
+ok: [pg-primary]
+ok: [pg-replica]
+ok: [valkey]
+ok: [minio]
+
+TASK [node_exporter : Running] *************************************************
+Saturday 19 December 2026  14:05:19 +0000 (0:00:02.523)       0:00:32.287 ***** 
+ok: [pg-primary]
+ok: [pg-replica]
+ok: [valkey]
+ok: [minio]
+
+TASK [filebeat : Elastic apt key] **********************************************
+Saturday 19 December 2026  14:05:20 +0000 (0:00:01.359)       0:00:33.646 ***** 
+ok: [valkey]
+ok: [minio]
+ok: [pg-replica]
+ok: [pg-primary]
+
+TASK [filebeat : Elastic apt repository] ***************************************
+Saturday 19 December 2026  14:05:22 +0000 (0:00:01.286)       0:00:34.933 ***** 
+ok: [pg-replica]
+ok: [minio]
+ok: [valkey]
+ok: [pg-primary]
+
+TASK [filebeat : Filebeat package] *********************************************
+Saturday 19 December 2026  14:05:23 +0000 (0:00:01.310)       0:00:36.244 ***** 
+ok: [pg-primary]
+ok: [pg-replica]
+ok: [valkey]
+ok: [minio]
+
+TASK [filebeat : Filebeat configuration] ***************************************
+Saturday 19 December 2026  14:05:27 +0000 (0:00:03.848)       0:00:40.093 ***** 
+ok: [pg-replica]
+ok: [pg-primary]
+ok: [valkey]
+ok: [minio]
+
+TASK [filebeat : Running] ******************************************************
+Saturday 19 December 2026  14:05:29 +0000 (0:00:02.239)       0:00:42.332 ***** 
+ok: [valkey]
+ok: [pg-replica]
+ok: [pg-primary]
+ok: [minio]
+
+PLAY [Object storage] **********************************************************
+
+TASK [Gathering Facts] *********************************************************
+Saturday 19 December 2026  14:05:30 +0000 (0:00:01.328)       0:00:43.660 ***** 
+ok: [minio]
+
+TASK [minio : MinIO package] ***************************************************
+Saturday 19 December 2026  14:05:31 +0000 (0:00:01.064)       0:00:44.725 ***** 
+ok: [minio]
+
+TASK [minio : Service user] ****************************************************
+Saturday 19 December 2026  14:05:43 +0000 (0:00:11.981)       0:00:56.706 ***** 
+ok: [minio]
+
+TASK [minio : Data and certificate directories] ********************************
+Saturday 19 December 2026  14:05:44 +0000 (0:00:00.514)       0:00:57.220 ***** 
+ok: [minio] => (item=/srv/minio)
+ok: [minio] => (item=/etc/minio/certs)
+
+TASK [minio : Self-signed TLS certificate (pgBackRest talks S3 over TLS only)] ***
+Saturday 19 December 2026  14:05:45 +0000 (0:00:00.854)       0:00:58.075 ***** 
+ok: [minio]
+
+TASK [minio : Certificate readable by MinIO] ***********************************
+Saturday 19 December 2026  14:05:45 +0000 (0:00:00.632)       0:00:58.707 ***** 
+ok: [minio] => (item=private.key)
+ok: [minio] => (item=public.crt)
+
+TASK [minio : Environment] *****************************************************
+Saturday 19 December 2026  14:05:46 +0000 (0:00:00.838)       0:00:59.546 ***** 
+ok: [minio]
+
+TASK [minio : Running] *********************************************************
+Saturday 19 December 2026  14:05:47 +0000 (0:00:01.135)       0:01:00.681 ***** 
+ok: [minio]
+
+TASK [minio : Flush handlers so buckets are created on a running server] *******
+Saturday 19 December 2026  14:05:48 +0000 (0:00:00.640)       0:01:01.322 ***** 
+
+TASK [minio : Wait for the S3 API] *********************************************
+Saturday 19 December 2026  14:05:48 +0000 (0:00:00.014)       0:01:01.336 ***** 
+skipping: [minio]
+
+TASK [minio : Rclone remotes (fleet MinIO and the mirror target)] **************
+Saturday 19 December 2026  14:05:48 +0000 (0:00:00.052)       0:01:01.388 ***** 
+included: /repo/ansible/roles/minio/tasks/rclone.yml for minio
+
+TASK [minio : Rclone config directory] *****************************************
+Saturday 19 December 2026  14:05:48 +0000 (0:00:00.059)       0:01:01.448 ***** 
+ok: [minio]
+
+TASK [minio : Rclone remotes] **************************************************
+Saturday 19 December 2026  14:05:49 +0000 (0:00:00.583)       0:01:02.032 ***** 
+ok: [minio]
+
+TASK [minio : Rclone uses the shared config] ***********************************
+Saturday 19 December 2026  14:05:50 +0000 (0:00:01.130)       0:01:03.163 ***** 
+ok: [minio]
+
+TASK [minio : Root's rclone config points at the shared one] *******************
+Saturday 19 December 2026  14:05:51 +0000 (0:00:01.179)       0:01:04.342 ***** 
+ok: [minio]
+
+TASK [minio : Link] ************************************************************
+Saturday 19 December 2026  14:05:51 +0000 (0:00:00.454)       0:01:04.797 ***** 
+ok: [minio]
+
+TASK [minio : List buckets] ****************************************************
+Saturday 19 December 2026  14:05:52 +0000 (0:00:00.461)       0:01:05.258 ***** 
+skipping: [minio]
+
+TASK [minio : Buckets] *********************************************************
+Saturday 19 December 2026  14:05:52 +0000 (0:00:00.422)       0:01:05.681 ***** 
+skipping: [minio] => (item=pgbackrest) 
+skipping: [minio] => (item=pgbackrest-dr) 
+skipping: [minio] => (item=valkey-backups) 
+skipping: [minio] => (item=fleet-mirror) 
+skipping: [minio]
+
+TASK [minio : Mirror job (every bucket except the mirror itself, copied to the mirror target)] ***
+Saturday 19 December 2026  14:05:54 +0000 (0:00:01.653)       0:01:07.334 ***** 
+ok: [minio]
+
+TASK [minio : Mirror units] ****************************************************
+Saturday 19 December 2026  14:05:55 +0000 (0:00:01.107)       0:01:08.441 ***** 
+ok: [minio] => (item={'name': 'fleet-mirror.service', 'content': '[Unit]\nDescription=Mirror MinIO buckets to the DR target\n[Service]\nType=oneshot\nEnvironment=RCLONE_CONFIG=/etc/rclone/rclone.conf RCLONE_NO_CHECK_CERTIFICATE=true\nExecStart=/usr/local/bin/fleet-mirror\n'})
+ok: [minio] => (item={'name': 'fleet-mirror.timer', 'content': '[Unit]\nDescription=Mirror MinIO buckets every 5 minutes\n[Timer]\nOnBootSec=2min\nOnUnitActiveSec=5min\n[Install]\nWantedBy=timers.target\n'})
+
+TASK [minio : Mirror timer enabled] ********************************************
+Saturday 19 December 2026  14:05:57 +0000 (0:00:02.175)       0:01:10.617 ***** 
+ok: [minio]
+
+PLAY [PostgreSQL primary] ******************************************************
+
+TASK [Gathering Facts] *********************************************************
+Saturday 19 December 2026  14:05:58 +0000 (0:00:00.648)       0:01:11.265 ***** 
+ok: [pg-primary]
+
+TASK [postgresql : Install PostgreSQL and pgBackRest] **************************
+Saturday 19 December 2026  14:05:59 +0000 (0:00:01.096)       0:01:12.361 ***** 
+ok: [pg-primary]
+
+TASK [postgresql : Server settings (archiving to pgBackRest, replication, logging)] ***
+Saturday 19 December 2026  14:06:01 +0000 (0:00:02.095)       0:01:14.457 ***** 
+ok: [pg-primary]
+
+TASK [postgresql : Client authentication] **************************************
+Saturday 19 December 2026  14:06:02 +0000 (0:00:01.272)       0:01:15.729 ***** 
+ok: [pg-primary]
+
+TASK [postgresql : Configure pgBackRest] ***************************************
+Saturday 19 December 2026  14:06:03 +0000 (0:00:00.531)       0:01:16.260 ***** 
+ok: [pg-primary]
+
+TASK [postgresql : Log directory for pgBackRest] *******************************
+Saturday 19 December 2026  14:06:04 +0000 (0:00:01.171)       0:01:17.432 ***** 
+ok: [pg-primary] => (item=/var/log/pgbackrest)
+
+TASK [postgresql : Forget the marker when a replica is reseeded] ***************
+Saturday 19 December 2026  14:06:05 +0000 (0:00:00.454)       0:01:17.886 ***** 
+skipping: [pg-primary]
+
+TASK [postgresql : Is this host already initialised?] **************************
+Saturday 19 December 2026  14:06:05 +0000 (0:00:00.047)       0:01:17.934 ***** 
+ok: [pg-primary]
+
+TASK [postgresql : First build of this host] ***********************************
+Saturday 19 December 2026  14:06:05 +0000 (0:00:00.470)       0:01:18.404 ***** 
+skipping: [pg-primary]
+
+TASK [postgresql : Running] ****************************************************
+Saturday 19 December 2026  14:06:05 +0000 (0:00:00.037)       0:01:18.441 ***** 
+ok: [pg-primary]
+
+TASK [postgresql : Apply pending setting changes before the checks] ************
+Saturday 19 December 2026  14:06:06 +0000 (0:00:00.641)       0:01:19.083 ***** 
+
+PLAY [PostgreSQL replica] ******************************************************
+
+TASK [Gathering Facts] *********************************************************
+Saturday 19 December 2026  14:06:06 +0000 (0:00:00.033)       0:01:19.117 ***** 
+ok: [pg-replica]
+
+TASK [postgresql : Install PostgreSQL and pgBackRest] **************************
+Saturday 19 December 2026  14:06:07 +0000 (0:00:00.919)       0:01:20.037 ***** 
+ok: [pg-replica]
+
+TASK [postgresql : Server settings (archiving to pgBackRest, replication, logging)] ***
+Saturday 19 December 2026  14:06:09 +0000 (0:00:02.141)       0:01:22.179 ***** 
+ok: [pg-replica]
+
+TASK [postgresql : Client authentication] **************************************
+Saturday 19 December 2026  14:06:10 +0000 (0:00:01.123)       0:01:23.302 ***** 
+ok: [pg-replica]
+
+TASK [postgresql : Configure pgBackRest] ***************************************
+Saturday 19 December 2026  14:06:10 +0000 (0:00:00.408)       0:01:23.711 ***** 
+ok: [pg-replica]
+
+TASK [postgresql : Log directory for pgBackRest] *******************************
+Saturday 19 December 2026  14:06:12 +0000 (0:00:01.224)       0:01:24.935 ***** 
+ok: [pg-replica] => (item=/var/log/pgbackrest)
+
+TASK [postgresql : Forget the marker when a replica is reseeded] ***************
+Saturday 19 December 2026  14:06:12 +0000 (0:00:00.501)       0:01:25.437 ***** 
+skipping: [pg-replica]
+
+TASK [postgresql : Is this host already initialised?] **************************
+Saturday 19 December 2026  14:06:12 +0000 (0:00:00.047)       0:01:25.485 ***** 
+ok: [pg-replica]
+
+TASK [postgresql : First build of this host] ***********************************
+Saturday 19 December 2026  14:06:13 +0000 (0:00:00.426)       0:01:25.912 ***** 
+skipping: [pg-replica]
+
+TASK [postgresql : Running] ****************************************************
+Saturday 19 December 2026  14:06:13 +0000 (0:00:00.032)       0:01:25.944 ***** 
+ok: [pg-replica]
+
+TASK [postgresql : Apply pending setting changes before the checks] ************
+Saturday 19 December 2026  14:06:13 +0000 (0:00:00.628)       0:01:26.573 ***** 
+
+PLAY [Valkey] ******************************************************************
+
+TASK [Gathering Facts] *********************************************************
+Saturday 19 December 2026  14:06:13 +0000 (0:00:00.030)       0:01:26.604 ***** 
+ok: [valkey]
+
+TASK [valkey : Service user] ***************************************************
+Saturday 19 December 2026  14:06:14 +0000 (0:00:00.964)       0:01:27.569 ***** 
+ok: [valkey]
+
+TASK [valkey : Valkey binaries (8.1.4)] ****************************************
+Saturday 19 December 2026  14:06:15 +0000 (0:00:00.483)       0:01:28.053 ***** 
+skipping: [valkey]
+
+TASK [valkey : Binaries on the path] *******************************************
+Saturday 19 December 2026  14:06:15 +0000 (0:00:00.445)       0:01:28.498 ***** 
+ok: [valkey] => (item=valkey-server)
+ok: [valkey] => (item=valkey-cli)
+
+TASK [valkey : Directories] ****************************************************
+Saturday 19 December 2026  14:06:16 +0000 (0:00:00.886)       0:01:29.385 ***** 
+ok: [valkey] => (item=/etc/valkey)
+ok: [valkey] => (item=/var/lib/valkey)
+ok: [valkey] => (item=/var/log/valkey)
+
+TASK [valkey : Configuration] **************************************************
+Saturday 19 December 2026  14:06:17 +0000 (0:00:01.346)       0:01:30.732 ***** 
+ok: [valkey]
+
+TASK [valkey : Unit] ***********************************************************
+Saturday 19 December 2026  14:06:19 +0000 (0:00:01.221)       0:01:31.953 ***** 
+ok: [valkey]
+
+TASK [valkey : Running] ********************************************************
+Saturday 19 December 2026  14:06:20 +0000 (0:00:01.188)       0:01:33.142 ***** 
+ok: [valkey]
+
+TASK [Rclone remote for snapshots] *********************************************
+Saturday 19 December 2026  14:06:20 +0000 (0:00:00.610)       0:01:33.752 ***** 
+included: minio for valkey
+
+TASK [minio : Rclone config directory] *****************************************
+Saturday 19 December 2026  14:06:21 +0000 (0:00:00.120)       0:01:33.872 ***** 
+ok: [valkey]
+
+TASK [minio : Rclone remotes] **************************************************
+Saturday 19 December 2026  14:06:21 +0000 (0:00:00.488)       0:01:34.360 ***** 
+ok: [valkey]
+
+TASK [minio : Rclone uses the shared config] ***********************************
+Saturday 19 December 2026  14:06:22 +0000 (0:00:01.294)       0:01:35.655 ***** 
+ok: [valkey]
+
+TASK [minio : Root's rclone config points at the shared one] *******************
+Saturday 19 December 2026  14:06:24 +0000 (0:00:01.210)       0:01:36.866 ***** 
+ok: [valkey]
+
+TASK [minio : Link] ************************************************************
+Saturday 19 December 2026  14:06:24 +0000 (0:00:00.476)       0:01:37.342 ***** 
+ok: [valkey]
+
+TASK [valkey : Snapshot job (RDB to object storage)] ***************************
+Saturday 19 December 2026  14:06:24 +0000 (0:00:00.447)       0:01:37.790 ***** 
+ok: [valkey]
+
+TASK [valkey : Snapshot units] *************************************************
+Saturday 19 December 2026  14:06:26 +0000 (0:00:01.240)       0:01:39.030 ***** 
+ok: [valkey] => (item={'name': 'valkey-backup.service', 'content': '[Unit]\nDescription=Valkey snapshot to object storage\n[Service]\nType=oneshot\nEnvironment=RCLONE_CONFIG=/etc/rclone/rclone.conf RCLONE_NO_CHECK_CERTIFICATE=true\nExecStart=/usr/local/bin/valkey-backup\n'})
+ok: [valkey] => (item={'name': 'valkey-backup.timer', 'content': '[Unit]\nDescription=Valkey snapshot every 5 minutes\n[Timer]\nOnBootSec=1min\nOnUnitActiveSec=5min\n[Install]\nWantedBy=timers.target\n'})
+
+TASK [valkey : Snapshot timer enabled] *****************************************
+Saturday 19 December 2026  14:06:28 +0000 (0:00:02.225)       0:01:41.255 ***** 
+ok: [valkey]
+
+PLAY RECAP *********************************************************************
+minio                      : ok=39   changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+pg-primary                 : ok=30   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+pg-replica                 : ok=30   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+valkey                     : ok=38   changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+
+
+TASKS RECAP ********************************************************************
+Saturday 19 December 2026  14:06:29 +0000 (0:00:00.778)       0:01:42.034 ***** 
+=============================================================================== 
+minio : MinIO package -------------------------------------------------- 11.98s
+base : Packages --------------------------------------------------------- 5.51s
+filebeat : Filebeat package --------------------------------------------- 3.85s
+base : No SSH server (access is through docker exec, lxc exec or SSM) --- 3.37s
+base : Install hostdiag (cgroup v2 and namespace diagnostics) ----------- 2.85s
+base : Kernel network tuning for busy hosts ----------------------------- 2.61s
+node_exporter : Unit ---------------------------------------------------- 2.52s
+filebeat : Filebeat configuration --------------------------------------- 2.24s
+base : Open-file limits for data services ------------------------------- 2.23s
+valkey : Snapshot units ------------------------------------------------- 2.23s
+minio : Mirror units ---------------------------------------------------- 2.18s
+postgresql : Install PostgreSQL and pgBackRest -------------------------- 2.14s
+postgresql : Install PostgreSQL and pgBackRest -------------------------- 2.10s
+base : Audit rules (identity and privilege changes) --------------------- 1.90s
+base : Persistent journal, capped --------------------------------------- 1.83s
+minio : Buckets --------------------------------------------------------- 1.65s
+Gathering Facts --------------------------------------------------------- 1.55s
+node_exporter : Running ------------------------------------------------- 1.36s
+valkey : Directories ---------------------------------------------------- 1.35s
+filebeat : Running ------------------------------------------------------ 1.33s

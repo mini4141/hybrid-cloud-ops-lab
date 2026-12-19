@@ -5,7 +5,7 @@ PHASE="${1:-phase1}"
 cd "$ROOT"
 R="$LOCAL/reports"
 . "$LOCAL/secrets.env" 2>/dev/null || true
-redact() { sed -E -e 's/[0-9]{12}/<account-id>/g' -e 's/AKIA[A-Z0-9]{16}/<access-key>/g' -e "s/${OPERATOR_IP:-__none__}/<operator-ip>/g" \
+redact() { sed -E -e "s/${AWS_ACCOUNT_ID:-__none__}/<account-id>/g" -e 's/arn:aws:([a-z0-9-]+):([a-z0-9-]*):[0-9]{12}:/arn:aws:\1:\2:<account-id>:/g' -e 's/AKIA[A-Z0-9]{16}/<access-key>/g' -e "s/${OPERATOR_IP:-__none__}/<operator-ip>/g" \
   -e 's/(password=)[^ "]+/\1<redacted>/g'; }
 shoot() { (cd scripts/proof && [ -d node_modules ] || PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund >/dev/null; cd "$ROOT/scripts/proof" && node shoot.mjs "$1"); }
 spec() { python -c "import json,sys;print(json.dumps([dict(url=a,file=b,delay=int(c)) for a,b,c in (x.split('|') for x in sys.argv[1:])]))" "$@"; }
@@ -49,6 +49,7 @@ if [ "$PHASE" = phase1 ]; then
 fi
 if [ "$PHASE" = phase2 ]; then
   . "$LOCAL/cloud.env"; . "$LOCAL/operator.env"
+  AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
   P=proof/phase2-cloud; C="$R/cloud"; mkdir -p $P/tests $P/logs $P/screenshots
   rem() { bash scripts/remote.sh "$1" 900 | redact; }
   bash scripts/cloud-smoke.sh 2>&1 | redact > $P/tests/cloud-smoke.txt || true

@@ -1,0 +1,70 @@
+== PostgreSQL (pg-primary)
+                                                                 version                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+(1 row)
+
+ heartbeat_rows |            newest             
+----------------+-------------------------------
+           4690 | 2026-12-19 14:37:42.697013+00
+(1 row)
+
+ application_name |   state   | sync_state 
+------------------+-----------+------------
+ pg-replica       | streaming | async
+(1 row)
+
+ timeline_id 
+-------------
+           4
+(1 row)
+
+== pgBackRest
+stanza: main
+    status: ok
+    cipher: none
+
+    db (current)
+        wal archive min/max (16): 000000010000000000000001/0000000400000001000000B7
+
+        full backup: 20261219-124117F
+            timestamp start/stop: 2026-12-19 12:41:17+00 / 2026-12-19 12:41:25+00
+            wal start/stop: 000000010000000000000002 / 000000010000000000000003
+            database size: 29.6MB, database backup size: 29.6MB
+            repo1: backup set size: 3.9MB, backup size: 3.9MB
+
+        full backup: 20261219-124126F
+            timestamp start/stop: 2026-12-19 12:41:26+00 / 2026-12-19 12:41:37+00
+            wal start/stop: 000000010000000000000005 / 000000010000000000000006
+            database size: 29.6MB, database backup size: 29.6MB
+            repo2: backup set size: 3.9MB, backup size: 3.9MB
+== PostgreSQL (pg-replica)
+in recovery: true, rows: 4691
+== Valkey
+valkey_version:8.1.4
+# Keyspace
+db0:keys=1,expires=0,avg_ttl=0
+sample:hits = 192
+== MinIO buckets (rclone lsl fleet:)
+          -1 2026-12-19 12:38:33        -1 fleet-mirror
+          -1 2026-12-19 12:38:32        -1 pgbackrest
+          -1 2026-12-19 12:38:32        -1 pgbackrest-dr
+          -1 2026-12-19 12:38:33        -1 valkey-backups
+-- valkey-backups
+      112 2026-12-19 14:26:09.947106118 dump-20261219T142643Z.rdb
+      112 2026-12-19 14:31:10.983107412 dump-20261219T143112Z.rdb
+      111 2026-12-19 14:35:43.187067926 dump-20261219T143544Z.rdb
+-- mirror (fleet-mirror/valkey-backups)
+      112 2026-12-19 14:26:09.947106118 valkey-backups/dump-20261219T142643Z.rdb
+      112 2026-12-19 14:31:10.983107412 valkey-backups/dump-20261219T143112Z.rdb
+      111 2026-12-19 14:35:43.187067926 valkey-backups/dump-20261219T143544Z.rdb
+-- pgbackrest repo1 / repo2 sizes
+Total objects: 1.716k (1716)
+Total size: 14.104 MiB (14788925 Byte)
+Total objects: 1.716k (1716)
+Total size: 14.104 MiB (14788925 Byte)
+== Services on each host
+pg-primary: active active 
+pg-replica: active active 
+valkey: active active 
+minio: active active 

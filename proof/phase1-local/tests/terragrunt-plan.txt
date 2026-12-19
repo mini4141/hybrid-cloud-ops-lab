@@ -1,0 +1,90 @@
+21:03:10.109 INFO   TIP (windows-symlink-warning): Windows users may encounter silent fallback behavior to provider copying instead of symlinking in OpenTofu/Terraform. See https://github.com/gruntwork-io/terragrunt/issues/5061 for more information.
+21:03:10.151 INFO   Terragrunt Cache server is listening on 127.0.0.1:60729
+21:03:10.152 INFO   Start Terragrunt Cache server
+21:03:10.497 INFO   The following units will be run, starting with dependencies and then their dependents:
+.
+├── ap-southeast-1\network
+│   ╰── ap-southeast-1\witness
+├── ap-southeast-2\backup
+│   ╰── ap-southeast-2\host
+├── ap-southeast-1\backup
+│   ├── ap-southeast-1\witness
+│   ╰── ap-southeast-2\host
+╰── ap-southeast-2\network
+    ├── ap-southeast-2\host
+    ╰── ap-southeast-2\rds
+21:03:36.704 WARN   [ap-southeast-2\rds] Config C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\7-hybrid-cloud-ops-lab\infra\live\ap-southeast-2\network\terragrunt.hcl is a dependency of C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\7-hybrid-cloud-ops-lab\infra\live\ap-southeast-2\rds\terragrunt.hcl that has no outputs, but mock outputs provided and returning those in dependency output.
+21:03:36.704 WARN   [ap-southeast-2\host] Config C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\7-hybrid-cloud-ops-lab\infra\live\ap-southeast-2\network\terragrunt.hcl is a dependency of C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\7-hybrid-cloud-ops-lab\infra\live\ap-southeast-2\host\terragrunt.hcl that has no outputs, but mock outputs provided and returning those in dependency output.
+21:03:37.522 WARN   [ap-southeast-1\witness] Config C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\7-hybrid-cloud-ops-lab\infra\live\ap-southeast-1\network\terragrunt.hcl is a dependency of C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\7-hybrid-cloud-ops-lab\infra\live\ap-southeast-1\witness\terragrunt.hcl that has no outputs, but mock outputs provided and returning those in dependency output.
+21:03:37.590 WARN   [ap-southeast-2\host] Config C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\7-hybrid-cloud-ops-lab\infra\live\ap-southeast-2\backup\terragrunt.hcl is a dependency of C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\7-hybrid-cloud-ops-lab\infra\live\ap-southeast-2\host\terragrunt.hcl that has no outputs, but mock outputs provided and returning those in dependency output.
+21:03:37.605 WARN   [ap-southeast-2\host] Config C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\7-hybrid-cloud-ops-lab\infra\live\ap-southeast-1\backup\terragrunt.hcl is a dependency of C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\7-hybrid-cloud-ops-lab\infra\live\ap-southeast-2\host\terragrunt.hcl that has no outputs, but mock outputs provided and returning those in dependency output.
+21:03:37.605 WARN   [ap-southeast-1\witness] Config C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\7-hybrid-cloud-ops-lab\infra\live\ap-southeast-1\backup\terragrunt.hcl is a dependency of C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\7-hybrid-cloud-ops-lab\infra\live\ap-southeast-1\witness\terragrunt.hcl that has no outputs, but mock outputs provided and returning those in dependency output.
+21:03:53.217 INFO   Shutting down Terragrunt Cache server...
+21:03:53.218 INFO   Terragrunt Cache server stopped
+21:03:30.022 STDOUT [ap-southeast-1\network] terraform:   # aws_internet_gateway.this will be created
+21:03:30.023 STDOUT [ap-southeast-2\network] terraform:   # aws_internet_gateway.this will be created
+21:03:30.024 STDOUT [ap-southeast-2\network] terraform:   # aws_route_table.public will be created
+21:03:30.026 STDOUT [ap-southeast-2\network] terraform:   # aws_route_table_association.public[0] will be created
+21:03:30.026 STDOUT [ap-southeast-2\network] terraform:   # aws_route_table_association.public[1] will be created
+21:03:30.023 STDOUT [ap-southeast-1\network] terraform:   # aws_route_table.public will be created
+21:03:30.026 STDOUT [ap-southeast-2\network] terraform:   # aws_subnet.public[0] will be created
+21:03:30.030 STDOUT [ap-southeast-1\network] terraform:   # aws_route_table_association.public[0] will be created
+21:03:30.030 STDOUT [ap-southeast-1\network] terraform:   # aws_subnet.public[0] will be created
+21:03:30.031 STDOUT [ap-southeast-1\network] terraform:   # aws_vpc.this will be created
+21:03:30.033 STDOUT [ap-southeast-1\network] terraform: Plan: 5 to add, 0 to change, 0 to destroy.
+21:03:30.039 STDOUT [ap-southeast-2\network] terraform:   # aws_subnet.public[1] will be created
+21:03:30.042 STDOUT [ap-southeast-2\network] terraform:   # aws_vpc.this will be created
+21:03:30.044 STDOUT [ap-southeast-2\network] terraform: Plan: 7 to add, 0 to change, 0 to destroy.
+21:03:30.621 STDOUT [ap-southeast-2\backup] terraform:   # aws_s3_bucket.this will be created
+21:03:30.623 STDOUT [ap-southeast-2\backup] terraform:   # aws_s3_bucket_lifecycle_configuration.this will be created
+21:03:30.624 STDOUT [ap-southeast-2\backup] terraform:   # aws_s3_bucket_public_access_block.this will be created
+21:03:30.624 STDOUT [ap-southeast-2\backup] terraform:   # aws_s3_bucket_server_side_encryption_configuration.this will be created
+21:03:30.624 STDOUT [ap-southeast-2\backup] terraform:   # random_id.suffix will be created
+21:03:30.624 STDOUT [ap-southeast-2\backup] terraform: Plan: 5 to add, 0 to change, 0 to destroy.
+21:03:30.639 STDOUT [ap-southeast-1\backup] terraform:   # aws_s3_bucket.this will be created
+21:03:30.640 STDOUT [ap-southeast-1\backup] terraform:   # aws_s3_bucket_lifecycle_configuration.this will be created
+21:03:30.640 STDOUT [ap-southeast-1\backup] terraform:   # aws_s3_bucket_public_access_block.this will be created
+21:03:30.640 STDOUT [ap-southeast-1\backup] terraform:   # aws_s3_bucket_server_side_encryption_configuration.this will be created
+21:03:30.640 STDOUT [ap-southeast-1\backup] terraform:   # random_id.suffix will be created
+21:03:30.641 STDOUT [ap-southeast-1\backup] terraform: Plan: 5 to add, 0 to change, 0 to destroy.
+21:03:51.392 STDOUT [ap-southeast-2\rds] terraform:   # aws_db_instance.this will be created
+21:03:51.394 STDOUT [ap-southeast-2\rds] terraform:   # aws_db_subnet_group.this will be created
+21:03:51.394 STDOUT [ap-southeast-2\rds] terraform:   # aws_security_group.db will be created
+21:03:51.395 STDOUT [ap-southeast-2\rds] terraform:   # random_password.master will be created
+21:03:51.395 STDOUT [ap-southeast-2\rds] terraform: Plan: 4 to add, 0 to change, 0 to destroy.
+21:03:53.094 STDOUT [ap-southeast-1\witness] terraform:   # data.aws_iam_policy_document.host will be read during apply
+21:03:53.094 STDOUT [ap-southeast-1\witness] terraform:   # (config refers to values not yet known)
+21:03:53.095 STDOUT [ap-southeast-1\witness] terraform:   # aws_cloudwatch_log_group.host will be created
+21:03:53.095 STDOUT [ap-southeast-1\witness] terraform:   # aws_iam_instance_profile.host will be created
+21:03:53.096 STDOUT [ap-southeast-1\witness] terraform:   # aws_iam_role.host will be created
+21:03:53.097 STDOUT [ap-southeast-1\witness] terraform:   # aws_iam_role_policy.host will be created
+21:03:53.097 STDOUT [ap-southeast-1\witness] terraform:   # aws_iam_role_policy_attachment.ssm will be created
+21:03:53.097 STDOUT [ap-southeast-1\witness] terraform:   # aws_instance.host will be created
+21:03:53.099 STDOUT [ap-southeast-1\witness] terraform:   # aws_security_group.host will be created
+21:03:53.100 STDOUT [ap-southeast-1\witness] terraform: Plan: 7 to add, 0 to change, 0 to destroy.
+21:03:53.175 STDOUT [ap-southeast-2\host] terraform:   # data.aws_iam_policy_document.host will be read during apply
+21:03:53.175 STDOUT [ap-southeast-2\host] terraform:   # (config refers to values not yet known)
+21:03:53.175 STDOUT [ap-southeast-2\host] terraform:   # aws_cloudwatch_log_group.host will be created
+21:03:53.175 STDOUT [ap-southeast-2\host] terraform:   # aws_ebs_volume.data[0] will be created
+21:03:53.175 STDOUT [ap-southeast-2\host] terraform:   # aws_iam_instance_profile.host will be created
+21:03:53.176 STDOUT [ap-southeast-2\host] terraform:   # aws_iam_role.host will be created
+21:03:53.176 STDOUT [ap-southeast-2\host] terraform:   # aws_iam_role_policy.host will be created
+21:03:53.176 STDOUT [ap-southeast-2\host] terraform:   # aws_iam_role_policy_attachment.ssm will be created
+21:03:53.176 STDOUT [ap-southeast-2\host] terraform:   # aws_instance.host will be created
+21:03:53.178 STDOUT [ap-southeast-2\host] terraform:   # aws_lb.this[0] will be created
+21:03:53.178 STDOUT [ap-southeast-2\host] terraform:   # aws_lb_listener.this["app"] will be created
+21:03:53.179 STDOUT [ap-southeast-2\host] terraform:   # aws_lb_listener.this["grafana"] will be created
+21:03:53.180 STDOUT [ap-southeast-2\host] terraform:   # aws_lb_listener.this["kibana"] will be created
+21:03:53.180 STDOUT [ap-southeast-2\host] terraform:   # aws_lb_target_group.this["app"] will be created
+21:03:53.181 STDOUT [ap-southeast-2\host] terraform:   # aws_lb_target_group.this["grafana"] will be created
+21:03:53.181 STDOUT [ap-southeast-2\host] terraform:   # aws_lb_target_group.this["kibana"] will be created
+21:03:53.182 STDOUT [ap-southeast-2\host] terraform:   # aws_lb_target_group_attachment.this["app"] will be created
+21:03:53.182 STDOUT [ap-southeast-2\host] terraform:   # aws_lb_target_group_attachment.this["grafana"] will be created
+21:03:53.182 STDOUT [ap-southeast-2\host] terraform:   # aws_lb_target_group_attachment.this["kibana"] will be created
+21:03:53.182 STDOUT [ap-southeast-2\host] terraform:   # aws_security_group.alb[0] will be created
+21:03:53.184 STDOUT [ap-southeast-2\host] terraform:   # aws_security_group.host will be created
+21:03:53.184 STDOUT [ap-southeast-2\host] terraform:   # aws_volume_attachment.data[0] will be created
+21:03:53.184 STDOUT [ap-southeast-2\host] terraform:   # aws_vpc_security_group_ingress_rule.from_alb["app"] will be created
+21:03:53.185 STDOUT [ap-southeast-2\host] terraform:   # aws_vpc_security_group_ingress_rule.from_alb["grafana"] will be created
+21:03:53.186 STDOUT [ap-southeast-2\host] terraform:   # aws_vpc_security_group_ingress_rule.from_alb["kibana"] will be created
+21:03:53.186 STDOUT [ap-southeast-2\host] terraform: Plan: 23 to add, 0 to change, 0 to destroy.

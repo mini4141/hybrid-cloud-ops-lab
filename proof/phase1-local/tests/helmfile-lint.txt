@@ -1,0 +1,38 @@
+Adding repo prometheus-community https://prometheus-community.github.io/helm-charts
+"prometheus-community" has been added to your repositories
+Fetching prometheus-community/prometheus-postgres-exporter
+Fetching prometheus-community/prometheus-redis-exporter
+Building dependency release=exporter-nodeports, chart=charts/exporter-nodeports
+Building dependency release=sample-service, chart=charts/sample-service
+Linting release=sample-service, chart=charts/sample-service
+==> Linting charts/sample-service
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+
+Linting release=postgres-exporter, chart=/tmp/helmfile3453684140/hcol/postgres-exporter/prometheus-community/prometheus-postgres-exporter/8.4.0/prometheus-postgres-exporter
+==> Linting /tmp/helmfile3453684140/hcol/postgres-exporter/prometheus-community/prometheus-postgres-exporter/8.4.0/prometheus-postgres-exporter
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+
+Linting release=valkey-exporter, chart=/tmp/helmfile3453684140/hcol/valkey-exporter/prometheus-community/prometheus-redis-exporter/6.40.0/prometheus-redis-exporter
+==> Linting /tmp/helmfile3453684140/hcol/valkey-exporter/prometheus-community/prometheus-redis-exporter/6.40.0/prometheus-redis-exporter
+
+1 chart(s) linted, 0 chart(s) failed
+
+Linting release=exporter-nodeports, chart=charts/exporter-nodeports
+==> Linting charts/exporter-nodeports
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+
+Adding repo prometheus-community https://prometheus-community.github.io/helm-charts
+"prometheus-community" has been added to your repositories
+Building dependency release=sample-service, chart=charts/sample-service
+Building dependency release=exporter-nodeports, chart=charts/exporter-nodeports
+Templating release=sample-service, chart=charts/sample-service
+Templating release=postgres-exporter, chart=prometheus-community/prometheus-postgres-exporter
+Templating release=valkey-exporter, chart=prometheus-community/prometheus-redis-exporter
+Templating release=exporter-nodeports, chart=charts/exporter-nodeports
+15

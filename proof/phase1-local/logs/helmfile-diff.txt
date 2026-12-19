@@ -1,0 +1,442 @@
+== helmfile -e local diff (first deploy: everything is new)
+Adding repo prometheus-community https://prometheus-community.github.io/helm-charts
+"prometheus-community" has been added to your repositories
+Building dependency release=sample-service, chart=charts/sample-service
+Comparing release=sample-service, chart=charts/sample-service, namespace=hcol
+hcol, sample-service, Deployment (apps) has been added:
+- 
++ # Source: sample-service/templates/all.yaml
++ apiVersion: apps/v1
++ kind: Deployment
++ metadata: { name: sample-service, labels: { app: sample-service } }
++ spec:
++   replicas: 2
++   selector: { matchLabels: { app: sample-service } }
++   template:
++     metadata:
++       labels: { app: sample-service }
++       annotations: { checksum/code: 067696a926f7 }
++     spec:
++       securityContext: { runAsNonRoot: true, runAsUser: 10001, seccompProfile: { type: RuntimeDefault } }
++       containers:
++         - name: app
++           image: python:3.12.12-slim
++           command: ["python", "-u", "/app/app.py"]
++           env:
++             - { name: VALKEY_HOST, value: "valkey" }
++             - { name: VALKEY_PORT, value: "6379" }
++             - name: VALKEY_PASSWORD
++               valueFrom: { secretKeyRef: { name: fleet-credentials, key: valkey-password } }
++           ports: [{ containerPort: 8080, name: http }]
++           readinessProbe: { httpGet: { path: /healthz, port: http }, periodSeconds: 5 }
++           livenessProbe: { httpGet: { path: /healthz, port: http }, periodSeconds: 10 }
++           resources: 
++             limits:
++               cpu: 200m
++               memory: 96Mi
++             requests:
++               cpu: 20m
++               memory: 32Mi
++           securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
++           volumeMounts: [{ name: code, mountPath: /app }]
++       volumes: [{ name: code, configMap: { name: sample-service-code } }]
+hcol, sample-service, Service (v1) has been added:
+- 
++ # Source: sample-service/templates/all.yaml
++ apiVersion: v1
++ kind: Service
++ metadata: { name: sample-service, labels: { app: sample-service } }
++ spec:
++   type: NodePort
++   selector: { app: sample-service }
++   ports: [{ name: http, port: 80, targetPort: http, nodePort: 30080 }]
+hcol, sample-service-code, ConfigMap (v1) has been added:
+- 
++ # Source: sample-service/templates/all.yaml
++ apiVersion: v1
++ kind: ConfigMap
++ metadata: { name: sample-service-code }
++ data:
++   app.py: |
++     """Sample service: GET / counts a visit in Valkey, /healthz, /metrics. Standard library only."""
++     import json
++     import os
++     import socket
++     import sys
++     import time
++     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
++     
++     VALKEY = (os.environ.get("VALKEY_HOST", "valkey"), int(os.environ.get("VALKEY_PORT", "6379")))
++     PASSWORD = os.environ.get("VALKEY_PASSWORD", "")
++     POD = os.environ.get("HOSTNAME", "local")
++     STATS = {"requests": 0, "errors": 0}
++     
++     
++     def resp(*args):
++         out = f"*{len(args)}\r\n"
++         for a in args:
++             a = str(a)
++             out += f"${len(a.encode())}\r\n{a}\r\n"
++         return out.encode()
++     
++     
++     def valkey(*cmd):
++         with socket.create_connection(VALKEY, timeout=2) as s:
++             f = s.makefile("rb")
++             if PASSWORD:
++                 s.sendall(resp("AUTH", PASSWORD))
++                 if not f.readline().startswith(b"+"):
++                     raise RuntimeError("valkey auth failed")
++             s.sendall(resp(*cmd))
++             line = f.readline().decode().strip()
++         if line.startswith("-"):
++             raise RuntimeError(line)
++         return line[1:]
++     
++     
++     def log(level, msg, **kw):
++         print(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "level": level, "msg": msg, "pod": POD, **kw}), flush=True)
++     
++     
++     class Handler(BaseHTTPRequestHandler):
++         def send(self, code, body, ctype="application/json"):
++             data = body.encode()
++             self.send_response(code)
++             self.send_header("Content-Type", ctype)
++             self.send_header("Content-Length", str(len(data)))
++             self.end_headers()
++             self.wfile.write(data)
++     
++         def do_GET(self):
++             if self.path == "/healthz":
++                 return self.send(200, '{"status":"ok"}')
++             if self.path == "/metrics":
++                 body = (
++                     "# TYPE sample_requests_total counter\n"
++                     f"sample_requests_total{{pod=\"{POD}\"}} {STATS['requests']}\n"
++                     "# TYPE sample_errors_total counter\n"
++                     f"sample_errors_total{{pod=\"{POD}\"}} {STATS['errors']}\n"
++                 )
++                 return self.send(200, body, "text/plain; version=0.0.4")
++             STATS["requests"] += 1
++             try:
++                 hits = int(valkey("INCR", "sample:hits"))
++                 log("info", "visit", path=self.path, hits=hits)
++                 self.send(200, json.dumps({"service": "sample-service", "pod": POD, "hits": hits}))
++             except Exception as e:  # noqa: BLE001 - report any backend failure as 503
++                 STATS["errors"] += 1
++                 log("error", "valkey unavailable", error=str(e))
++                 self.send(503, json.dumps({"error": "valkey unavailable"}))
++     
++         def log_message(self, *args):
++             pass
++     
++     
++     if __name__ == "__main__":
++         log("info", "listening", port=8080)
++         ThreadingHTTPServer(("", 8080), Handler).serve_forever()
++         sys.exit(0)
+
+Comparing release=postgres-exporter, chart=prometheus-community/prometheus-postgres-exporter, namespace=hcol
+hcol, postgres-exporter-prometheus-postgres-exporter, Deployment (apps) has been added:
+- 
++ # Source: prometheus-postgres-exporter/templates/deployment.yaml
++ apiVersion: apps/v1
++ kind: Deployment
++ metadata:
++   name: postgres-exporter-prometheus-postgres-exporter
++   namespace: hcol
++   labels:
++     helm.sh/chart: prometheus-postgres-exporter-8.4.0
++     app.kubernetes.io/name: prometheus-postgres-exporter
++     app.kubernetes.io/instance: postgres-exporter
++     app.kubernetes.io/version: "v0.21.1"
++ spec:
++   replicas: 1
++   selector:
++     matchLabels:
++       app.kubernetes.io/name: prometheus-postgres-exporter
++       app.kubernetes.io/instance: postgres-exporter
++   template:
++     metadata:
++       labels:
++         app.kubernetes.io/name: prometheus-postgres-exporter
++         app.kubernetes.io/instance: postgres-exporter
++       annotations:
++         checksum/config: 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++         checksum/secrets: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
++     spec:
++       automountServiceAccountToken: false
++       serviceAccountName: postgres-exporter-prometheus-postgres-exporter
++       securityContext:
++         runAsGroup: 1001
++         runAsNonRoot: true
++         runAsUser: 1001
++         seccompProfile:
++           type: RuntimeDefault
++       containers:
++         - name: prometheus-postgres-exporter
++           args:
++           - "--config.file=/etc/postgres_exporter.yml"
++           - "--web.listen-address=:9187"
++           env:
++           - name: DATA_SOURCE_URI
++             value: "pg-primary:5432/postgres?sslmode=disable"
++           - name: DATA_SOURCE_USER
++             value: exporter
++           - name: DATA_SOURCE_PASS
++             valueFrom:
++               secretKeyRef:
++                 name: fleet-credentials
++                 key: pg-exporter-password
++           image: "quay.io/prometheuscommunity/postgres-exporter:v0.21.1"
++           imagePullPolicy: IfNotPresent
++           ports:
++             - name: http
++               containerPort: 9187
++               protocol: TCP
++           livenessProbe:
++             httpGet:
++               path: /
++               port: http
++               scheme: HTTP
++             timeoutSeconds: 3
++           readinessProbe:
++             httpGet:
++               path: /
++               port: http
++               scheme: HTTP
++             timeoutSeconds: 1
++           resources:
++             {}
++           securityContext:
++             allowPrivilegeEscalation: false
++             capabilities:
++               drop:
++               - ALL
++             privileged: false
++             readOnlyRootFilesystem: true
++           volumeMounts:
++       volumes:
+hcol, postgres-exporter-prometheus-postgres-exporter, Role (rbac.authorization.k8s.io) has been added:
+- 
++ # Source: prometheus-postgres-exporter/templates/role.yaml
++ apiVersion: rbac.authorization.k8s.io/v1
++ kind: Role
++ metadata:
++   name: postgres-exporter-prometheus-postgres-exporter
++   namespace: hcol
++   labels:
++     helm.sh/chart: prometheus-postgres-exporter-8.4.0
++     app.kubernetes.io/name: prometheus-postgres-exporter
++     app.kubernetes.io/instance: postgres-exporter
++     app.kubernetes.io/version: "v0.21.1"
+hcol, postgres-exporter-prometheus-postgres-exporter, RoleBinding (rbac.authorization.k8s.io) has been added:
+- 
++ # Source: prometheus-postgres-exporter/templates/rolebinding.yaml
++ apiVersion: rbac.authorization.k8s.io/v1
++ kind: RoleBinding
++ metadata:
++   name: postgres-exporter-prometheus-postgres-exporter
++   namespace: hcol
++   labels:
++     helm.sh/chart: prometheus-postgres-exporter-8.4.0
++     app.kubernetes.io/name: prometheus-postgres-exporter
++     app.kubernetes.io/instance: postgres-exporter
++     app.kubernetes.io/version: "v0.21.1"
++ roleRef:
++   apiGroup: rbac.authorization.k8s.io
++   kind: Role
++   name: postgres-exporter-prometheus-postgres-exporter
++ subjects:
++ - kind: ServiceAccount
++   name: postgres-exporter-prometheus-postgres-exporter
+hcol, postgres-exporter-prometheus-postgres-exporter, Service (v1) has been added:
+- 
++ # Source: prometheus-postgres-exporter/templates/service.yaml
++ apiVersion: v1
++ kind: Service
++ metadata:
++   name: postgres-exporter-prometheus-postgres-exporter
++   namespace: hcol
++   labels:
++     helm.sh/chart: prometheus-postgres-exporter-8.4.0
++     app.kubernetes.io/name: prometheus-postgres-exporter
++     app.kubernetes.io/instance: postgres-exporter
++     app.kubernetes.io/version: "v0.21.1"
++ spec:
++   type: NodePort
++   ports:
++     - port: 80
++       targetPort: 9187
++       protocol: TCP
++       name: http
++   selector:
++     app.kubernetes.io/name: prometheus-postgres-exporter
++     app.kubernetes.io/instance: postgres-exporter
+hcol, postgres-exporter-prometheus-postgres-exporter, ServiceAccount (v1) has been added:
+- 
++ # Source: prometheus-postgres-exporter/templates/serviceaccount.yaml
++ apiVersion: v1
++ kind: ServiceAccount
++ automountServiceAccountToken: false
++ metadata:
++   name: postgres-exporter-prometheus-postgres-exporter
++   namespace: hcol
++   labels:
++     helm.sh/chart: prometheus-postgres-exporter-8.4.0
++     app.kubernetes.io/name: prometheus-postgres-exporter
++     app.kubernetes.io/instance: postgres-exporter
++     app.kubernetes.io/version: "v0.21.1"
+
+Comparing release=valkey-exporter, chart=prometheus-community/prometheus-redis-exporter, namespace=hcol
+hcol, valkey-exporter-prometheus-redis-exporter, Deployment (apps) has been added:
+- 
++ # Source: prometheus-redis-exporter/templates/deployment.yaml
++ apiVersion: apps/v1
++ kind: Deployment
++ metadata:
++   name: valkey-exporter-prometheus-redis-exporter
++   labels:
++     helm.sh/chart: prometheus-redis-exporter-6.40.0
++     app.kubernetes.io/name: prometheus-redis-exporter
++     app.kubernetes.io/instance: valkey-exporter
++     app.kubernetes.io/version: "v1.100.0"
++     app.kubernetes.io/managed-by: Helm
++     {}
++ spec:
++   replicas: 1
++   selector:
++     matchLabels:
++       app.kubernetes.io/name: prometheus-redis-exporter
++       app.kubernetes.io/instance: valkey-exporter
++   template:
++     metadata:
++       annotations:
++         {}
++       labels:
++         helm.sh/chart: prometheus-redis-exporter-6.40.0
++         app.kubernetes.io/name: prometheus-redis-exporter
++         app.kubernetes.io/instance: valkey-exporter
++         app.kubernetes.io/version: "v1.100.0"
++         app.kubernetes.io/managed-by: Helm
++     spec:
++       serviceAccountName: valkey-exporter-prometheus-redis-exporter
++       containers:
++         - name: prometheus-redis-exporter
++           image: "oliver006/redis_exporter:v1.100.0"
++           imagePullPolicy: IfNotPresent
++           args:
++           ports:
++             - name: exporter-port
++               containerPort: 9121
++           env:
++             - name: REDIS_ADDR
++               value: redis://valkey:6379
++             - name: REDIS_PASSWORD
++               valueFrom:
++                 secretKeyRef:
++                   name: fleet-credentials
++                   key: valkey-password
++           volumeMounts:
++           livenessProbe:
++             httpGet:
++               path: /
++               port: exporter-port
++           readinessProbe:
++             httpGet:
++               path: /
++               port: exporter-port
++           resources:
++             {}
++       volumes:
+hcol, valkey-exporter-prometheus-redis-exporter, Role (rbac.authorization.k8s.io) has been added:
+- 
++ # Source: prometheus-redis-exporter/templates/role.yaml
++ apiVersion: rbac.authorization.k8s.io/v1
++ kind: Role
++ metadata:
++   name: valkey-exporter-prometheus-redis-exporter
++   labels:
++     helm.sh/chart: prometheus-redis-exporter-6.40.0
++     app.kubernetes.io/name: prometheus-redis-exporter
++     app.kubernetes.io/instance: valkey-exporter
++     app.kubernetes.io/version: "v1.100.0"
++     app.kubernetes.io/managed-by: Helm
+hcol, valkey-exporter-prometheus-redis-exporter, RoleBinding (rbac.authorization.k8s.io) has been added:
+- 
++ # Source: prometheus-redis-exporter/templates/rolebinding.yaml
++ apiVersion: rbac.authorization.k8s.io/v1
++ kind: RoleBinding
++ metadata:
++   name: valkey-exporter-prometheus-redis-exporter
++   labels:
++     helm.sh/chart: prometheus-redis-exporter-6.40.0
++     app.kubernetes.io/name: prometheus-redis-exporter
++     app.kubernetes.io/instance: valkey-exporter
++     app.kubernetes.io/version: "v1.100.0"
++     app.kubernetes.io/managed-by: Helm
++ roleRef:
++   apiGroup: rbac.authorization.k8s.io
++   kind: Role
++   name: valkey-exporter-prometheus-redis-exporter
++ subjects:
++ - kind: ServiceAccount
++   name: valkey-exporter-prometheus-redis-exporter
+hcol, valkey-exporter-prometheus-redis-exporter, Service (v1) has been added:
+- 
++ # Source: prometheus-redis-exporter/templates/service.yaml
++ apiVersion: v1
++ kind: Service
++ metadata:
++   name: valkey-exporter-prometheus-redis-exporter
++   labels:
++     helm.sh/chart: prometheus-redis-exporter-6.40.0
++     app.kubernetes.io/name: prometheus-redis-exporter
++     app.kubernetes.io/instance: valkey-exporter
++     app.kubernetes.io/version: "v1.100.0"
++     app.kubernetes.io/managed-by: Helm
++     {}
++ spec:
++   type: NodePort
++   ports:
++     - name: redis-exporter
++       port: 9121
++       targetPort: exporter-port
++       protocol: TCP
++   selector:
++     app.kubernetes.io/name: prometheus-redis-exporter
++     app.kubernetes.io/instance: valkey-exporter
+hcol, valkey-exporter-prometheus-redis-exporter, ServiceAccount (v1) has been added:
+- 
++ # Source: prometheus-redis-exporter/templates/serviceaccount.yaml
++ apiVersion: v1
++ kind: ServiceAccount
++ metadata:
++   name: valkey-exporter-prometheus-redis-exporter
++   labels:
++     helm.sh/chart: prometheus-redis-exporter-6.40.0
++     app.kubernetes.io/name: prometheus-redis-exporter
++     app.kubernetes.io/instance: valkey-exporter
++     app.kubernetes.io/version: "v1.100.0"
++     app.kubernetes.io/managed-by: Helm
+
+
+== helmfile -e local diff after sync
+Adding repo prometheus-community https://prometheus-community.github.io/helm-charts
+"prometheus-community" has been added to your repositories
+Building dependency release=sample-service, chart=charts/sample-service
+Building dependency release=exporter-nodeports, chart=charts/exporter-nodeports
+Listing releases matching ^sample-service$
+Listing releases matching ^postgres-exporter$
+Listing releases matching ^valkey-exporter$
+Listing releases matching ^exporter-nodeports$
+postgres-exporter	hcol	2	2026-12-19 12:48:39.158496328 +0000 UTC	deployed	prometheus-postgres-exporter-8.4.0	v0.21.1
+exporter-nodeports	hcol	1	2026-12-19 12:48:37.805085239 +0000 UTC	deployed	exporter-nodeports-1.0.0	
+valkey-exporter	hcol	2	2026-12-19 12:48:39.158295228 +0000 UTC	deployed	prometheus-redis-exporter-6.40.0	v1.100.0
+sample-service	hcol	2	2026-12-19 12:48:37.812179939 +0000 UTC	deployed	sample-service-1.0.0	1.0.0
+Comparing release=sample-service, chart=charts/sample-service, namespace=hcol
+Comparing release=postgres-exporter, chart=prometheus-community/prometheus-postgres-exporter, namespace=hcol
+Comparing release=valkey-exporter, chart=prometheus-community/prometheus-redis-exporter, namespace=hcol
+Comparing release=exporter-nodeports, chart=charts/exporter-nodeports, namespace=hcol
+No affected releases

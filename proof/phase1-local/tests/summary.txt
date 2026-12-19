@@ -1,0 +1,10 @@
+PASS pytest
+PASS terraform-validate
+PASS terragrunt-plan
+PASS ansible-syntax-lint
+PASS helmfile-lint
+PASS ansible-check
+PASS ansible-idempotence
+PASS helmfile-diff
+PASS gitlab-ci-local (re-run on its own after fixing the ansible-galaxy flag in .gitlab-ci.yml)
+PASS dr-drill

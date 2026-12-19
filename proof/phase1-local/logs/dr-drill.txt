@@ -1,0 +1,130 @@
+== backups before the drill
+stanza: main
+    status: ok
+    cipher: none
+
+    db (current)
+        wal archive min/max (16): 000000010000000000000001/000000030000000100000080
+
+        full backup: 20261219-124117F
+            timestamp start/stop: 2026-12-19 12:41:17+00 / 2026-12-19 12:41:25+00
+            wal start/stop: 000000010000000000000002 / 000000010000000000000003
+            database size: 29.6MB, database backup size: 29.6MB
+            repo1: backup set size: 3.9MB, backup size: 3.9MB
+
+        full backup: 20261219-124126F
+            timestamp start/stop: 2026-12-19 12:41:26+00 / 2026-12-19 12:41:37+00
+            wal start/stop: 000000010000000000000005 / 000000010000000000000006
+            database size: 29.6MB, database backup size: 29.6MB
+            repo2: backup set size: 3.9MB, backup size: 3.9MB
+== rows before: 3925|3956
+== 14:17:59 destroying host pg-primary (docker rm -f: container, disk and all)
+== 14:18:01 rebuilding the host
+ Container hcol-pg-primary Started 
+== 14:18:03 Ansible: base, agents, PostgreSQL role (detects the backup and restores)
+changed: [pg-primary]
+changed: [pg-primary]
+changed: [pg-primary]
+changed: [pg-primary]
+changed: [pg-primary]
+TASK [postgresql : Install PostgreSQL and pgBackRest] **************************
+changed: [pg-primary]
+TASK [postgresql : Server settings (archiving to pgBackRest, replication, logging)] ***
+changed: [pg-primary]
+TASK [postgresql : Client authentication] **************************************
+changed: [pg-primary]
+TASK [postgresql : Configure pgBackRest] ***************************************
+changed: [pg-primary]
+TASK [postgresql : Log directory for pgBackRest] *******************************
+TASK [postgresql : Forget the marker when a replica is reseeded] ***************
+TASK [postgresql : Is this host already initialised?] **************************
+TASK [postgresql : First build of this host] ***********************************
+TASK [postgresql : Backups already in the repository?] *************************
+TASK [postgresql : Count backups] **********************************************
+TASK [postgresql : Stop the empty cluster the package created] *****************
+TASK [postgresql : Restore the latest backup and replay WAL to the end of the archive] ***
+changed: [pg-primary]
+TASK [postgresql : Start and finish recovery] **********************************
+changed: [pg-primary]
+TASK [postgresql : Wait until the server accepts writes] ***********************
+TASK [postgresql : Start with archiving settings] ******************************
+TASK [postgresql : Create the stanza in both repositories] *********************
+TASK [postgresql : Roles and the demo database] ********************************
+TASK [postgresql : Check archiving works] **************************************
+TASK [postgresql : First full backup to both repositories] *********************
+TASK [postgresql : Mark the host initialised] **********************************
+changed: [pg-primary]
+TASK [postgresql : Backup schedule] ********************************************
+changed: [pg-primary]
+TASK [postgresql : Running] ****************************************************
+changed: [pg-primary]
+TASK [postgresql : Apply pending setting changes before the checks] ************
+changed: [pg-primary]
+PLAY RECAP *********************************************************************
+pg-primary                 : ok=44   changed=33   unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
+== 14:21:26 waiting for the heartbeat writer to succeed again
+== restored database: newest row before the loss = 3953|1797689875.730594
+{
+ "service": "postgresql",
+ "environment": "local",
+ "destroyed_at": 1797689879.873,
+ "last_ack_before": {
+  "id": 3957,
+  "ts": 1797689879.731
+ },
+ "restored_max": {
+  "id": 3953,
+  "ts": 1797689875.730594
+ },
+ "first_write_after": {
+  "t": 1797690078.761,
+  "id": 3966
+ },
+ "failed_attempts": 195
+}
+== 14:21:27 reseeding the replica onto the new timeline
+PLAY RECAP *********************************************************************
+pg-replica                 : ok=36   changed=5    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+
+== replication: 
+== backups after the drill
+stanza: main
+    status: ok
+    cipher: none
+
+    db (current)
+        wal archive min/max (16): 000000010000000000000001/000000040000000100000081
+
+        full backup: 20261219-124117F
+            timestamp start/stop: 2026-12-19 12:41:17+00 / 2026-12-19 12:41:25+00
+            wal start/stop: 000000010000000000000002 / 000000010000000000000003
+            database size: 29.6MB, database backup size: 29.6MB
+            repo1: backup set size: 3.9MB, backup size: 3.9MB
+
+        full backup: 20261219-124126F
+            timestamp start/stop: 2026-12-19 12:41:26+00 / 2026-12-19 12:41:37+00
+            wal start/stop: 000000010000000000000005 / 000000010000000000000006
+            database size: 29.6MB, database backup size: 29.6MB
+            repo2: backup set size: 3.9MB, backup size: 3.9MB
+# SLO report: postgresql DR drill (local)
+
+- Primary host destroyed: 2026-12-19 14:17:59 UTC
+- Last acknowledged heartbeat before: id 3957 at 2026-12-19 14:17:59 UTC
+- Newest heartbeat in the restored database: id 3953 at 2026-12-19 14:17:55 UTC
+- First successful write after restore: id 3966 at 2026-12-19 14:21:18 UTC
+- Acknowledged rows lost: 4
+
+| Measure | Measured | Objective | Result |
+|---|---|---|---|
+| RPO | 4.0 s | 30 s | PASS |
+| RTO | 198.9 s | 600 s | PASS |
+
+## Objectives in slo/
+
+| Data store | Availability target | RPO target | RTO target |
+|---|---|---|---|
+| minio | 99.9 % | 300 s | 1800 s |
+| postgresql | 99.9 % | 30 s | 600 s |
+| valkey | 99.5 % | 300 s | 600 s |
+

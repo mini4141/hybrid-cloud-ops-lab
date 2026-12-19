@@ -1,0 +1,15 @@
+== infra/modules/aws-backup/
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+== infra/modules/aws-host/
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+== infra/modules/aws-network/
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+== infra/modules/aws-rds/
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+== infra/modules/openstack-app/
+[32m[1mSuccess![0m The configuration is valid.
+[0m

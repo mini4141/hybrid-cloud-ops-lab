@@ -279,7 +279,7 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "sum(minio_bucket_usage_total_bytes)",
+     "expr": "minio_cluster_usage_total_bytes",
      "legendFormat": "all buckets"
     }
    ],

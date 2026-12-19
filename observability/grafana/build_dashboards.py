@@ -29,7 +29,7 @@ fleet = dashboard("hcol-fleet", "Fleet and data stores", [
     panel(6, "PostgreSQL replication lag", ['pg_replication_lag_seconds'], 8, 11, unit="s"),
     panel(7, "Valkey commands/s and keys", ['rate(redis_commands_processed_total[1m])', 'sum(redis_db_keys)'], 16, 11, legend="{{__name__}}"),
     panel(8, "MinIO objects per bucket", ['minio_bucket_usage_object_total'], 0, 18, legend="{{bucket}}"),
-    panel(9, "MinIO used bytes", ['sum(minio_bucket_usage_total_bytes)'], 8, 18, unit="bytes", legend="all buckets"),
+    panel(9, "MinIO used bytes", ['minio_cluster_usage_total_bytes'], 8, 18, unit="bytes", legend="all buckets"),
     panel(10, "Sample service requests/s", ['sum by (pod) (rate(sample_requests_total[1m]))'], 16, 18, legend="{{pod}}"),
 ])
 dr = dashboard("hcol-dr", "DR drill: PostgreSQL primary loss", [

@@ -1,0 +1,20 @@
+/usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: ansible.builtin.apt_repository has been deprecated. Use deb822_repository instead. This feature will be removed from ansible-core version 2.25.
+Origin: /repo/ansible/roles/filebeat/tasks/main.yml:8:3
+
+6
+7 - name: Elastic apt repository
+8   ansible.builtin.apt_repository:
+    ^ column 3
+
+PLAY RECAP *********************************************************************
+minio                      : ok=41   changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+pg-primary                 : ok=30   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+pg-replica                 : ok=30   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+valkey                     : ok=38   changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+
+
+TASKS RECAP ********************************************************************
+Saturday 19 December 2026  14:08:20 +0000 (0:00:00.770)       0:01:48.344 ***** 

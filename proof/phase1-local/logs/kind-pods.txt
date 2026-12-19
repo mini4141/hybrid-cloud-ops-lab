@@ -1,0 +1,29 @@
+$ kubectl get nodes -o wide
+NAME                 STATUS   ROLES           AGE    VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+hcol-control-plane   Ready    control-plane   142m   v1.37.0   172.19.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+
+$ kubectl -n hcol get pods,svc
+NAME                                                                 READY   STATUS    RESTARTS      AGE
+pod/postgres-exporter-prometheus-postgres-exporter-784d677fc-7hdd7   1/1     Running   0             110m
+pod/sample-service-5c9b47d978-44gnt                                  1/1     Running   0             110m
+pod/sample-service-5c9b47d978-ggkz7                                  1/1     Running   0             110m
+pod/valkey-exporter-prometheus-redis-exporter-7cb9b85ff-59j6q        1/1     Running   1 (51m ago)   110m
+
+NAME                                                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/postgres-exporter-prometheus-postgres-exporter   ClusterIP   10.96.74.223    <none>        80/TCP           110m
+service/postgres-exporter-scrape                         NodePort    10.96.54.74     <none>        9187:30187/TCP   109m
+service/sample-service                                   NodePort    10.96.177.81    <none>        80:30080/TCP     110m
+service/valkey-exporter-prometheus-redis-exporter        ClusterIP   10.96.2.221     <none>        9121/TCP         110m
+service/valkey-exporter-scrape                           NodePort    10.96.111.244   <none>        9121:30121/TCP   109m
+
+$ curl http://127.0.0.1:18080/ (sample service, counter in Valkey)
+{"service": "sample-service", "pod": "sample-service-5c9b47d978-44gnt", "hits": 187}
+{"service": "sample-service", "pod": "sample-service-5c9b47d978-ggkz7", "hits": 188}
+{"service": "sample-service", "pod": "sample-service-5c9b47d978-44gnt", "hits": 189}
+
+$ helm list -n hcol
+NAME              	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART                             	APP VERSION
+exporter-nodeports	hcol     	1       	2026-12-19 12:48:37.805085239 +0000 UTC	deployed	exporter-nodeports-1.0.0          	           
+postgres-exporter 	hcol     	2       	2026-12-19 12:48:39.158496328 +0000 UTC	deployed	prometheus-postgres-exporter-8.4.0	v0.21.1    
+sample-service    	hcol     	2       	2026-12-19 12:48:37.812179939 +0000 UTC	deployed	sample-service-1.0.0              	1.0.0      
+valkey-exporter   	hcol     	2       	2026-12-19 12:48:39.158295228 +0000 UTC	deployed	prometheus-redis-exporter-6.40.0  	v1.100.0   
