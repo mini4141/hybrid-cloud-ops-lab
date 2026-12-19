@@ -16,3 +16,7 @@ line-length = 140
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff.lint]
+# Files mounted from Windows into the gitlab-ci-local job look executable; the mode in Git is correct.
+ignore = ["EXE002"]
