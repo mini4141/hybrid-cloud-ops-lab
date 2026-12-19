@@ -72,6 +72,13 @@ PY
     echo RDS_HOST=$RDS_ENDPOINT >> cloud.env; echo synced \$(git -C repo log -1 2>/dev/null || ls repo | wc -l) files" 1500
 }
 
+sync() {  # ship the current commit to the host again (after a fix)
+  . "$LOCAL/cloud.env"
+  git archive --format=tar.gz -o "$LOCAL/repo.tar.gz" HEAD
+  aws s3 cp --only-show-errors "$LOCAL/repo.tar.gz" "s3://$BUCKET_SYD/bootstrap/repo.tar.gz"
+  bash scripts/remote.sh "cd /opt/hcol && /snap/bin/aws s3 cp --only-show-errors s3://$BUCKET_SYD/bootstrap/repo.tar.gz repo.tar.gz && tar -xzf repo.tar.gz -C repo && echo synced $(git rev-parse --short HEAD)" 300
+}
+
 lab() {
   for s in fleet obs microshift forward; do log "host: $s"; bash scripts/remote.sh "bash scripts/host/lab.sh $s" 2400 | tee "$R/lab-$s.txt"; done
   log "host: Ansible over the LXD fleet"
@@ -90,6 +97,6 @@ openstack() {
 case "$STAGE" in
   all) preflight; infra; host; bootstrap; lab; openstack ;;
   infra|host) preflight; "$STAGE" ;;
-  bootstrap|lab|openstack|outputs) "$STAGE" ;;
+  bootstrap|sync|lab|openstack|outputs) "$STAGE" ;;
   *) echo "unknown stage $STAGE"; exit 2 ;;
 esac
