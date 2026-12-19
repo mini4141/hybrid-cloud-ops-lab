@@ -28,8 +28,6 @@ tf_validate() {
   terragrunt hcl fmt --check --working-dir infra/live
 }
 tg_plan() {
-  [ "$CI_ONLY" = 1 ] && [ ! -x "$(command -v terragrunt)" ] && {
-    curl -fsSL -o "$LOCAL/bin/terragrunt" "https://github.com/gruntwork-io/terragrunt/releases/download/$TERRAGRUNT_VERSION/terragrunt_linux_amd64" && chmod +x "$LOCAL/bin/terragrunt"; }
   (cd infra/live && env -u AWS_PROFILE TG_OFFLINE=true terragrunt run --all --provider-cache --queue-exclude-dir openstack/app --non-interactive -- plan -lock=false -no-color) | tee "$R/terragrunt-plan-full.txt" | grep -E "Plan:|\] terraform:   # " || return 1
   [ "$(grep -c 'Plan:' "$R/terragrunt-plan-full.txt")" -eq 7 ]
 }
@@ -55,6 +53,10 @@ gitlab_ci() {
 }
 dr_drill() { bash scripts/dr-drill.sh; }
 
+if [ "$CI_ONLY" = 1 ] && ! command -v terragrunt >/dev/null; then
+  curl -fsSL -o "$LOCAL/bin/terragrunt" "https://github.com/gruntwork-io/terragrunt/releases/download/$TERRAGRUNT_VERSION/terragrunt_linux_amd64"
+  chmod +x "$LOCAL/bin/terragrunt"
+fi
 layer pytest py
 layer terraform-validate tf_validate
 layer terragrunt-plan tg_plan
