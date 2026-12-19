@@ -1,6 +1,6 @@
 # Progress
 
-Cloud window: not started.
+Cloud window start: 2026-12-19T14:40:05Z (first resource created). Hard limit 2 h.
 
 Note: Phase 1 runs the Ansible roles against Docker containers (systemd as PID 1) as the hosts, with kind in place of
 MicroShift and MinIO in place of S3. OpenStack, LXD and MicroShift run only in Phase 2 on the EC2 host.

@@ -12,7 +12,7 @@ in_vm() { lxc exec microshift -- bash -c "$1"; }
 
 fleet() {
   # .lxd names resolve on the host too
-  resolvectl dns lxdbr0 10.80.0.1 && resolvectl domain lxdbr0 '~lxd' || true
+  resolvectl dns fleetbr0 10.80.0.1 && resolvectl domain fleetbr0 '~lxd' || true
   sysctl -w vm.max_map_count=262144 >/dev/null
   for c in pg-primary pg-replica valkey minio; do
     lxc info "$c" >/dev/null 2>&1 || lxc launch ubuntu:24.04 "$c" -c limits.memory=2GiB -c limits.cpu=2
@@ -104,7 +104,7 @@ helmfile_run() {
 }
 
 openstack() {
-  for _ in $(seq 1 360); do [ -f /var/lib/hcol-sunbeam.done ] && break; sleep 10; done
+  for _ in $(seq 1 360); do [ -f /var/lib/hcol-sunbeam.finished ] && break; sleep 10; done
   [ -f /var/lib/hcol-sunbeam.done ] || { log "Sunbeam not finished"; tail -30 /var/log/hcol-sunbeam.log; return 1; }
   set -a; . /home/ubuntu/admin-openrc; set +a
   test -f /opt/hcol/cirros.img || curl -fsSL -o /opt/hcol/cirros.img https://download.cirros-cloud.net/0.6.3/cirros-0.6.3-x86_64-disk.img

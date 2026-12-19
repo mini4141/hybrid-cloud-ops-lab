@@ -9,7 +9,7 @@ write_files:
     content: |
       config: {}
       networks:
-        - name: lxdbr0
+        - name: fleetbr0
           type: bridge
           config: { ipv4.address: 10.80.0.1/24, ipv4.nat: "true", ipv6.address: none }
       storage_pools:
@@ -20,7 +20,7 @@ write_files:
         - name: default
           devices:
             root: { path: /, pool: default, type: disk }
-            eth0: { name: eth0, network: lxdbr0, type: nic }
+            eth0: { name: eth0, network: fleetbr0, type: nic }
   - path: /usr/local/sbin/hcol-sunbeam
     permissions: "0755"
     content: |
@@ -45,12 +45,15 @@ write_files:
             osd_devices: $disk
       YAML
       chown ubuntu: /home/ubuntu/sunbeam-manifest.yaml
-      sudo -iu ubuntu bash -c 'sunbeam prepare-node-script --bootstrap | bash -x'
-      sudo -iu ubuntu sg snap_daemon -c 'sunbeam cluster bootstrap --manifest /home/ubuntu/sunbeam-manifest.yaml --role control,compute,storage --accept-defaults'
-      sudo -iu ubuntu sg snap_daemon -c 'sunbeam configure --accept-defaults --openrc /home/ubuntu/demo-openrc'
-      sudo -iu ubuntu sg snap_daemon -c 'sunbeam openrc > /home/ubuntu/admin-openrc'
-      echo "done $(date -u +%FT%TZ) rc=$?"
+      # LXD must be initialised first (the Juju controller runs on it) and its bridge must not be lxdbr0.
+      until [ -f /var/lib/hcol-lxd.done ]; do sleep 5; done
+      sudo -iu ubuntu bash -c 'sunbeam prepare-node-script --bootstrap | bash -x' &&
+      sudo -iu ubuntu sg snap_daemon -c 'sunbeam cluster bootstrap --manifest /home/ubuntu/sunbeam-manifest.yaml --role control,compute,storage --accept-defaults' &&
+      sudo -iu ubuntu sg snap_daemon -c 'sunbeam configure --accept-defaults --openrc /home/ubuntu/demo-openrc' &&
+      sudo -iu ubuntu sg snap_daemon -c 'sunbeam openrc > /home/ubuntu/admin-openrc' &&
       touch /var/lib/hcol-sunbeam.done
+      echo "end $(date -u +%FT%TZ) done=$(test -f /var/lib/hcol-sunbeam.done && echo yes || echo no)"
+      touch /var/lib/hcol-sunbeam.finished
   - path: /etc/systemd/system/hcol-sunbeam.service
     content: |
       [Unit]
@@ -80,5 +83,6 @@ runcmd:
   - snap install lxd --channel=5.21/stable || snap refresh lxd --channel=5.21/stable
   - lxd waitready
   - sh -c 'lxd init --preseed < /etc/hcol/lxd-preseed.yaml'
+  - touch /var/lib/hcol-lxd.done
   - /usr/local/sbin/hcol-tools
   - touch /var/lib/hcol-cloud-init.done
