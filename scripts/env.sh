@@ -8,6 +8,9 @@ export PROJECT=hybrid-cloud-ops-lab SLUG=hcol
 export COMPOSE_PROJECT_NAME=hcol
 export AWS_PROFILE="${AWS_PROFILE:-deployer}"
 export AWS_REGION="${AWS_REGION:-ap-southeast-2}" AWS_DR_REGION="${AWS_DR_REGION:-ap-southeast-1}"
+# The account SCP denies ap-southeast-1: cloud runs keep the DR bucket and witness in ap-southeast-2 unless this is true.
+export DR_REGION_ENABLED="${DR_REGION_ENABLED:-false}"
+if [ "$DR_REGION_ENABLED" = true ]; then export CLOUD_DR_REGION="$AWS_DR_REGION" DR_UNITS="ap-southeast-1"; else export CLOUD_DR_REGION="$AWS_REGION" DR_UNITS="ap-southeast-2"; fi
 export HOST_INSTANCE_TYPE="${HOST_INSTANCE_TYPE:-m8i.4xlarge}"
 export KIND_CLUSTER=hcol NETWORK=hcol
 export LOCAL="$ROOT/.local"

@@ -29,7 +29,7 @@ tf_validate() {
 }
 tg_plan() {
   (cd infra/live && env -u AWS_PROFILE TG_OFFLINE=true terragrunt run --all --provider-cache --queue-exclude-dir openstack/app --non-interactive -- plan -lock=false -no-color) | tee "$R/terragrunt-plan-full.txt" | grep -E "Plan:|\] terraform:   # " || return 1
-  [ "$(grep -c 'Plan:' "$R/terragrunt-plan-full.txt")" -eq 7 ]
+  [ "$(grep -c 'Plan:' "$R/terragrunt-plan-full.txt")" -eq 9 ]
 }
 ansible_syntax() {
   docker build -q -t hcol-ansible:1 ansible >/dev/null

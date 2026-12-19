@@ -14,7 +14,7 @@ dependency "backup" {
   mock_outputs_allowed_terraform_commands = ["validate", "plan", "init", "providers"]
 }
 dependency "dr_backup" {
-  config_path                             = "../../ap-southeast-1/backup"
+  config_path                             = "../backup-dr"
   mock_outputs                            = { bucket_arn = "arn:aws:s3:::hcol-backup-sin-mock" }
   mock_outputs_allowed_terraform_commands = ["validate", "plan", "init", "providers"]
 }

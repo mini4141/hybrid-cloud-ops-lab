@@ -12,8 +12,8 @@ minio_root_user: hcoladmin
 minio_root_password: "{{ secrets.minio_root_password }}"
 pgbackrest_repos:
   - { type: s3, bucket: "{{ cloud.bucket_syd }}", endpoint: s3.ap-southeast-2.amazonaws.com, region: ap-southeast-2, uri_style: host }
-  - { type: s3, bucket: "{{ cloud.bucket_sin }}", endpoint: s3.ap-southeast-1.amazonaws.com, region: ap-southeast-1, uri_style: host }
-mirror_remote: { type: aws, bucket: "{{ cloud.bucket_sin }}", prefix: minio-mirror/, region: ap-southeast-1 }
+  - { type: s3, bucket: "{{ cloud.bucket_sin }}", endpoint: "s3.{{ cloud.dr_region }}.amazonaws.com", region: "{{ cloud.dr_region }}", uri_style: host }
+mirror_remote: { type: aws, bucket: "{{ cloud.bucket_sin }}", prefix: minio-mirror/, region: "{{ cloud.dr_region }}" }
 pg_passwords:
   postgres: "{{ secrets.pg_postgres_password }}"
   replicator: "{{ secrets.pg_replicator_password }}"

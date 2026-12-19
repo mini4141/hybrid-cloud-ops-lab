@@ -3,7 +3,9 @@
 # EC2 instances, EBS volumes, load balancers, RDS instances and S3 buckets. Exits non-zero if anything billable remains.
 . "$(dirname "$0")/env.sh"
 LEFT=0
-for region in "$AWS_REGION" "$AWS_DR_REGION"; do
+REGIONS="$AWS_REGION"; [ "$DR_REGION_ENABLED" = true ] && REGIONS="$AWS_REGION $AWS_DR_REGION"
+echo "regions checked: $REGIONS (ap-southeast-1 is denied by the account SCP unless DR_REGION_ENABLED=true)"
+for region in $REGIONS; do
   echo "== $region: tagging API (Project=$PROJECT)"
   arns=$(aws resourcegroupstaggingapi get-resources --region "$region" --tag-filters "Key=Project,Values=$PROJECT" --query 'ResourceTagMappingList[].ResourceARN' --output text)
   for a in $arns; do
@@ -27,8 +29,8 @@ for region in "$AWS_REGION" "$AWS_DR_REGION"; do
 done
 echo "== S3 buckets named hcol-backup-*: $(aws s3api list-buckets --query "length(Buckets[?starts_with(Name,'hcol-backup')])" --output text)"
 c=$(aws ec2 describe-instances --region "$AWS_REGION" --filters "Name=tag:Project,Values=$PROJECT" "Name=instance-state-name,Values=pending,running,stopping,stopped" --query 'length(Reservations[].Instances[])' --output text)
-d=$(aws ec2 describe-instances --region "$AWS_DR_REGION" --filters "Name=tag:Project,Values=$PROJECT" "Name=instance-state-name,Values=pending,running,stopping,stopped" --query 'length(Reservations[].Instances[])' --output text)
-v=$(( $(aws ec2 describe-volumes --region "$AWS_REGION" --filters "Name=tag:Project,Values=$PROJECT" --query 'length(Volumes)' --output text) + $(aws ec2 describe-volumes --region "$AWS_DR_REGION" --filters "Name=tag:Project,Values=$PROJECT" --query 'length(Volumes)' --output text) ))
+d=$([ "$CLOUD_DR_REGION" = "$AWS_REGION" ] && echo 0 || aws ec2 describe-instances --region "$CLOUD_DR_REGION" --filters "Name=tag:Project,Values=$PROJECT" "Name=instance-state-name,Values=pending,running,stopping,stopped" --query 'length(Reservations[].Instances[])' --output text)
+v=$(( $(aws ec2 describe-volumes --region "$AWS_REGION" --filters "Name=tag:Project,Values=$PROJECT" --query 'length(Volumes)' --output text) + $(aws ec2 describe-volumes --region "$CLOUD_DR_REGION" --filters "Name=tag:Project,Values=$PROJECT" --query 'length(Volumes)' --output text) ))
 l=$(aws elbv2 describe-load-balancers --region "$AWS_REGION" --query "length(LoadBalancers[?starts_with(LoadBalancerName,'hcol')])" --output text)
 r=$(aws rds describe-db-instances --region "$AWS_REGION" --query "length(DBInstances[?starts_with(DBInstanceIdentifier,'hcol')])" --output text)
 s=$(aws s3api list-buckets --query "length(Buckets[?starts_with(Name,'hcol-backup')])" --output text)

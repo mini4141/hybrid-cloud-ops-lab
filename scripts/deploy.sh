@@ -20,14 +20,15 @@ outputs() {
   local h s y r w
   h=$(cd infra/live/ap-southeast-2/host && terragrunt output -json 2>/dev/null)
   s=$(cd infra/live/ap-southeast-2/backup && terragrunt output -json)
-  y=$(cd infra/live/ap-southeast-1/backup && terragrunt output -json)
+  if [ "$DR_REGION_ENABLED" = true ]; then y=$(cd infra/live/ap-southeast-1/backup && terragrunt output -json); w=$(cd infra/live/ap-southeast-1/witness && terragrunt output -json)
+  else y=$(cd infra/live/ap-southeast-2/backup-dr && terragrunt output -json); w=$(cd infra/live/ap-southeast-2/witness && terragrunt output -json); fi
   r=$(cd infra/live/ap-southeast-2/rds && terragrunt output -json)
-  w=$(cd infra/live/ap-southeast-1/witness && terragrunt output -json)
   python - "$h" "$s" "$y" "$r" "$w" > "$LOCAL/cloud.env" <<'PY'
 import json, sys
 h, s, y, r, w = [json.loads(x) if x.strip() else {} for x in sys.argv[1:]]
 v = lambda d, k: d.get(k, {}).get("value", "")
 print(f"HOST_ID={v(h,'instance_id')}\nALB_DNS={v(h,'alb_dns')}\nBUCKET_SYD={v(s,'bucket')}\nBUCKET_SIN={v(y,'bucket')}")
+print(f"DR_REGION={__import__('os').environ['CLOUD_DR_REGION']}")
 print(f"RDS_ENDPOINT={v(r,'endpoint')}\nRDS_PASSWORD={v(r,'password')}\nWITNESS_ID={v(w,'instance_id')}\nWITNESS_LOG_GROUP=/hcol/hcol-dr-witness")
 PY
   cat "$LOCAL/cloud.env" | grep -v PASSWORD
@@ -36,7 +37,10 @@ PY
 infra() {
   [ -f "$LOCAL/cloud-window-start" ] || date -u +%FT%TZ > "$LOCAL/cloud-window-start"
   log "terragrunt run --all apply (both regions; the lab host comes last)"
-  tg run --all --queue-exclude-dir openstack/app --queue-exclude-dir ap-southeast-2/host --non-interactive -- apply -auto-approve -no-color 2>&1 | tee "$R/apply-infra.txt" | grep -E "Apply complete|Error" || true
+  local skip=(--queue-exclude-dir openstack/app --queue-exclude-dir ap-southeast-2/host)
+  [ "$DR_REGION_ENABLED" = true ] || skip+=(--queue-exclude-dir "ap-southeast-1/*")
+  [ "$DR_REGION_ENABLED" = true ] && skip+=(--queue-exclude-dir ap-southeast-2/backup-dr --queue-exclude-dir ap-southeast-2/witness)
+  tg run --all "${skip[@]}" --non-interactive -- apply -auto-approve -no-color 2>&1 | tee "$R/apply-infra.txt" | grep -E "Apply complete|Error" || true
   grep -q "Error" "$R/apply-infra.txt" && return 1 || true
 }
 
@@ -54,7 +58,7 @@ bootstrap() {
   python - "$LOCAL/cloud.env" > "$LOCAL/cloud-vars.json" <<'PY'
 import json, sys
 env = dict(l.strip().split("=", 1) for l in open(sys.argv[1]) if "=" in l)
-print(json.dumps({"bucket_syd": env["BUCKET_SYD"], "bucket_sin": env["BUCKET_SIN"], "rds_endpoint": env["RDS_ENDPOINT"]}))
+print(json.dumps({"bucket_syd": env["BUCKET_SYD"], "bucket_sin": env["BUCKET_SIN"], "dr_region": env["DR_REGION"], "rds_endpoint": env["RDS_ENDPOINT"]}))
 PY
   for f in repo.tar.gz cloud-vars.json secrets.json cloud.env; do aws s3 cp --only-show-errors "$LOCAL/$f" "s3://$BUCKET_SYD/bootstrap/$f"; done
   log "waiting for SSM registration"
