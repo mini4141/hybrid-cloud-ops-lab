@@ -43,18 +43,22 @@ microshift() {
   in_vm 'minc status'
   in_vm 'mkdir -p /root/.kube && minc generate-kubeconfig >/dev/null 2>&1; ls /root/.kube; true'
   # NodePorts live inside the MicroShift container: forward them on the VM.
-  in_vm 'cip=$(docker inspect -f "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}" $(docker ps -q | head -1));
-    for p in 30080 30187 30121 30188; do
+  # NodePorts, the API (6443) and the OpenShift router (80, as 9080) live in the MicroShift container; MINC
+  # publishes only on 127.0.0.1, so forward them from the VM's own address.
+  in_vm 'cip=$(docker inspect -f "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}" microshift);
+    vip=$(ip -4 -o addr show enp5s0 | awk "{print \$4}" | cut -d/ -f1);
+    for pair in 30080:30080 30187:30187 30121:30121 30188:30188 6443:6443 9080:80; do
+      p=${pair%%:*}; t=${pair#*:}
       cat > /etc/systemd/system/fwd-$p.service <<UNIT
 [Unit]
-Description=Forward $p to MicroShift
+Description=Forward $p to MicroShift $t
 [Service]
-ExecStart=/usr/bin/socat TCP-LISTEN:$p,fork,reuseaddr TCP:$cip:$p
+ExecStart=/usr/bin/socat TCP-LISTEN:$p,bind=$vip,fork,reuseaddr TCP:$cip:$t
 Restart=always
 [Install]
 WantedBy=multi-user.target
 UNIT
-      systemctl daemon-reload; systemctl enable --now fwd-$p >/dev/null 2>&1; done; echo "MicroShift container $cip"'
+      systemctl daemon-reload; systemctl enable fwd-$p >/dev/null 2>&1; systemctl restart fwd-$p; done; echo "MicroShift container $cip, VM $vip"'
   vmip=$(wait_ip microshift)
   mkdir -p /root/.kube
   lxc file pull microshift/root/.kube/config /root/.kube/microshift-raw
