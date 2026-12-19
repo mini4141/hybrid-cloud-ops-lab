@@ -42,12 +42,15 @@ terragrunt-plan:
 ansible-check:
   stage: ansible-check
   image: python:3.12-slim
+  variables:
+    ANSIBLE_COLLECTIONS_PATH: /root/.ansible/collections
+    ANSIBLE_CONFIG: ansible.cfg
   script:
     - pip install -q "ansible-core==2.21.7" "ansible-lint==26.11.1"
-    - ansible-galaxy collection install -q community.docker:==5.4.2 community.general:==14.1.0 ansible.posix:==2.2.2
+    - ansible-galaxy collection install community.docker:==5.4.2 community.general:==14.1.0 ansible.posix:==2.2.2
     - cd ansible
-    - ANSIBLE_COLLECTIONS_PATH=~/.ansible/collections ansible-playbook -i inventories/local site.yml --syntax-check -e @ci-vars.yml
-    - ansible-lint --offline -q site.yml roles/ || true
+    - ansible-playbook -i inventories/local site.yml --syntax-check -e @ci-vars.yml
+    - ansible-lint --offline -p site.yml roles/
 
 helmfile-diff:
   stage: helmfile-diff
