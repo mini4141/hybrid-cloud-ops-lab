@@ -16,3 +16,5 @@ node_modules/
 __pycache__/
 .pytest_cache/
 .gitlab-ci-local/
+# Modules are validated with init -backend=false; the live units hold the committed lock files.
+infra/modules/**/.terraform.lock.hcl
