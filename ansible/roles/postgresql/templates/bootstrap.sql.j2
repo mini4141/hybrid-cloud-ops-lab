@@ -1,0 +1,9 @@
+\set ON_ERROR_STOP on
+ALTER ROLE postgres PASSWORD '{{ pg_passwords.postgres }}';
+CREATE ROLE replicator WITH LOGIN REPLICATION PASSWORD '{{ pg_passwords.replicator }}';
+CREATE ROLE exporter WITH LOGIN PASSWORD '{{ pg_passwords.exporter }}' IN ROLE pg_monitor;
+CREATE ROLE hcol WITH LOGIN PASSWORD '{{ pg_passwords.hcol }}';
+CREATE DATABASE ops OWNER hcol;
+\c ops
+SET ROLE hcol;
+CREATE TABLE heartbeat (id bigserial PRIMARY KEY, ts timestamptz NOT NULL DEFAULT now());

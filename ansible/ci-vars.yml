@@ -1,0 +1,2 @@
+# Dummy values so the playbook parses without the generated secrets (syntax checks in CI only).
+secrets: { minio_root_password: x, pg_postgres_password: x, pg_replicator_password: x, pg_exporter_password: x, pg_app_password: x, valkey_password: x }

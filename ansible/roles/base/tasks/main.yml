@@ -1,0 +1,80 @@
+- name: Packages
+  ansible.builtin.apt:
+    name: "{{ base_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Timezone is UTC
+  community.general.timezone:
+    name: Etc/UTC
+
+- name: Ops user with sudo
+  ansible.builtin.user:
+    name: "{{ base_ops_user }}"
+    shell: /bin/bash
+    groups: [sudo]
+    append: true
+
+- name: Kernel network tuning for busy hosts
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    sysctl_file: /etc/sysctl.d/60-hcol.conf
+    reload: true
+  loop: "{{ base_sysctl | dict2items }}"
+
+- name: Open-file limits for data services
+  ansible.builtin.copy:
+    dest: /etc/security/limits.d/60-hcol.conf
+    content: |
+      * soft nofile 65536
+      * hard nofile 65536
+    mode: "0644"
+
+- name: Drop-in directory for journald
+  ansible.builtin.file: { path: /etc/systemd/journald.conf.d, state: directory, mode: "0755" }
+
+- name: Persistent journal, capped
+  ansible.builtin.copy:
+    dest: /etc/systemd/journald.conf.d/60-hcol.conf
+    content: |
+      [Journal]
+      Storage=persistent
+      SystemMaxUse=200M
+    mode: "0644"
+  notify: Restart journald
+
+- name: Audit rules (identity and privilege changes)
+  ansible.builtin.copy:
+    dest: /etc/audit/rules.d/60-hcol.rules
+    content: |
+      -w /etc/passwd -p wa -k identity
+      -w /etc/shadow -p wa -k identity
+      -w /etc/sudoers -p wa -k privilege
+      -w /etc/sudoers.d/ -p wa -k privilege
+    mode: "0640"
+  notify: Restart auditd
+
+- name: Auditd running where the kernel allows it
+  ansible.builtin.systemd_service:
+    name: auditd
+    enabled: "{{ base_auditd_enabled }}"
+    state: "{{ 'started' if base_auditd_enabled else 'stopped' }}"
+
+- name: Chrony running where the host owns the clock
+  ansible.builtin.systemd_service:
+    name: chrony
+    enabled: "{{ base_chrony_enabled }}"
+    state: "{{ 'started' if base_chrony_enabled else 'stopped' }}"
+
+- name: No SSH server (access is through docker exec, lxc exec or SSM)
+  ansible.builtin.apt:
+    name: openssh-server
+    state: absent
+
+- name: hostdiag (cgroup v2 and namespace diagnostics)
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../tools/hostdiag.py"
+    dest: /usr/local/bin/hostdiag
+    mode: "0755"

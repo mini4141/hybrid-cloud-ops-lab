@@ -1,0 +1,75 @@
+# Workloads for the Kubernetes tier: kind locally, MicroShift (OKD-derived) in AWS.
+# `helmfile -e local diff` before `sync`, always.
+environments:
+  local:
+    values:
+      - pgHost: pg-primary
+        valkeyHost: valkey
+        routeHost: ""
+        rdsHost: ""
+  cloud:
+    values:
+      - cloud.values.yaml
+---
+repositories:
+  - name: prometheus-community
+    url: https://prometheus-community.github.io/helm-charts
+
+helmDefaults:
+  wait: true
+  timeout: 300
+  createNamespace: true
+
+releases:
+  - name: sample-service
+    namespace: hcol
+    chart: ./charts/sample-service
+    values:
+      - valkey: { host: {{ .Values.valkeyHost | quote }} }
+        route: { enabled: {{ ne .Values.routeHost "" }}, host: {{ .Values.routeHost | quote }} }
+
+  - name: postgres-exporter
+    namespace: hcol
+    chart: prometheus-community/prometheus-postgres-exporter
+    version: 8.4.0
+    values:
+      - config:
+          datasource:
+            host: {{ .Values.pgHost | quote }}
+            user: exporter
+            database: postgres
+            sslmode: disable
+            passwordSecret: { name: fleet-credentials, key: pg-exporter-password }
+
+  - name: valkey-exporter
+    namespace: hcol
+    chart: prometheus-community/prometheus-redis-exporter
+    version: 6.40.0
+    values:
+      - redisAddress: redis://{{ .Values.valkeyHost }}:6379
+        auth: { enabled: true, secret: { name: fleet-credentials, key: valkey-password } }
+
+  - name: exporter-nodeports
+    namespace: hcol
+    chart: ./charts/exporter-nodeports
+    values:
+      - exporters:
+          - { name: postgres-exporter, instance: postgres-exporter, appName: prometheus-postgres-exporter, port: 9187, nodePort: 30187 }
+          - { name: valkey-exporter, instance: valkey-exporter, appName: prometheus-redis-exporter, port: 9121, nodePort: 30121 }
+{{- if ne .Values.rdsHost "" }}
+          - { name: rds-exporter, instance: rds-exporter, appName: prometheus-postgres-exporter, port: 9187, nodePort: 30188 }
+{{- end }}
+{{ if ne .Values.rdsHost "" }}
+  - name: rds-exporter
+    namespace: hcol
+    chart: prometheus-community/prometheus-postgres-exporter
+    version: 8.4.0
+    values:
+      - config:
+          datasource:
+            host: {{ .Values.rdsHost | quote }}
+            user: hcoladmin
+            database: postgres
+            sslmode: require
+            passwordSecret: { name: fleet-credentials, key: rds-password }
+{{ end }}

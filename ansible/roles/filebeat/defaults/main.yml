@@ -1,0 +1,2 @@
+filebeat_major: 9
+logstash_hosts: ["logstash:5044"]

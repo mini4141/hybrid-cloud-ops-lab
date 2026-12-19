@@ -1,0 +1,10 @@
+base_packages: [acl, chrony, auditd, sysstat, htop, jq, rclone, logrotate, unattended-upgrades]
+base_chrony_enabled: true
+base_auditd_enabled: true
+base_ops_user: ops
+# Only network-namespaced sysctls: they are safe inside containers and LXD guests.
+base_sysctl:
+  net.core.somaxconn: 4096
+  net.ipv4.tcp_keepalive_time: 300
+  net.ipv4.ip_local_port_range: "10240 65000"
+  net.ipv4.tcp_fin_timeout: 15

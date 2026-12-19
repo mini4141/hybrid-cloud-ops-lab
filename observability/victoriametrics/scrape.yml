@@ -1,0 +1,29 @@
+# VictoriaMetrics scrapes Prometheus exporters: node_exporter on every fleet host, MinIO's own endpoint,
+# and the exporters Helmfile deploys to Kubernetes (NodePorts on the kind node / MicroShift).
+global:
+  scrape_interval: 10s
+scrape_configs:
+  - job_name: node
+    static_configs:
+      - targets: [pg-primary:9100, pg-replica:9100, valkey:9100, minio:9100]
+    relabel_configs:
+      - source_labels: [__address__]
+        regex: "([^:]+):.*"
+        target_label: instance
+  - job_name: minio
+    metrics_path: /minio/v2/metrics/cluster
+    scheme: https
+    tls_config: { insecure_skip_verify: true }
+    static_configs:
+      - targets: [minio:9000]
+  - job_name: postgres-exporter
+    static_configs:
+      - targets: [hcol-control-plane:30187]
+        labels: { instance: pg-primary }
+  - job_name: valkey-exporter
+    static_configs:
+      - targets: [hcol-control-plane:30121]
+        labels: { instance: valkey }
+  - job_name: sample-service
+    static_configs:
+      - targets: [hcol-control-plane:30080]

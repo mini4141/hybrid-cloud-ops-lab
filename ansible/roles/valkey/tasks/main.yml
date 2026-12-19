@@ -1,0 +1,105 @@
+- name: Service user
+  ansible.builtin.user: { name: valkey, system: true, shell: /usr/sbin/nologin, create_home: false }
+
+- name: Valkey {{ valkey_version }} binaries
+  ansible.builtin.unarchive:
+    src: "{{ valkey_url }}"
+    dest: /opt
+    remote_src: true
+    creates: "/opt/valkey-{{ valkey_version }}-noble-x86_64/bin/valkey-server"
+
+- name: Binaries on the path
+  ansible.builtin.file:
+    src: "/opt/valkey-{{ valkey_version }}-noble-x86_64/bin/{{ item }}"
+    dest: "/usr/local/bin/{{ item }}"
+    state: link
+  loop: [valkey-server, valkey-cli]
+
+- name: Directories
+  ansible.builtin.file: { path: "{{ item }}", state: directory, owner: valkey, group: valkey, mode: "0750" }
+  loop: [/etc/valkey, /var/lib/valkey, /var/log/valkey]
+
+- name: Configuration
+  ansible.builtin.copy:
+    dest: /etc/valkey/valkey.conf
+    owner: valkey
+    mode: "0600"
+    content: |
+      # Managed by Ansible.
+      bind 0.0.0.0
+      port 6379
+      protected-mode no
+      requirepass {{ valkey_password }}
+      dir /var/lib/valkey
+      logfile /var/log/valkey/valkey.log
+      maxmemory {{ valkey_maxmemory }}
+      maxmemory-policy allkeys-lru
+      save 60 1
+      appendonly yes
+  no_log: true
+  notify: Restart valkey
+
+- name: Unit
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/valkey.service
+    content: |
+      [Unit]
+      Description=Valkey key-value store
+      After=network-online.target
+      [Service]
+      User=valkey
+      ExecStart=/usr/local/bin/valkey-server /etc/valkey/valkey.conf
+      Restart=always
+      LimitNOFILE=65536
+      [Install]
+      WantedBy=multi-user.target
+    mode: "0644"
+  notify: Restart valkey
+
+- name: Running
+  ansible.builtin.systemd_service: { name: valkey, enabled: true, state: started, daemon_reload: true }
+
+- name: rclone remote for snapshots
+  ansible.builtin.include_role: { name: minio, tasks_from: rclone }
+
+- name: Snapshot job (RDB to object storage)
+  ansible.builtin.copy:
+    dest: /usr/local/bin/valkey-backup
+    mode: "0700"
+    content: |
+      #!/bin/sh
+      # Managed by Ansible: take an RDB snapshot and copy it to MinIO.
+      set -eu
+      export REDISCLI_AUTH='{{ valkey_password }}'
+      before=$(valkey-cli LASTSAVE)
+      valkey-cli BGSAVE >/dev/null
+      while [ "$(valkey-cli LASTSAVE)" = "$before" ]; do sleep 1; done
+      rclone copyto /var/lib/valkey/dump.rdb "fleet:valkey-backups/dump-$(date -u +%Y%m%dT%H%M%SZ).rdb" -v
+  no_log: true
+
+- name: Snapshot units
+  ansible.builtin.copy:
+    dest: "/etc/systemd/system/{{ item.name }}"
+    content: "{{ item.content }}"
+    mode: "0644"
+  loop:
+    - name: valkey-backup.service
+      content: |
+        [Unit]
+        Description=Valkey snapshot to object storage
+        [Service]
+        Type=oneshot
+        Environment=RCLONE_CONFIG=/etc/rclone/rclone.conf RCLONE_NO_CHECK_CERTIFICATE=true
+        ExecStart=/usr/local/bin/valkey-backup
+    - name: valkey-backup.timer
+      content: |
+        [Unit]
+        Description=Valkey snapshot every 5 minutes
+        [Timer]
+        OnBootSec=1min
+        OnUnitActiveSec=5min
+        [Install]
+        WantedBy=timers.target
+
+- name: Snapshot timer enabled
+  ansible.builtin.systemd_service: { name: valkey-backup.timer, enabled: true, state: started, daemon_reload: true }

@@ -1,0 +1,5 @@
+service: valkey
+objective: Cache and counters; rebuilt from the latest RDB snapshot in object storage.
+rpo_seconds: 300
+rto_seconds: 600
+availability: 99.5

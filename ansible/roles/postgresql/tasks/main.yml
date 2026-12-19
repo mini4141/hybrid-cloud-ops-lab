@@ -1,0 +1,42 @@
+- name: PostgreSQL and pgBackRest packages
+  ansible.builtin.apt:
+    name: ["postgresql-{{ pg_version }}", pgbackrest]
+    state: present
+
+- name: Server settings (archiving to pgBackRest, replication, logging)
+  ansible.builtin.template: { src: hcol.conf.j2, dest: "{{ pg_conf_dir }}/conf.d/60-hcol.conf", owner: postgres, mode: "0644" }
+  notify: Restart postgresql
+
+- name: Client authentication
+  ansible.builtin.blockinfile:
+    path: "{{ pg_conf_dir }}/pg_hba.conf"
+    marker: "# {mark} hcol"
+    block: |
+      host    replication     replicator      0.0.0.0/0       scram-sha-256
+      host    all             all             0.0.0.0/0       scram-sha-256
+  notify: Restart postgresql
+
+- name: pgBackRest configuration
+  ansible.builtin.template: { src: pgbackrest.conf.j2, dest: /etc/pgbackrest.conf, owner: postgres, mode: "0600" }
+
+- name: pgBackRest log and spool directories
+  ansible.builtin.file: { path: "{{ item }}", state: directory, owner: postgres, group: postgres, mode: "0750" }
+  loop: [/var/log/pgbackrest]
+
+- name: Forget the marker when a replica is reseeded
+  ansible.builtin.file: { path: "{{ pg_marker }}", state: absent }
+  when: pg_reseed | bool and pg_role == 'replica'
+
+- name: Is this host already initialised?
+  ansible.builtin.stat: { path: "{{ pg_marker }}" }
+  register: pg_marker_stat
+
+- name: First build of this host
+  ansible.builtin.include_tasks: "{{ pg_role }}-init.yml"
+  when: not pg_marker_stat.stat.exists
+
+- name: Running
+  ansible.builtin.systemd_service: { name: "postgresql@{{ pg_version }}-main", enabled: true, state: started }
+
+- name: Apply pending setting changes before the checks
+  ansible.builtin.meta: flush_handlers

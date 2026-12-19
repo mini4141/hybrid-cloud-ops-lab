@@ -1,0 +1,25 @@
+# Managed by Ansible. Ships data-store logs and the journal of fleet services to Logstash.
+filebeat.inputs:
+  - type: filestream
+    id: postgresql
+    paths: [/var/log/postgresql/*.log]
+    fields: { service: postgresql }
+    fields_under_root: true
+  - type: filestream
+    id: valkey
+    paths: [/var/log/valkey/*.log]
+    fields: { service: valkey }
+    fields_under_root: true
+  - type: journald
+    id: fleet-units
+    include_matches.match:
+      - _SYSTEMD_UNIT=minio.service
+      - _SYSTEMD_UNIT=valkey-backup.service
+      - _SYSTEMD_UNIT=fleet-mirror.service
+    fields: { service: systemd }
+    fields_under_root: true
+processors:
+  - add_fields: { target: "", fields: { environment: "{{ fleet_env }}" } }
+output.logstash:
+  hosts: {{ logstash_hosts | to_json }}
+logging.level: warning

@@ -1,0 +1,8 @@
+image: python:3.12.12-slim
+replicas: 2
+valkey: { host: valkey, port: 6379, passwordSecret: fleet-credentials, passwordKey: valkey-password }
+service: { nodePort: 30080 }
+route: { enabled: false, host: "" }
+resources:
+  requests: { cpu: 20m, memory: 32Mi }
+  limits: { cpu: 200m, memory: 96Mi }

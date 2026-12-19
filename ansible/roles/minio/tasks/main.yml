@@ -1,0 +1,104 @@
+- name: MinIO package
+  ansible.builtin.apt:
+    deb: "{{ minio_deb_url }}"
+    state: present
+
+- name: Service user
+  ansible.builtin.user: { name: minio-user, system: true, shell: /usr/sbin/nologin, create_home: false }
+
+- name: Data and certificate directories
+  ansible.builtin.file: { path: "{{ item }}", state: directory, owner: minio-user, group: minio-user, mode: "0750" }
+  loop: ["{{ minio_data_dir }}", /etc/minio/certs]
+
+- name: Self-signed TLS certificate (pgBackRest talks S3 over TLS only)
+  ansible.builtin.command: >
+    openssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj "/CN=minio"
+    -addext "subjectAltName=DNS:minio,DNS:minio.lxd,DNS:localhost,IP:127.0.0.1"
+    -keyout /etc/minio/certs/private.key -out /etc/minio/certs/public.crt
+  args: { creates: /etc/minio/certs/public.crt }
+
+- name: Certificate readable by MinIO
+  ansible.builtin.file: { path: "/etc/minio/certs/{{ item }}", owner: minio-user, group: minio-user, mode: "0600" }
+  loop: [private.key, public.crt]
+
+- name: Environment
+  ansible.builtin.copy:
+    dest: /etc/default/minio
+    content: |
+      MINIO_VOLUMES={{ minio_data_dir }}
+      MINIO_OPTS="--certs-dir /etc/minio/certs --console-address :9001"
+      MINIO_ROOT_USER={{ minio_root_user }}
+      MINIO_ROOT_PASSWORD={{ minio_root_password }}
+      MINIO_PROMETHEUS_AUTH_TYPE=public
+    owner: root
+    group: minio-user
+    mode: "0640"
+  notify: Restart minio
+
+- name: Running
+  ansible.builtin.systemd_service: { name: minio, enabled: true, state: started }
+
+- name: Flush handlers so buckets are created on a running server
+  ansible.builtin.meta: flush_handlers
+
+- name: Wait for the S3 API
+  ansible.builtin.uri:
+    url: https://127.0.0.1:9000/minio/health/live
+    validate_certs: false
+  register: minio_live
+  until: minio_live.status == 200
+  retries: 30
+  delay: 2
+
+- name: rclone remotes (fleet MinIO and the mirror target)
+  ansible.builtin.include_tasks: rclone.yml
+
+- name: List buckets
+  ansible.builtin.command: "rclone --no-check-certificate lsd fleet:"
+  register: minio_existing
+  changed_when: false
+
+- name: Buckets
+  ansible.builtin.command: "rclone --no-check-certificate mkdir fleet:{{ item }}"
+  loop: "{{ minio_buckets }}"
+  when: (' ' ~ item ~ '\n') not in (minio_existing.stdout ~ '\n')
+  changed_when: true
+
+- name: Mirror job (every bucket except the mirror itself, copied to the mirror target)
+  ansible.builtin.copy:
+    dest: /usr/local/bin/fleet-mirror
+    mode: "0755"
+    content: |
+      #!/bin/sh
+      # Managed by Ansible: MinIO bucket mirror for disaster recovery.
+      set -eu
+      for b in valkey-backups; do
+        rclone sync "fleet:$b" "mirror:{{ mirror_remote.bucket }}/{{ mirror_remote.prefix | default('') }}$b" --stats-one-line -v
+      done
+
+- name: Mirror units
+  ansible.builtin.copy:
+    dest: "/etc/systemd/system/{{ item.name }}"
+    content: "{{ item.content }}"
+    mode: "0644"
+  loop:
+    - name: fleet-mirror.service
+      content: |
+        [Unit]
+        Description=Mirror MinIO buckets to the DR target
+        [Service]
+        Type=oneshot
+        Environment=RCLONE_CONFIG=/etc/rclone/rclone.conf RCLONE_NO_CHECK_CERTIFICATE=true
+        ExecStart=/usr/local/bin/fleet-mirror
+    - name: fleet-mirror.timer
+      content: |
+        [Unit]
+        Description=Mirror MinIO buckets every 5 minutes
+        [Timer]
+        OnBootSec=2min
+        OnUnitActiveSec=5min
+        [Install]
+        WantedBy=timers.target
+
+- name: Mirror timer enabled
+  ansible.builtin.systemd_service: { name: fleet-mirror.timer, enabled: true, state: started, daemon_reload: true }

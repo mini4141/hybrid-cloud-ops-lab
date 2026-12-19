@@ -1,0 +1,3 @@
+valkey_version: 8.1.4
+valkey_url: "https://download.valkey.io/releases/valkey-{{ valkey_version }}-noble-x86_64.tar.gz"
+valkey_maxmemory: 256mb

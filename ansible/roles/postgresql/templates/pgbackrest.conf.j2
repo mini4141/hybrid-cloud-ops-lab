@@ -1,0 +1,28 @@
+# Managed by Ansible. Two repositories: repo1 is local to the site, repo2 is the cross-region copy.
+[global]
+{% for r in pgbackrest_repos %}
+{% set n = loop.index %}
+repo{{ n }}-type=s3
+repo{{ n }}-path=/{{ fleet_env }}
+repo{{ n }}-s3-bucket={{ r.bucket }}
+repo{{ n }}-s3-endpoint={{ r.endpoint }}
+repo{{ n }}-s3-region={{ r.region }}
+repo{{ n }}-s3-uri-style={{ r.uri_style }}
+{% if r.port is defined %}repo{{ n }}-storage-port={{ r.port }}
+{% endif %}
+{% if not r.verify_tls | default(true) %}repo{{ n }}-storage-verify-tls=n
+{% endif %}
+{% if r.key is defined %}repo{{ n }}-s3-key={{ r.key }}
+repo{{ n }}-s3-key-secret={{ r.secret }}
+{% else %}repo{{ n }}-s3-key-type=auto
+{% endif %}
+repo{{ n }}-retention-full=2
+{% endfor %}
+start-fast=y
+process-max=2
+archive-async=n
+log-level-console=info
+log-level-file=info
+
+[main]
+pg1-path={{ pg_data }}

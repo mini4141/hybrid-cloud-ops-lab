@@ -1,0 +1,12 @@
+{{- range .Values.exporters }}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: {{ .name }}-scrape }
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: {{ .appName }}
+    app.kubernetes.io/instance: {{ .instance }}
+  ports: [{ name: metrics, port: {{ .port }}, targetPort: {{ .port }}, nodePort: {{ .nodePort }} }]
+{{- end }}

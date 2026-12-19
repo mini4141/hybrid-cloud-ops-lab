@@ -1,0 +1,83 @@
+# Phase 1 local lab. Fleet hosts are systemd containers configured by Ansible (stand-ins for the LXD fleet);
+# observability runs as containers. Everything is labelled with the compose project "hcol".
+x-fleet: &fleet
+  image: hcol-fleet:1
+  privileged: true
+  cgroup: private
+  tmpfs: [/run, /run/lock, /tmp]
+  networks: [hcol]
+  labels: { hcol.role: fleet }
+
+services:
+  pg-primary:
+    <<: *fleet
+    container_name: hcol-pg-primary
+    hostname: pg-primary
+    ports: ["127.0.0.1:15432:5432"]
+  pg-replica:
+    <<: *fleet
+    container_name: hcol-pg-replica
+    hostname: pg-replica
+  valkey:
+    <<: *fleet
+    container_name: hcol-valkey
+    hostname: valkey
+  minio:
+    <<: *fleet
+    container_name: hcol-minio
+    hostname: minio
+    ports: ["127.0.0.1:19001:9001"]
+
+  victoriametrics:
+    image: victoriametrics/victoria-metrics:v1.158.0
+    container_name: hcol-victoriametrics
+    command: ["-promscrape.config=/etc/vm/scrape.yml", "-retentionPeriod=7d", "-selfScrapeInterval=15s"]
+    volumes: ["./observability/victoriametrics/scrape.yml:/etc/vm/scrape.yml:ro"]
+    ports: ["127.0.0.1:18428:8428"]
+    networks: [hcol]
+  grafana:
+    image: grafana/grafana:13.3.3
+    container_name: hcol-grafana
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me}
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:13000:3000"]
+    networks: [hcol]
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.8
+    container_name: hcol-elasticsearch
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms1g -Xmx1g
+    ports: ["127.0.0.1:19200:9200"]
+    networks: [hcol]
+  logstash:
+    image: docker.elastic.co/logstash/logstash:9.5.8
+    container_name: hcol-logstash
+    environment:
+      LS_JAVA_OPTS: -Xms384m -Xmx384m
+      XPACK_MONITORING_ENABLED: "false"
+    volumes: ["./observability/logstash/pipeline.conf:/usr/share/logstash/pipeline/logstash.conf:ro"]
+    networks: [hcol]
+    depends_on: [elasticsearch]
+  kibana:
+    image: docker.elastic.co/kibana/kibana:9.5.8
+    container_name: hcol-kibana
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      TELEMETRY_OPTIN: "false"
+    ports: ["127.0.0.1:15601:5601"]
+    networks: [hcol]
+    depends_on: [elasticsearch]
+
+networks:
+  hcol:
+    name: hcol
+    labels: { hcol.project: hybrid-cloud-ops-lab }

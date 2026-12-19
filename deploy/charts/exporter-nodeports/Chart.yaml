@@ -1,0 +1,5 @@
+apiVersion: v2
+name: exporter-nodeports
+description: NodePort Services that let VictoriaMetrics (outside the cluster) scrape the exporters; the upstream charts offer ClusterIP only.
+type: application
+version: 1.0.0

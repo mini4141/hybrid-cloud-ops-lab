@@ -1,0 +1,22 @@
+fleet_env: local
+# Containers share the Docker VM kernel: no clock or audit control inside them.
+base_chrony_enabled: false
+base_auditd_enabled: false
+logstash_hosts: ["logstash:5044"]
+secrets: "{{ lookup('ansible.builtin.file', '/local/secrets.json') | from_json }}"
+minio_root_user: hcoladmin
+minio_root_password: "{{ secrets.minio_root_password }}"
+# pgBackRest: two repositories. Locally both live in MinIO; in AWS they are S3 buckets in two regions.
+pgbackrest_repos:
+  - { type: s3, bucket: pgbackrest, endpoint: minio, port: 9000, region: us-east-1, uri_style: path, verify_tls: false,
+      key: "{{ minio_root_user }}", secret: "{{ minio_root_password }}" }
+  - { type: s3, bucket: pgbackrest-dr, endpoint: minio, port: 9000, region: us-east-1, uri_style: path, verify_tls: false,
+      key: "{{ minio_root_user }}", secret: "{{ minio_root_password }}" }
+# rclone remote for the MinIO bucket mirror (local: a second bucket; AWS: the DR-region S3 bucket).
+mirror_remote: { type: minio, bucket: fleet-mirror }
+pg_passwords:
+  postgres: "{{ secrets.pg_postgres_password }}"
+  replicator: "{{ secrets.pg_replicator_password }}"
+  exporter: "{{ secrets.pg_exporter_password }}"
+  hcol: "{{ secrets.pg_app_password }}"
+valkey_password: "{{ secrets.valkey_password }}"

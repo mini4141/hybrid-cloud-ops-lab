@@ -1,0 +1,76 @@
+# A fresh primary either restores from the backup repository (a rebuilt host) or starts a new stanza.
+- name: Backups already in the repository?
+  ansible.builtin.command: pgbackrest --stanza=main --output=json info
+  become_user: postgres
+  register: pg_info
+  changed_when: false
+  failed_when: false
+
+- name: Count backups
+  ansible.builtin.set_fact:
+    pg_backups: "{{ ((pg_info.stdout | from_json)[0].backup | default([])) | length if pg_info.rc == 0 and pg_info.stdout | length > 0 else 0 }}"
+
+- name: Restore path
+  when: pg_backups | int > 0
+  block:
+    - name: Stop the empty cluster the package created
+      ansible.builtin.systemd_service: { name: "postgresql@{{ pg_version }}-main", state: stopped }
+
+    - name: Restore the latest backup and replay WAL to the end of the archive
+      ansible.builtin.command: pgbackrest --stanza=main --delta --type=default restore
+      become_user: postgres
+      changed_when: true
+
+    - name: Start and finish recovery
+      ansible.builtin.systemd_service: { name: "postgresql@{{ pg_version }}-main", state: started }
+
+    - name: Wait until the server accepts writes
+      ansible.builtin.command: psql -XAtc "select pg_is_in_recovery()"
+      become_user: postgres
+      register: pg_recovery
+      until: pg_recovery.stdout == 'f'
+      retries: 120
+      delay: 1
+      changed_when: false
+
+- name: New stanza path
+  when: pg_backups | int == 0
+  block:
+    - name: Start with archiving settings
+      ansible.builtin.systemd_service: { name: "postgresql@{{ pg_version }}-main", state: restarted }
+
+    - name: Create the stanza in both repositories
+      ansible.builtin.command: pgbackrest --stanza=main stanza-create
+      become_user: postgres
+      changed_when: true
+
+    - name: Roles and the demo database
+      ansible.builtin.command:
+        cmd: psql -v ON_ERROR_STOP=1 -X
+        stdin: "{{ lookup('ansible.builtin.template', 'bootstrap.sql.j2') }}"
+      become_user: postgres
+      no_log: true
+      changed_when: true
+
+    - name: Check archiving works
+      ansible.builtin.command: pgbackrest --stanza=main check
+      become_user: postgres
+      changed_when: false
+
+    - name: First full backup to both repositories
+      ansible.builtin.command: "pgbackrest --stanza=main --type=full --repo={{ item }} backup"
+      become_user: postgres
+      loop: [1, 2]
+      changed_when: true
+
+- name: Mark the host initialised
+  ansible.builtin.copy: { dest: "{{ pg_marker }}", content: "{{ 'restored' if pg_backups | int > 0 else 'new' }}\n", owner: postgres, mode: "0644" }
+
+- name: Backup schedule
+  ansible.builtin.copy:
+    dest: /etc/cron.d/pgbackrest
+    content: |
+      # Managed by Ansible: incremental backup every 30 minutes, full nightly.
+      */30 * * * * postgres pgbackrest --stanza=main --type=incr backup >/dev/null 2>&1
+      15 2 * * * postgres pgbackrest --stanza=main --type=full backup >/dev/null 2>&1
+    mode: "0644"

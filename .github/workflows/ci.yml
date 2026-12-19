@@ -1,0 +1,31 @@
+# GitHub Actions mirror of .gitlab-ci.yml: the same cloud-free layers. No cloud credentials here.
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.2"
+          terraform_wrapper: false
+      - uses: azure/setup-helm@v4
+        with:
+          version: v4.3.2
+      - name: Cloud-free test layers
+        env:
+          CI_MODE: "1"
+        run: bash scripts/test-all.sh --ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports
+          path: .local/reports/

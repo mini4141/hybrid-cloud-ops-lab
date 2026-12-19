@@ -1,0 +1,2 @@
+exporters: []
+# - { name: postgres-exporter, instance: postgres-exporter, appName: prometheus-postgres-exporter, port: 9187, nodePort: 30187 }

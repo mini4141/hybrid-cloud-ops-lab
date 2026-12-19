@@ -1,0 +1,18 @@
+[project]
+name = "hcol-tools"
+version = "1.0.0"
+description = "Ops tooling for the hybrid cloud ops lab: heartbeat writer, SLO report, host diagnostics"
+requires-python = ">=3.12,<3.13"
+dependencies = ["psycopg[binary]==3.3.10", "pyyaml==6.0.5"]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 140
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,26 @@
+# Configure the whole fleet. Order matters: object storage first (it is the backup target),
+# then the PostgreSQL primary, its replica, and Valkey.
+- name: Base hardening and agents on every fleet host
+  hosts: fleet
+  become: true
+  roles: [base, node_exporter, filebeat]
+
+- name: Object storage
+  hosts: objstore
+  become: true
+  roles: [minio]
+
+- name: PostgreSQL primary
+  hosts: pg_primary
+  become: true
+  roles: [postgresql]
+
+- name: PostgreSQL replica
+  hosts: pg_replica
+  become: true
+  roles: [postgresql]
+
+- name: Valkey
+  hosts: cache
+  become: true
+  roles: [valkey]

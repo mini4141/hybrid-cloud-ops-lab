@@ -1,0 +1,8 @@
+pg_version: 16
+pg_data: "/var/lib/postgresql/{{ pg_version }}/main"
+pg_conf_dir: "/etc/postgresql/{{ pg_version }}/main"
+pg_marker: "/var/lib/postgresql/{{ pg_version }}/.hcol-initialised"
+pg_primary_host: pg-primary
+pg_archive_timeout: 10
+# Set to true to rebuild a replica from the backup (after the primary was restored on a new timeline).
+pg_reseed: false

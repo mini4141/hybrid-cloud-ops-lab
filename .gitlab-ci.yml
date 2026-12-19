@@ -1,0 +1,69 @@
+# GitLab CI: lint -> plan -> ansible-check -> helmfile-diff -> apply (manual). Run locally with gitlab-ci-local.
+# Cloud-free by default: plans use TG_OFFLINE (no credentials), Ansible runs in check/syntax mode.
+stages: [lint, plan, ansible-check, helmfile-diff, apply]
+
+variables:
+  TG_OFFLINE: "true"
+  TERRAFORM_VERSION: "1.17.2"
+  TERRAGRUNT_VERSION: "v1.2.4"
+
+.tf-tools: &tf-tools
+  - apk add --no-cache curl unzip git bash >/dev/null
+  - curl -fsSL -o /tmp/tf.zip https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_amd64.zip
+  - unzip -o -q /tmp/tf.zip -d /usr/local/bin
+  - curl -fsSL -o /usr/local/bin/terragrunt https://github.com/gruntwork-io/terragrunt/releases/download/${TERRAGRUNT_VERSION}/terragrunt_linux_amd64
+  - chmod +x /usr/local/bin/terragrunt
+
+python-lint-test:
+  stage: lint
+  image: python:3.12-slim
+  script:
+    - pip install -q "psycopg[binary]==3.3.10" "pyyaml==6.0.5" "pytest==9.2.0" "ruff==0.17.8"
+    - ruff check tools tests
+    - pytest -q
+
+terraform-fmt-validate:
+  stage: lint
+  image: alpine:3.22
+  before_script: *tf-tools
+  script:
+    - terraform fmt -check -recursive infra/modules
+    - for m in infra/modules/*/; do (cd "$m" && terraform init -backend=false -input=false >/dev/null && terraform validate) || exit 1; done
+
+terragrunt-plan:
+  stage: plan
+  image: alpine:3.22
+  before_script: *tf-tools
+  script:
+    - cd infra/live
+    - terragrunt run --all --queue-exclude-dir openstack/app --non-interactive -- plan -lock=false -no-color | tee /tmp/plan.txt
+    - grep -c "Plan:" /tmp/plan.txt
+
+ansible-check:
+  stage: ansible-check
+  image: python:3.12-slim
+  script:
+    - pip install -q "ansible-core==2.21.7" "ansible-lint==26.11.1"
+    - ansible-galaxy collection install -q community.docker:==5.4.2 community.general:==14.1.0 ansible.posix:==2.2.2
+    - cd ansible
+    - ANSIBLE_COLLECTIONS_PATH=~/.ansible/collections ansible-playbook -i inventories/local site.yml --syntax-check -e @ci-vars.yml
+    - ansible-lint --offline -q site.yml roles/ || true
+
+helmfile-diff:
+  stage: helmfile-diff
+  image:
+    name: ghcr.io/helmfile/helmfile:v1.9.0
+    entrypoint: [""]
+  script:
+    - cd deploy
+    - helmfile -e local lint
+    - helmfile -e local template > /tmp/rendered.yaml && grep -c "^kind:" /tmp/rendered.yaml
+
+apply:
+  stage: apply
+  image: alpine:3.22
+  when: manual
+  variables:
+    TG_OFFLINE: "false"
+  script:
+    - echo "Cloud apply runs from the operator workstation with scripts/deploy.sh (no cloud credentials in CI)."

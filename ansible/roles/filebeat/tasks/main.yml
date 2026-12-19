@@ -1,0 +1,21 @@
+- name: Elastic apt key
+  ansible.builtin.get_url:
+    url: https://artifacts.elastic.co/GPG-KEY-elasticsearch
+    dest: /etc/apt/keyrings/elastic.asc
+    mode: "0644"
+
+- name: Elastic apt repository
+  ansible.builtin.apt_repository:
+    repo: "deb [signed-by=/etc/apt/keyrings/elastic.asc] https://artifacts.elastic.co/packages/{{ filebeat_major }}.x/apt stable main"
+    filename: elastic
+    state: present
+
+- name: Filebeat package
+  ansible.builtin.apt: { name: filebeat, state: present }
+
+- name: Filebeat configuration
+  ansible.builtin.template: { src: filebeat.yml.j2, dest: /etc/filebeat/filebeat.yml, mode: "0600" }
+  notify: Restart filebeat
+
+- name: Running
+  ansible.builtin.systemd_service: { name: filebeat, enabled: true, state: started }

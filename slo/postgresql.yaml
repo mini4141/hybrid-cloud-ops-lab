@@ -1,0 +1,5 @@
+service: postgresql
+objective: Primary database of the fleet; restored from pgBackRest after losing its host.
+rpo_seconds: 30
+rto_seconds: 600
+availability: 99.9

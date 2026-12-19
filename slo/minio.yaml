@@ -1,0 +1,5 @@
+service: minio
+objective: Fleet object storage; buckets mirrored to the DR target every 5 minutes.
+rpo_seconds: 300
+rto_seconds: 1800
+availability: 99.9

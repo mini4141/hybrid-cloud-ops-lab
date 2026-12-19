@@ -1,0 +1,18 @@
+# A replica is seeded from the backup repository and then streams from the primary.
+- name: Stop the cluster before seeding
+  ansible.builtin.systemd_service: { name: "postgresql@{{ pg_version }}-main", state: stopped }
+
+- name: Restore as a standby that follows the newest timeline
+  ansible.builtin.command: >-
+    pgbackrest --stanza=main --delta --type=standby --target-timeline=latest
+    --recovery-option="primary_conninfo=host={{ pg_primary_host }} user=replicator password={{ pg_passwords.replicator }} application_name={{ inventory_hostname }}"
+    restore
+  become_user: postgres
+  no_log: true
+  changed_when: true
+
+- name: Start the standby
+  ansible.builtin.systemd_service: { name: "postgresql@{{ pg_version }}-main", state: started }
+
+- name: Mark the host initialised
+  ansible.builtin.copy: { dest: "{{ pg_marker }}", content: "standby\n", owner: postgres, mode: "0644" }
