@@ -1,1 +1,78 @@
 #cloud-config
+# Lab host bootstrap (Ubuntu 24.04, nested virtualisation on). Installs the tools, initialises LXD and starts
+# the long-running OpenStack (Sunbeam) bootstrap in the background. Everything else (fleet, MicroShift VM,
+# observability, Ansible, Helmfile) is driven by scripts/deploy.sh over SSM Run Command: no SSH, no key pair.
+package_update: true
+packages: [jq, unzip, socat, git, ansible, python3-psycopg, python3-yaml, postgresql-client-16]
+write_files:
+  - path: /etc/hcol/lxd-preseed.yaml
+    content: |
+      config: {}
+      networks:
+        - name: lxdbr0
+          type: bridge
+          config: { ipv4.address: 10.80.0.1/24, ipv4.nat: "true", ipv6.address: none }
+      storage_pools:
+        - name: default
+          driver: btrfs
+          config: { size: 80GiB }
+      profiles:
+        - name: default
+          devices:
+            root: { path: /, pool: default, type: disk }
+            eth0: { name: eth0, network: lxdbr0, type: nic }
+  - path: /usr/local/sbin/hcol-sunbeam
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      # OpenStack single node (Sunbeam, snap "openstack" 2024.1/stable) with MicroCeph on the second EBS disk.
+      set -x
+      exec >>/var/log/hcol-sunbeam.log 2>&1
+      echo "start $(date -u +%FT%TZ)"
+      snap install openstack --channel 2024.1/stable
+      disk=$(lsblk -dnpo NAME,TYPE,MOUNTPOINT | awk '$2=="disk" && $3=="" {print $1}' | while read d; do [ -z "$(lsblk -no MOUNTPOINT "$d" | tr -d '[:space:]')" ] && [ "$(lsblk -no TYPE "$d" | grep -c part)" = 0 ] && echo "$d"; done | head -1)
+      fqdn=$(hostname -f)
+      cat > /home/ubuntu/sunbeam-manifest.yaml <<YAML
+      deployment:
+        microceph_config:
+          $fqdn:
+            osd_devices: $disk
+      YAML
+      chown ubuntu: /home/ubuntu/sunbeam-manifest.yaml
+      sudo -iu ubuntu bash -c 'sunbeam prepare-node-script --bootstrap | bash -x'
+      sudo -iu ubuntu sg snap_daemon -c 'sunbeam cluster bootstrap --manifest /home/ubuntu/sunbeam-manifest.yaml --role control,compute,storage --accept-defaults'
+      sudo -iu ubuntu sg snap_daemon -c 'sunbeam configure --accept-defaults --openrc /home/ubuntu/demo-openrc'
+      sudo -iu ubuntu sg snap_daemon -c 'sunbeam openrc > /home/ubuntu/admin-openrc'
+      echo "done $(date -u +%FT%TZ) rc=$?"
+      touch /var/lib/hcol-sunbeam.done
+  - path: /etc/systemd/system/hcol-sunbeam.service
+    content: |
+      [Unit]
+      Description=OpenStack single-node bootstrap (Sunbeam)
+      After=network-online.target snapd.seeded.service
+      [Service]
+      Type=oneshot
+      TimeoutStartSec=0
+      ExecStart=/usr/local/sbin/hcol-sunbeam
+  - path: /usr/local/sbin/hcol-tools
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      # Pinned CLI tools for the host: Terraform, Terragrunt, Helm, Helmfile, kubectl.
+      set -euo pipefail
+      cd /tmp
+      curl -fsSL -o tf.zip https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_linux_amd64.zip && unzip -o -q tf.zip -d /usr/local/bin
+      curl -fsSL -o /usr/local/bin/terragrunt https://github.com/gruntwork-io/terragrunt/releases/download/v1.2.4/terragrunt_linux_amd64
+      curl -fsSL https://get.helm.sh/helm-v4.3.2-linux-amd64.tar.gz | tar -xz --strip-components=1 -C /usr/local/bin linux-amd64/helm
+      curl -fsSL https://github.com/helmfile/helmfile/releases/download/v1.9.0/helmfile_1.9.0_linux_amd64.tar.gz | tar -xz -C /usr/local/bin helmfile
+      curl -fsSL -o /usr/local/bin/kubectl "https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl"
+      chmod +x /usr/local/bin/terragrunt /usr/local/bin/kubectl
+      helm plugin install https://github.com/databus23/helm-diff --version v3.13.1 --verify=false || true
+runcmd:
+  - [systemctl, start, --no-block, hcol-sunbeam.service]
+  - snap install aws-cli --classic
+  - snap install lxd --channel=5.21/stable || snap refresh lxd --channel=5.21/stable
+  - lxd waitready
+  - sh -c 'lxd init --preseed < /etc/hcol/lxd-preseed.yaml'
+  - /usr/local/sbin/hcol-tools
+  - touch /var/lib/hcol-cloud-init.done

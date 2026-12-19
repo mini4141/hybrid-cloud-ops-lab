@@ -5,12 +5,12 @@ locals { offline = get_env("TG_OFFLINE", "false") == "true" }
 dependency "network" {
   config_path = "../network"
   mock_outputs = { vpc_id = "vpc-00000001", subnet_ids = ["subnet-0000001a"] }
-  mock_outputs_allowed_terraform_commands = ["validate", "plan", "init"]
+  mock_outputs_allowed_terraform_commands = ["validate", "plan", "init", "providers"]
 }
 dependency "backup" {
   config_path = "../backup"
   mock_outputs = { bucket_arn = "arn:aws:s3:::hcol-backup-sin-mock", bucket = "hcol-backup-sin-mock" }
-  mock_outputs_allowed_terraform_commands = ["validate", "plan", "init"]
+  mock_outputs_allowed_terraform_commands = ["validate", "plan", "init", "providers"]
 }
 inputs = {
   name           = "hcol-dr-witness"

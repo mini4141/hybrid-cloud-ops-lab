@@ -6,17 +6,17 @@ locals { offline = get_env("TG_OFFLINE", "false") == "true" }
 dependency "network" {
   config_path = "../network"
   mock_outputs = { vpc_id = "vpc-00000000", subnet_ids = ["subnet-0000000a", "subnet-0000000b"] }
-  mock_outputs_allowed_terraform_commands = ["validate", "plan", "init"]
+  mock_outputs_allowed_terraform_commands = ["validate", "plan", "init", "providers"]
 }
 dependency "backup" {
   config_path = "../backup"
   mock_outputs = { bucket_arn = "arn:aws:s3:::hcol-backup-syd-mock" }
-  mock_outputs_allowed_terraform_commands = ["validate", "plan", "init"]
+  mock_outputs_allowed_terraform_commands = ["validate", "plan", "init", "providers"]
 }
 dependency "dr_backup" {
   config_path = "../../ap-southeast-1/backup"
   mock_outputs = { bucket_arn = "arn:aws:s3:::hcol-backup-sin-mock" }
-  mock_outputs_allowed_terraform_commands = ["validate", "plan", "init"]
+  mock_outputs_allowed_terraform_commands = ["validate", "plan", "init", "providers"]
 }
 inputs = {
   name                  = "hcol-lab"

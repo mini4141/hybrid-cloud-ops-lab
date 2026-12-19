@@ -1,0 +1,8 @@
+{
+  "name": "hcol-proof",
+  "private": true,
+  "description": "Headless screenshots for proof/ (Playwright, Chromium already on the PC)",
+  "dependencies": {
+    "playwright": "1.65.2"
+  }
+}
